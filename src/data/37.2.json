@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "patch": "37.2",
+  "tribes": [
+    {"id": "beast", "name": "野兽"},
+    {"id": "demon", "name": "恶魔"},
+    {"id": "dragon", "name": "龙"},
+    {"id": "elemental", "name": "元素"},
+    {"id": "mechanical", "name": "机械"},
+    {"id": "murloc", "name": "鱼人"},
+    {"id": "pirate", "name": "海盗"},
+    {"id": "quilboar", "name": "野猪人"},
+    {"id": "undead", "name": "亡灵"},
+    {"id": "aberration", "name": "畸变怪"}
+  ],
+  "cards": [
+    {"id": "BG37_022", "name": "鳄鱼人园丁", "tier": 5, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG36_704", "name": "萨满招潮者", "tier": 5, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG27_556", "name": "凶饿的觅食者", "tier": 3, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG_LOE_077", "name": "布莱恩·铜须", "tier": 5, "kind": "minion", "tribeIds": []},
+    {"id": "BG26_354", "name": "合唱鱼人", "tier": 6, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG35_883", "name": "巴琳达·斯通赫尔斯", "tier": 6, "kind": "minion", "tribeIds": []},
+    {"id": "BG31_149", "name": "气泡枪手", "tier": 1, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG22_403", "name": "小瞎眼", "tier": 6, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG31_148", "name": "黑客鱼人", "tier": 5, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG26_ICC_901", "name": "达卡莱附魔师", "tier": 5, "kind": "minion", "tribeIds": []},
+    {"id": "BG31_301", "name": "高效机师", "tier": 5, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG32_821", "name": "邪火咒龙", "tier": 6, "kind": "minion", "tribeIds": ["dragon", "demon"]},
+    {"id": "BG37_023", "name": "血鳍智者", "tier": 5, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG37_862", "name": "滑滑", "tier": 3, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG28_169", "name": "艾泽里特强化", "tier": 6, "kind": "spell", "tribeIds": []},
+    {"id": "BG37_016", "name": "热火舞者", "tier": 4, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG28_707", "name": "活化艾泽里特", "tier": 5, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG31_871", "name": "狂蝠恐惧卫士", "tier": 6, "kind": "minion", "tribeIds": ["demon"]},
+    {"id": "BG37_312", "name": "神殿守卫", "tier": 4, "kind": "minion", "tribeIds": []},
+    {"id": "BG37_883", "name": "观潮元素", "tier": 5, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BGS_123", "name": "酒馆旋风", "tier": 4, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG37_888", "name": "沙漠决斗者", "tier": 6, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG36_352", "name": "无羁雷暴", "tier": 6, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG34_858", "name": "空气亡魂", "tier": 5, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG34_865", "name": "爆焰灯神", "tier": 4, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BGS_078", "name": "巨大的金刚鹦鹉", "tier": 3, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG37_014", "name": "裂地元素", "tier": 6, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BGS_121", "name": "温和的灯神", "tier": 5, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG25_354", "name": "提图斯·瑞文戴尔", "tier": 5, "kind": "minion", "tribeIds": []},
+    {"id": "BGS_020", "name": "蛮鱼斥候", "tier": 5, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG34_142", "name": "狂热变装鱼人", "tier": 5, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG26_137", "name": "裁脍鱼人", "tier": 4, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BG33_893", "name": "原始鱼人画家", "tier": 6, "kind": "minion", "tribeIds": ["murloc"]},
+    {"id": "BGS_018", "name": "巨狼戈德林", "tier": 6, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG35_604", "name": "下水道老鼠头目", "tier": 5, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG26_802", "name": "香蕉猛猿", "tier": 4, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG37_327", "name": "巨硕恐狼", "tier": 4, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG37_330", "name": "强大的尤尔查", "tier": 4, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG37_323", "name": "蛙鸣魔法师", "tier": 5, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG36_204", "name": "猎头狮鹫", "tier": 4, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG35_602", "name": "深潜巨兽", "tier": 5, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG37_326", "name": "飞猴", "tier": 3, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG37_328", "name": "年迈的枭兽", "tier": 6, "kind": "minion", "tribeIds": ["beast"]},
+    {"id": "BG25_010", "name": "断手被遗忘者", "tier": 3, "kind": "minion", "tribeIds": ["undead"]},
+    {"id": "BG34_692", "name": "被遗忘者纺织工", "tier": 6, "kind": "minion", "tribeIds": ["undead"]},
+    {"id": "BG33_823", "name": "空军上将罗杰斯", "tier": 6, "kind": "minion", "tribeIds": ["pirate"]},
+    {"id": "BG33_825", "name": "骄傲的私掠者", "tier": 5, "kind": "minion", "tribeIds": ["pirate"]},
+    {"id": "BG31_835", "name": "致命打击者", "tier": 6, "kind": "minion", "tribeIds": ["undead"]},
+    {"id": "BG34_694", "name": "冬拥食尸鬼", "tier": 5, "kind": "minion", "tribeIds": ["undead"]},
+    {"id": "BG30_129", "name": "古墓捣蛋鬼", "tier": 6, "kind": "minion", "tribeIds": ["undead"]},
+    {"id": "BG37_871", "name": "惊悚管理员", "tier": 4, "kind": "minion", "tribeIds": ["undead"]},
+    {"id": "BG37_012", "name": "暮光截击飞龙", "tier": 4, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG37_011", "name": "鳞甲龙君", "tier": 6, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG32_822", "name": "火铸唤魔师", "tier": 6, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG29_813", "name": "执念诗心龙", "tier": 4, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG34_633", "name": "龙族看护员", "tier": 5, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BGS_041", "name": "奥术守护者卡雷苟斯", "tier": 5, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG24_003", "name": "虚空幼龙", "tier": 5, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG28_595", "name": "生火专家", "tier": 5, "kind": "minion", "tribeIds": ["dragon"]},
+    {"id": "BG36_109", "name": "疑之影", "tier": 6, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG36_113", "name": "飘荡祭品", "tier": 3, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG36_116", "name": "孢林卵怪", "tier": 2, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG37_521", "name": "粘稠软泥怪", "tier": 3, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG37_514", "name": "噩兆软泥怪", "tier": 5, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG37_052", "name": "蹒跚的暗影魔", "tier": 5, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG36_312", "name": "摧心招募者", "tier": 4, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BGFYM_005", "name": "预言者阿菲拉斯", "tier": 5, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG36_305", "name": "成长软泥怪", "tier": 1, "kind": "minion", "tribeIds": ["aberration"]},
+    {"id": "BG26_148", "name": "报废废铁回收机", "tier": 5, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG34_175", "name": "废铁枪骑士", "tier": 5, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BGS_012", "name": "坎格尔的学徒", "tier": 5, "kind": "minion", "tribeIds": [], "poolTribeIds": ["mechanical"]},
+    {"id": "BGS_071", "name": "偏折机器人", "tier": 3, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG33_809", "name": "神圣火花机器人", "tier": 4, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG37_173", "name": "电涌圣洁庇护机", "tier": 6, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG37_178", "name": "明光生成机", "tier": 6, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG37_182", "name": "防御机械体", "tier": 5, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG32_172", "name": "自动装配机", "tier": 4, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG_DEEP_015", "name": "义肢假手", "tier": 3, "kind": "minion", "tribeIds": ["undead", "mechanical"]},
+    {"id": "BG_TTN_401", "name": "星元自动机", "tier": 2, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG37_018", "name": "原型构筑机", "tier": 3, "kind": "minion", "tribeIds": ["mechanical"]},
+    {"id": "BG26_817", "name": "刀剑收藏家", "tier": 4, "kind": "minion", "tribeIds": ["pirate"]},
+    {"id": "BG33_826", "name": "老迈的船长", "tier": 6, "kind": "minion", "tribeIds": ["pirate"]},
+    {"id": "BGS_126", "name": "野火元素", "tier": 3, "kind": "minion", "tribeIds": ["elemental"]},
+    {"id": "BG22_402", "name": "螳螂妖女皇", "tier": 6, "kind": "minion", "tribeIds": []},
+    {"id": "BG37_318", "name": "多面乐师", "tier": 5, "kind": "minion", "tribeIds": []},
+    {"id": "BG33_885", "name": "鲜血精研者", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG33_883", "name": "剃刀沼泽织藤者", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG23_318", "name": "莽神火车王", "tier": 5, "kind": "minion", "tribeIds": []},
+    {"id": "BG26_867", "name": "三只小野猪", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG23_017", "name": "鲜血勇士", "tier": 6, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG28_583", "name": "地卜大师鲁古格", "tier": 4, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG35_433", "name": "赤牙荆棘培育师", "tier": 4, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG35_431", "name": "大地之歌萨满祭司", "tier": 6, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG37_038", "name": "残暴的刺棘野猪人", "tier": 4, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG37_034", "name": "虚触大地祭司", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"]},
+    {"id": "BG32_892", "name": "梦境审判官", "tier": 5, "kind": "minion", "tribeIds": ["demon"]},
+    {"id": "BG32_873", "name": "灰烬腐蚀者", "tier": 4, "kind": "minion", "tribeIds": ["demon"]},
+    {"id": "BG36_731", "name": "鬼影幻术师", "tier": 4, "kind": "minion", "tribeIds": ["demon"]},
+    {"id": "BG36_762", "name": "恶魔干扰者", "tier": 5, "kind": "minion", "tribeIds": ["demon"]},
+    {"id": "BG26_523", "name": "提克迪奥斯", "tier": 6, "kind": "minion", "tribeIds": ["demon"]},
+    {"id": "BG26_525", "name": "奇瑰打击乐手", "tier": 4, "kind": "minion", "tribeIds": ["demon"]},
+    {"id": "BG37_006", "name": "散漫的睡魔", "tier": 5, "kind": "minion", "tribeIds": ["demon"]}
+  ],
+  "lineups": [
+    {
+      "id": "cunyu-murloc-handbuff",
+      "name": "鱼人法术手牌鱼",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG37_022",
+        "BG36_704",
+        "BG27_556",
+        "BG_LOE_077",
+        "BG26_354",
+        "BG35_883"
+      ],
+      "author": "村雨",
+      "notes": "对鱼人施法，靠萨满招潮者养手牌和场上的鱼人。合唱鱼人吸收手牌随从的属性，场上有空位时由凶饿的觅食者拉出手牌大鱼。"
+    },
+    {
+      "id": "cunyu-murloc-keywords",
+      "name": "鱼人关键词挂机",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG31_149",
+        "BG22_403",
+        "BG31_148",
+        "BG26_ICC_901",
+        "BG31_301",
+        "BG_LOE_077"
+      ],
+      "author": "村雨",
+      "notes": "用气泡枪手和鳛芙的学徒堆额外关键词，小瞎眼在回合结束时触发黑客鱼人的战吼，让其余随从成长。高效机师可以额外触发小瞎眼。"
+    },
+    {
+      "id": "cunyu-murloc-slippery",
+      "name": "鱼人滑滑流",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG32_821",
+        "BG37_023",
+        "BG37_862",
+        "BG_LOE_077",
+        "BG26_ICC_901",
+        "BG28_169"
+      ],
+      "author": "村雨",
+      "notes": "把艾泽里特强化一类的群体法术放在手牌最左侧，铜须辅助获取资源，用滑滑、多彩幼龙和浅鳍秘法师增强法术。回合结束由血鳍智者施放其复制。指向友方的法术也可配合巴琳达。"
+    },
+    {
+      "id": "cunyu-elemental-demon-consume",
+      "name": "元魔吞噬流",
+      "tribeIds": [
+        "elemental"
+      ],
+      "cardIds": [
+        "BG37_016",
+        "BG28_707",
+        "BG31_871",
+        "BG31_871",
+        "BG35_883",
+        "BG_LOE_077"
+      ],
+      "author": "村雨",
+      "notes": "施放元素祈咒，靠活化艾泽里特养酒馆里的元素，再让狂蝠恐惧卫士把属性吞给恶魔。"
+    },
+    {
+      "id": "cunyu-elemental-keywords",
+      "name": "元素关键词",
+      "tribeIds": [
+        "elemental"
+      ],
+      "cardIds": [
+        "BG37_016",
+        "BG37_312",
+        "BG37_883",
+        "BGS_123",
+        "BG37_888",
+        "BG_LOE_077"
+      ],
+      "author": "村雨",
+      "notes": "用铜须补充资源，靠元素祈咒和神殿守卫提供额外关键词，再由沙漠决斗者和观潮元素强化队伍。"
+    },
+    {
+      "id": "cunyu-elemental-storm",
+      "name": "元素雷暴流",
+      "tribeIds": [
+        "elemental"
+      ],
+      "cardIds": [
+        "BG36_352",
+        "BG36_352",
+        "BG34_858",
+        "BG34_865",
+        "BGS_123",
+        "BG_LOE_077"
+      ],
+      "author": "村雨",
+      "notes": "用空气亡魂和爆焰灯神养酒馆，铜须配合战吼补资源。持续打出元素，让无羁雷暴吸收酒馆里的高属性。"
+    },
+    {
+      "id": "cunyu-elemental-deathrattle",
+      "name": "元素亡语流",
+      "tribeIds": [
+        "elemental"
+      ],
+      "cardIds": [
+        "BGS_078",
+        "BG37_014",
+        "BG37_014",
+        "BG37_016",
+        "BGS_121",
+        "BG25_354"
+      ],
+      "author": "村雨",
+      "notes": "用元素祈咒给裂地元素、热火舞者和灯神补复生，让鹦鹉触发摆在最左侧的裂地元素亡语来强化元素。"
+    },
+    {
+      "id": "cunyu-murloc-hand-scaling",
+      "name": "鱼人手牌鱼",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BGS_020",
+        "BG34_142",
+        "BG27_556",
+        "BG_LOE_077",
+        "BG26_354",
+        "BG26_137"
+      ],
+      "author": "村雨",
+      "notes": "用铜须配合蛮鱼斥候反复获取并打出鱼人，养在手里的裁脍鱼人。开战后由合唱鱼人吸收手牌属性，觅食者负责拉出大鱼。"
+    },
+    {
+      "id": "cunyu-murloc-artist",
+      "name": "鱼人原始画家",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG37_022",
+        "BG37_022",
+        "BG36_704",
+        "BG_LOE_077",
+        "BG33_893",
+        "BG33_893"
+      ],
+      "author": "村雨",
+      "notes": "用鳄鱼人园丁和铜须补资源，连续打出三本及以下的牌，触发原始鱼人画家为鱼人加属性。"
+    },
+    {
+      "id": "cunyu-beast-goldrinn",
+      "name": "野兽白狼流",
+      "tribeIds": [
+        "beast"
+      ],
+      "cardIds": [
+        "BGS_078",
+        "BGS_018",
+        "BG35_604",
+        "BG25_354",
+        "BG26_802",
+        "BG26_802"
+      ],
+      "author": "村雨",
+      "notes": "让鹦鹉触发戈德林的亡语，把属性加给所有野兽，再让香蕉猛猿为战斗里新召唤的野兽翻倍攻击。"
+    },
+    {
+      "id": "cunyu-beast-blessing",
+      "name": "戈德林法术流",
+      "tribeIds": [
+        "beast"
+      ],
+      "cardIds": [
+        "BG37_327",
+        "BG35_604",
+        "BG37_330",
+        "BG37_323",
+        "BG26_802",
+        "BG26_802"
+      ],
+      "author": "村雨",
+      "notes": "让巨硕恐狼进击拿戈德林的祝福，靠蛙鸣魔法师或多彩幼龙提高法术收益，再由香蕉猛猿翻倍召唤物的攻击。"
+    },
+    {
+      "id": "cunyu-beast-summons",
+      "name": "巨兽频率流",
+      "tribeIds": [
+        "beast"
+      ],
+      "cardIds": [
+        "BG36_204",
+        "BG35_604",
+        "BG35_604",
+        "BG35_602",
+        "BG26_802",
+        "BG26_802"
+      ],
+      "author": "村雨",
+      "notes": "用猎头狮鹫补资源。战斗中持续召唤野兽，累积深潜巨兽的增益，并利用香蕉猛猿翻倍攻击。"
+    },
+    {
+      "id": "cunyu-beast-moonbeast",
+      "name": "枭兽法术流",
+      "tribeIds": [
+        "beast"
+      ],
+      "cardIds": [
+        "BG37_326",
+        "BG35_604",
+        "BG35_883",
+        "BG25_354",
+        "BG37_328",
+        "BG26_802"
+      ],
+      "author": "村雨",
+      "notes": "把指向法术施放在年迈的枭兽身上，由巴琳达加倍触发来增强所有野兽，最后配合猛猿翻倍攻击。"
+    },
+    {
+      "id": "cunyu-undead-spell-cycle",
+      "name": "亡灵电表流",
+      "tribeIds": [
+        "undead"
+      ],
+      "cardIds": [
+        "BG25_010",
+        "BG25_010",
+        "BG34_692",
+        "BG33_823",
+        "BG33_825",
+        "BG31_835"
+      ],
+      "author": "村雨",
+      "notes": "靠海盗悬赏令或铜须供应资源，反复施放酒馆法术，让被遗忘者纺织工累积全局亡灵攻击。成型后可把海盗换成能反复召唤的亡灵。"
+    },
+    {
+      "id": "cunyu-undead-overflow",
+      "name": "亡灵挤爆流",
+      "tribeIds": [
+        "undead"
+      ],
+      "cardIds": [
+        "BGS_078",
+        "BG34_694",
+        "BG30_129",
+        "BG25_354",
+        "BG37_871",
+        "BG35_883"
+      ],
+      "author": "村雨",
+      "notes": "给亡灵施放邪恶仪式，让鹦鹉触发相关亡语，在满场时把召唤转成古墓捣蛋鬼的全队增益。惊悚管理员发动时也能配合巴琳达。"
+    },
+    {
+      "id": "cunyu-dragon-end-turn-spells",
+      "name": "龙族法术挂机",
+      "tribeIds": [
+        "dragon"
+      ],
+      "cardIds": [
+        "BG32_821",
+        "BG37_023",
+        "BG37_012",
+        "BG31_301",
+        "BG37_011",
+        "BG26_ICC_901"
+      ],
+      "author": "村雨",
+      "notes": "暮光截击飞龙提供多彩幼龙和经济，鳞甲龙君施放巨龙风暴。把要复制的酒馆法术放在手牌最左侧，配合血鳍智者、高效机师和附魔师在回合结束时扩大收益。"
+    },
+    {
+      "id": "cunyu-dragon-red-spells",
+      "name": "龙族法术红龙",
+      "tribeIds": [
+        "dragon"
+      ],
+      "cardIds": [
+        "BG32_822",
+        "BG29_813",
+        "BG29_813",
+        "BG32_822",
+        "BG33_823",
+        "BG33_825"
+      ],
+      "author": "村雨",
+      "notes": "用海盗悬赏令持续施法，强化火铸唤魔师的战斗开始效果。让执念诗心龙站在要保留战斗属性的龙旁边。"
+    },
+    {
+      "id": "cunyu-dragon-kalecgos",
+      "name": "龙族卡雷流",
+      "tribeIds": [
+        "dragon"
+      ],
+      "cardIds": [
+        "BG34_633",
+        "BG22_403",
+        "BG34_633",
+        "BGS_041",
+        "BGS_041",
+        "BG_LOE_077"
+      ],
+      "author": "村雨",
+      "notes": "多打战吼牌，靠卡雷苟斯养全体友方龙。让两张龙族看护员夹着小瞎眼，回合结束借铜须多拿多彩幼龙。"
+    },
+    {
+      "id": "cunyu-dragon-nether",
+      "name": "虚空幼龙挂机",
+      "tribeIds": [
+        "dragon"
+      ],
+      "cardIds": [
+        "BG24_003",
+        "BG28_595",
+        "BG37_012",
+        "BG31_301",
+        "BG31_301",
+        "BG26_ICC_901"
+      ],
+      "author": "村雨",
+      "notes": "生火专家和暮光截击飞龙提供资源。用附魔师和多张高效机师反复触发虚空幼龙，让全体龙成长。"
+    },
+    {
+      "id": "cunyu-aberration-shadow",
+      "name": "电表畸变怪",
+      "tribeIds": [
+        "aberration"
+      ],
+      "cardIds": [
+        "BG36_109",
+        "BG36_109",
+        "BG33_825",
+        "BG33_823",
+        "BG36_113",
+        "BG36_116"
+      ],
+      "author": "村雨",
+      "notes": "借海盗悬赏令或铜须体系持续拿牌，触发疑之影给神明加属性。保留畸变怪死亡位来召唤神明。"
+    },
+    {
+      "id": "cunyu-aberration-ooze",
+      "name": "软泥怪弃牌流",
+      "tribeIds": [
+        "aberration"
+      ],
+      "cardIds": [
+        "BG37_521",
+        "BG37_514",
+        "BG37_052",
+        "BG36_312",
+        "BGFYM_005",
+        "BG36_305"
+      ],
+      "author": "村雨",
+      "notes": "由粘稠软泥怪和噩兆软泥怪生成成长软泥怪，再用暗影魔或招募者弃掉它，让随从和神明成长。"
+    },
+    {
+      "id": "cunyu-mechanical-magnetic",
+      "name": "机械磁力流",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "cardIds": [
+        "BG26_148",
+        "BG26_148",
+        "BG34_175",
+        "BG34_175",
+        "BGS_012",
+        "BG25_354"
+      ],
+      "author": "村雨",
+      "notes": "让回收机的亡语提供磁力牌，再用磁力吸附触发废铁枪骑士，让全队机械成长。坎格尔和瑞文戴尔用来重复回收机亡语。"
+    },
+    {
+      "id": "cunyu-mechanical-divine-shield",
+      "name": "机械圣盾流",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "cardIds": [
+        "BGS_071",
+        "BG33_809",
+        "BG37_173",
+        "BG35_883",
+        "BG37_178",
+        "BG37_182"
+      ],
+      "author": "村雨",
+      "notes": "用明光生成机提高酒馆法术给的攻击力，对电涌圣洁庇护机施法来强化圣盾随从。偏折机器人可准备两张。"
+    },
+    {
+      "id": "cunyu-mechanical-automatons",
+      "name": "机械星元机",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "cardIds": [
+        "BG32_172",
+        "BGS_012",
+        "BG25_354",
+        "BG_DEEP_015",
+        "BG_TTN_401",
+        "BG37_018"
+      ],
+      "author": "村雨",
+      "notes": "借自动装配机和原型构筑机反复召唤星元自动机。配合坎格尔的学徒与瑞文戴尔增加召唤次数。"
+    },
+    {
+      "id": "cunyu-pirate-bounties",
+      "name": "海盗悬赏令",
+      "tribeIds": [
+        "pirate"
+      ],
+      "cardIds": [
+        "BG26_817",
+        "BG33_826",
+        "BG33_826",
+        "BG33_823",
+        "BG33_823",
+        "BG33_825"
+      ],
+      "author": "村雨",
+      "notes": "花金币让罗杰斯产出悬赏令，靠私掠者加倍施放，再由老迈的船长把施法次数转成全体海盗的属性。"
+    },
+    {
+      "id": "cunyu-menagerie-eclectic-musician",
+      "name": "多面乐师挂机",
+      "tribeIds": [
+        "pirate",
+        "elemental",
+        "dragon"
+      ],
+      "cardIds": [
+        "BG26_817",
+        "BGS_126",
+        "BG31_301",
+        "BG22_402",
+        "BG26_ICC_901",
+        "BG37_318"
+      ],
+      "author": "村雨",
+      "notes": "多面乐师在回合结束时强化不同种族的友方随从，达卡莱附魔师和高效机师增加触发次数。"
+    },
+    {
+      "id": "cunyu-quilboar-rally",
+      "name": "野猪进击猪",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "cardIds": [
+        "BG33_885",
+        "BG33_883",
+        "BG23_318",
+        "BG22_402"
+      ],
+      "author": "村雨",
+      "notes": "鲜血精研者叠宝石强度，剃刀沼泽织藤者靠进击给自己贴宝石。前中期用少量随从提高进击牌的出手机会，后期补烈毒或用嘲讽保护后排。"
+    },
+    {
+      "id": "cunyu-quilboar-deathrattle",
+      "name": "野猪亡语猪",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "cardIds": [
+        "BGS_078",
+        "BG26_867",
+        "BG23_017",
+        "BG28_583",
+        "BG35_433",
+        "BG25_354"
+      ],
+      "author": "村雨",
+      "notes": "用鲜血勇士和鲜血精研者提高宝石强度，赤牙荆棘培育师给三只小野猪和鲜血勇士贴复生。让三只小野猪成为最靠左的亡语随从，金刚鹦鹉就能触发其亡语，给全体野猪人贴宝石。"
+    },
+    {
+      "id": "cunyu-quilboar-end-turn-keywords",
+      "name": "关键词挂机猪",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "cardIds": [
+        "BG23_017",
+        "BG22_403",
+        "BG35_431",
+        "BG37_312",
+        "BG31_301",
+        "BG26_ICC_901"
+      ],
+      "author": "村雨",
+      "notes": "把鲜血勇士放在小瞎眼旁边，重复触发战吼来养宝石。用神殿守卫或元素祈咒给大地之歌萨满祭司叠关键词，再用高效机师多触发一次其回合结束效果。"
+    },
+    {
+      "id": "cunyu-quilboar-bonus-keywords",
+      "name": "野猪关键词猪",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "cardIds": [
+        "BGS_078",
+        "BG23_017",
+        "BG37_038",
+        "BG37_034",
+        "BG37_312",
+        "BG25_354"
+      ],
+      "author": "村雨",
+      "notes": "让鲜血勇士成为最靠左的亡语随从，配合金刚鹦鹉提高宝石强度。残暴的刺棘野猪人和神殿守卫提供额外关键词，触发虚触大地祭司给全队贴宝石。"
+    },
+    {
+      "id": "cunyu-demon-bounty-devour",
+      "name": "恶魔电表吞噬",
+      "tribeIds": [
+        "demon"
+      ],
+      "cardIds": [
+        "BG32_892",
+        "BG31_871",
+        "BG31_871",
+        "BG32_873",
+        "BG33_823",
+        "BG33_825"
+      ],
+      "author": "村雨",
+      "notes": "利用海盗悬赏令补经济，施放酒馆法术触发梦境审判官和灰烬腐蚀者。养大酒馆里的随从后，由狂蝠恐惧卫士把属性转给友方恶魔。"
+    },
+    {
+      "id": "cunyu-demon-spell-devour",
+      "name": "恶魔法术吞噬",
+      "tribeIds": [
+        "demon"
+      ],
+      "cardIds": [
+        "BG36_731",
+        "BG36_762",
+        "BG31_871",
+        "BG35_883",
+        "BG32_892",
+        "BG32_873"
+      ],
+      "author": "村雨",
+      "notes": "对恶魔干扰者施法养酒馆，配合巴琳达、梦境审判官与灰烬腐蚀者增加收益。用鬼影幻术师给的理性癫狂和狂蝠恐惧卫士吞食酒馆随从。"
+    },
+    {
+      "id": "cunyu-demon-self-damage",
+      "name": "恶魔受伤流",
+      "tribeIds": [
+        "demon"
+      ],
+      "cardIds": [
+        "BG26_523",
+        "BG32_873",
+        "BG32_892",
+        "BG26_525",
+        "BG26_ICC_901",
+        "BG37_006"
+      ],
+      "author": "村雨",
+      "notes": "用散漫的睡魔补充酒馆法术，施放法术时由梦境审判官对己方英雄造成伤害，反复触发提克迪奥斯强化整队恶魔。"
+    }
+  ]
+}
