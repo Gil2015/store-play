@@ -225,17 +225,22 @@ export function findRelatedLineups(dataset: Dataset, lobby: ReadonlySet<string>)
   for (const lineup of dataset.lineups) {
     const lineupCards = lineup.cardIds.map((id) => cardsById.get(id)!);
     const missingCount = lineupCards.filter((card) => !isCardAvailable(card, lobby)).length;
-    if (missingCount === 0) continue;
+    if (missingCount === 0 || missingCount > 3) continue;
 
-    const matches = lineup.tribeIds.some(matchesTribe) || lineupCards.some((card) =>
-      card.tribeIds === 'all' || card.tribeIds.some(matchesTribe) || card.poolTribeIds?.some(matchesTribe));
+    const matchesPrintedTribe = lineupCards.some((card) => card.tribeIds !== 'all' && card.tribeIds.some(matchesTribe));
+    if (!matchesPrintedTribe && lineupCards.some((card) => card.tribeIds === 'all')) continue;
+
+    const matches = matchesPrintedTribe || lineup.tribeIds.some(matchesTribe) ||
+      lineupCards.some((card) => card.poolTribeIds?.some(matchesTribe));
     if (matches) related.push({ lineup, missingCount });
   }
 
   return related.sort((left, right) => left.missingCount - right.missingCount).map(({ lineup }) => lineup);
 }
 
-export function countCards(dataset: Dataset, lineups: readonly Lineup[]): { card: Card; count: number }[] {
+export type CardSort = 'frequency' | 'tier' | 'tribe';
+
+export function countCards(dataset: Dataset, lineups: readonly Lineup[], sort: CardSort = 'frequency'): { card: Card; count: number }[] {
   const counts = new Map<string, number>();
   for (const lineup of lineups) {
     for (const cardId of new Set(lineup.cardIds)) {
@@ -243,8 +248,24 @@ export function countCards(dataset: Dataset, lineups: readonly Lineup[]): { card
     }
   }
 
-  return dataset.cards.flatMap((card) => {
+  const entries = dataset.cards.flatMap((card) => {
     const count = counts.get(card.id);
     return count === undefined ? [] : [{ card, count }];
-  }).sort((left, right) => right.count - left.count);
+  });
+
+  const byFrequency = (left: (typeof entries)[number], right: (typeof entries)[number]) => right.count - left.count;
+  if (sort === 'frequency') return entries.sort(byFrequency);
+
+  const byTier = (left: (typeof entries)[number], right: (typeof entries)[number]) =>
+    right.card.tier - left.card.tier || byFrequency(left, right);
+  if (sort === 'tier') return entries.sort(byTier);
+
+  const tribeOrder = new Map(dataset.tribes.map(({ id }, index) => [id, index]));
+  const lastTribe = dataset.tribes.length;
+  const cardTribeRank = (card: Card) => {
+    if (card.kind === 'spell') return lastTribe + 2;
+    if (card.tribeIds === 'all') return lastTribe;
+    return Math.min(lastTribe + 1, ...card.tribeIds.map((id) => tribeOrder.get(id) ?? lastTribe + 1));
+  };
+  return entries.sort((left, right) => cardTribeRank(left.card) - cardTribeRank(right.card) || byTier(left, right));
 }

@@ -2,7 +2,7 @@ import { Anchor, Bird, ChartNoAxesColumnIncreasing, Check, ChevronDown, CircleDo
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { countCards, filterLineups, findRelatedLineups, isCardAvailable, parseDataset } from './library'
-import type { Card, Lineup } from './library'
+import type { Card, CardSort, Lineup } from './library'
 import seedData from './data/37.2.json'
 
 const dataset = parseDataset(JSON.stringify(seedData))
@@ -123,15 +123,10 @@ function LineupPanel({ lineup, openCard, lobby }: {
           )
         })}
       </ul>
-      {(lineup.notes || lineup.sourceUrl) && (
+      {lineup.notes && (
         <details className="lineup-details">
           <summary>打法 <ChevronDown size={14} aria-hidden="true" /></summary>
-          {lineup.notes && <p>{lineup.notes}</p>}
-          {lineup.sourceUrl && (
-            <div className="lineup-source">
-              <a href={lineup.sourceUrl} target="_blank" rel="noreferrer">查看原帖</a>
-            </div>
-          )}
+          <p>{lineup.notes}</p>
         </details>
       )}
     </article>
@@ -143,6 +138,7 @@ export function App() {
   const [selectedCardIds, setSelectedCardIds] = useState<string[]>([])
   const [openCard, setOpenCard] = useState<Card | null>(null)
   const [pane, setPane] = useState<'lineups' | 'cards'>('lineups')
+  const [cardSort, setCardSort] = useState<CardSort>('frequency')
   const lobbyFilters = useRef<HTMLElement>(null)
 
   const lobbyTribes = new Set(lobby)
@@ -151,7 +147,7 @@ export function App() {
   const matchesSelectedCards = (lineup: Lineup) => selectedCardIds.every(id => lineup.cardIds.includes(id))
   const lineups = lobbyLineups.filter(matchesSelectedCards)
   const relatedLineups = findRelatedLineups(dataset, lobbyTribes).filter(matchesSelectedCards)
-  const frequencies = countCards(dataset, lobbyLineups)
+  const frequencies = countCards(dataset, lobbyLineups, cardSort)
 
   function resetMatch() {
     setLobby([])
@@ -191,7 +187,7 @@ export function App() {
           <div className="section-heading filter-heading">
             <h2 id="lobby-heading">本局种族</h2>
             <button className="button button-quiet" onClick={resetMatch} type="button">
-              <RotateCcw size={15} aria-hidden="true" /> 新对局
+              <RotateCcw size={15} aria-hidden="true" /> 重置
             </button>
           </div>
           <div className="lobby-picks" role="group" aria-label="本局种族筛选">
@@ -266,31 +262,42 @@ export function App() {
           </section>
 
           <section className="results-pane frequency-pane" data-active={pane === 'cards'} aria-labelledby="frequency-heading">
-            <div className="section-heading result-heading">
-              <h2 id="frequency-heading"><ChartNoAxesColumnIncreasing size={20} aria-hidden="true" /> 单卡频次</h2>
-              <span>{frequencies.length} 张</span>
+            <div className="section-heading result-heading frequency-heading">
+              <h2 id="frequency-heading"><ChartNoAxesColumnIncreasing size={20} aria-hidden="true" /> 单卡</h2>
+              <select className="card-sort" aria-label="单卡排序" value={cardSort}
+                onChange={event => setCardSort(event.target.value as CardSort)}>
+                <option value="frequency">按频次</option>
+                <option value="tier">按星级</option>
+                <option value="tribe">按种族</option>
+              </select>
             </div>
-            {frequencies.length > 0 ? (
-              <ol className="frequency-list">
-                {frequencies.map(({ card, count }) => (
-                  <li key={card.id}>
-                    <button className="frequency-row" type="button" aria-pressed={selectedCardIds.includes(card.id)}
-                      onClick={() => toggleCard(card.id)}>
-                      <span className="frequency-check" aria-hidden="true"><Check size={12} /></span>
-                      <CardPortrait card={card} />
-                      <span className="frequency-info">
-                        <span className="card-name">{card.name}</span>
-                        <span className="card-tribe">{card.tier} 星 · {cardLabel(card)}</span>
-                      </span>
-                      <span className="frequency-value">
-                        <span aria-label={`出现于 ${count} / ${lobbyLineups.length} 套`}><strong>{count}</strong> / {lobbyLineups.length} 套</span>
-                        <span className="frequency-track" aria-hidden="true"><span style={{ width: `${count / lobbyLineups.length * 100}%` }} /></span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            ) : <div className="empty-state"><ChartNoAxesColumnIncreasing size={24} aria-hidden="true" /><p>当前没有单卡统计</p></div>}
+            <div className="frequency-table">
+              <div className="frequency-table-heading">
+                <span>卡牌</span>
+                <span aria-live="polite">{frequencies.length} 张</span>
+              </div>
+              {frequencies.length > 0 ? (
+                <ol className="frequency-list">
+                  {frequencies.map(({ card, count }) => (
+                    <li key={card.id}>
+                      <button className="frequency-row" type="button" aria-pressed={selectedCardIds.includes(card.id)}
+                        onClick={() => toggleCard(card.id)}>
+                        <span className="frequency-check" aria-hidden="true"><Check size={12} /></span>
+                        <CardPortrait card={card} />
+                        <span className="frequency-info">
+                          <span className="card-name">{card.name}</span>
+                          <span className="card-tribe">{card.tier} 星 · {cardLabel(card)}</span>
+                        </span>
+                        <span className="frequency-value">
+                          <span aria-label={`出现于 ${count} / ${lobbyLineups.length} 套`}><strong>{count}</strong> / {lobbyLineups.length} 套</span>
+                          <span className="frequency-track" aria-hidden="true"><span style={{ width: `${count / lobbyLineups.length * 100}%` }} /></span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              ) : <div className="frequency-empty">当前没有单卡</div>}
+            </div>
           </section>
         </div>
       </main>

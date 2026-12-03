@@ -145,7 +145,8 @@
     {"id": "BG28_309", "name": "木乃伊工匠", "tier": 3, "kind": "minion", "tribeIds": ["undead"], "text": "亡语：使一个不同的友方亡灵获得复生。", "attack": 5, "health": 2},
     {"id": "BG37_876", "name": "被缚的影魔", "tier": 5, "kind": "minion", "tribeIds": ["undead"], "text": "每当一个友方亡语随从死亡，你的亡灵在本局对战中拥有+2攻击力（无论它们在哪）。", "attack": 4, "health": 8},
     {"id": "BG37_Giant_822", "name": "时空扭曲梦魇", "tier": 5, "kind": "minion", "tribeIds": ["undead"], "text": "亡语：使一个不同的友方亡灵获得“亡语：召唤一个时空扭曲梦魇”。", "attack": 8, "health": 5},
-    {"id": "BG32_891", "name": "影舞者", "tier": 4, "kind": "minion", "tribeIds": ["demon"], "text": "嘲讽。亡语：获取一张富足之杖。", "attack": 4, "health": 3}
+    {"id": "BG32_891", "name": "影舞者", "tier": 4, "kind": "minion", "tribeIds": ["demon"], "text": "嘲讽。亡语：获取一张富足之杖。", "attack": 4, "health": 3},
+    {"id": "BG37_Giant_500", "name": "时空扭曲哈霍兰", "tier": 5, "kind": "minion", "tribeIds": ["undead", "beast"], "text": "每当你使用一张亡语或进击随从牌，触发其亡语和进击效果。", "attack": 8, "health": 9}
   ],
   "lineups": [
     {
@@ -989,6 +990,23 @@
       "author": "炉石传说—炉指导",
       "notes": "用瑞文戴尔重复触发鬼影幻术师和影舞者的亡语来补酒馆法术。邪火咒龙增加法术给的属性，再让狂蝠恐惧卫士把酒馆随从的属性吞给恶魔。",
       "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+    },
+    {
+      "id": "050",
+      "name": "手搓挤爆流",
+      "tribeIds": [
+        "undead"
+      ],
+      "cardIds": [
+        "BGS_078",
+        "BG37_Giant_500",
+        "BG30_129",
+        "BG35_883",
+        "BG_LOE_077",
+        "BG25_354"
+      ],
+      "author": "炉石豆哥",
+      "notes": "在大型时空扭曲用 1 枚时光标记拿到时空扭曲哈霍兰，给它施放邪恶仪式，并让它成为最靠左的亡语随从。招募阶段反复打出能召唤随从的亡语或进击牌，由哈霍兰即时触发，满场时让古墓捣蛋鬼给全队永久成长。战斗中还可由鹦鹉和瑞文戴尔补触发。"
     }
   ]
 }
