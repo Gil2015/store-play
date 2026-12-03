@@ -197,6 +197,11 @@ export function parseDataset(json: string): Dataset {
   return { schemaVersion: 1, patch, tribes, cards, lineups };
 }
 
+export function isCardAvailable(card: Card, lobby: ReadonlySet<string>): boolean {
+  const poolTribes = card.poolTribeIds ?? card.tribeIds;
+  return lobby.size === 0 || poolTribes.length === 0 || poolTribes.some((id) => lobby.has(id));
+}
+
 export function filterLineups(dataset: Dataset, lobbyTribeIds: Iterable<string>): Lineup[] {
   const lobby = new Set(lobbyTribeIds);
   if (lobby.size === 0) return [...dataset.lineups];
@@ -204,9 +209,7 @@ export function filterLineups(dataset: Dataset, lobbyTribeIds: Iterable<string>)
 
   return dataset.lineups.filter((lineup) => lineup.cardIds.every((cardId) => {
     const card = cardsById.get(cardId);
-    if (!card) return false;
-    const poolTribes = card.poolTribeIds ?? card.tribeIds;
-    return poolTribes.length === 0 || poolTribes.some((id) => lobby.has(id));
+    return card !== undefined && isCardAvailable(card, lobby);
   }));
 }
 

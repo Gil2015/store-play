@@ -1,7 +1,7 @@
 import { Anchor, Bird, ChartNoAxesColumnIncreasing, Check, ChevronDown, CircleDot, Cog, Fish, Flame, Ghost, Layers3, PawPrint, RotateCcw, Skull, Sparkles, Star, Swords, X, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { countCards, filterLineups, parseDataset } from './library'
+import { countCards, filterLineups, isCardAvailable, parseDataset } from './library'
 import type { Card, Lineup } from './library'
 import seedData from './data/37.2.json'
 
@@ -81,7 +81,11 @@ function CardDialog({ card, onClose }: { card: Card; onClose: () => void }) {
   )
 }
 
-function LineupPanel({ lineup, openCard }: { lineup: Lineup; openCard: (card: Card) => void }) {
+function LineupPanel({ lineup, openCard, lobby }: {
+  lineup: Lineup
+  openCard: (card: Card) => void
+  lobby?: ReadonlySet<string>
+}) {
   const orderedCards = lineup.cardIds.map(id => cards.get(id)!).sort((left, right) => {
     if (left.kind !== right.kind) return left.kind === 'minion' ? -1 : 1
     return right.tier - left.tier
@@ -97,21 +101,26 @@ function LineupPanel({ lineup, openCard }: { lineup: Lineup; openCard: (card: Ca
         <span className="lineup-id" title={`阵容 ID ${lineup.id}`}>#{lineup.id}</span>
       </div>
       <ul className="lineup-cards" aria-label="阵容卡牌">
-        {orderedCards.map((card, index) => (
-          <li key={`${card.id}-${index}`} className="card-tile">
-            <button type="button" className="card-tile-button" title={card.name} aria-label={`查看${card.name}详情`}
-              onClick={() => openCard(card)}>
-              <span className="tile-art">
-                <CardPortrait card={card} />
-                <span className="tier" aria-label={`${card.tier}星`}><Star size={10} fill="currentColor" aria-hidden="true" />{card.tier}</span>
-              </span>
-              <span className="tile-caption">
-                <span className="card-name">{card.name}</span>
-                <span className="card-tribe">{cardLabel(card)}</span>
-              </span>
-            </button>
-          </li>
-        ))}
+        {orderedCards.map((card, index) => {
+          const unavailable = lobby !== undefined && !isCardAvailable(card, lobby)
+          const availability = unavailable ? '（本局不可用）' : ''
+          return (
+            <li key={`${card.id}-${index}`} className="card-tile">
+              <button type="button" className="card-tile-button" data-unavailable={unavailable || undefined}
+                title={`${card.name}${availability}`} aria-label={`查看${card.name}详情${availability}`}
+                onClick={() => openCard(card)}>
+                <span className="tile-art">
+                  <CardPortrait card={card} />
+                  <span className="tier" aria-label={`${card.tier}星`}><Star size={10} fill="currentColor" aria-hidden="true" />{card.tier}</span>
+                </span>
+                <span className="tile-caption">
+                  <span className="card-name">{card.name}</span>
+                  <span className="card-tribe">{cardLabel(card)}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
       {(lineup.notes || lineup.sourceUrl) && (
         <details className="lineup-details">
@@ -135,11 +144,14 @@ export function App() {
   const [pane, setPane] = useState<'lineups' | 'cards'>('lineups')
   const lobbyFilters = useRef<HTMLElement>(null)
 
-  const lobbyLineups = filterLineups(dataset, lobby)
+  const lobbyTribes = new Set(lobby)
+  const lobbyLineups = filterLineups(dataset, lobbyTribes)
   const hasSelection = selectedCardIds.length > 0
-  const lineups = hasSelection
-    ? lobbyLineups.filter(lineup => selectedCardIds.every(id => lineup.cardIds.includes(id)))
-    : lobbyLineups
+  const matchesSelectedCards = (lineup: Lineup) => selectedCardIds.every(id => lineup.cardIds.includes(id))
+  const lineups = lobbyLineups.filter(matchesSelectedCards)
+  const lobbyLineupIds = new Set(lobbyLineups.map(lineup => lineup.id))
+  const relatedLineups = dataset.lineups.filter(lineup =>
+    !lobbyLineupIds.has(lineup.id) && lineup.tribeIds.some(id => lobbyTribes.has(id)) && matchesSelectedCards(lineup))
   const frequencies = countCards(dataset, lobbyLineups)
 
   function resetMatch() {
@@ -238,7 +250,19 @@ export function App() {
                 {lineups.map(lineup => <LineupPanel key={lineup.id} lineup={lineup} openCard={setOpenCard} />)}
               </div>
             ) : (
-              <div className="empty-state"><Layers3 size={24} aria-hidden="true" /><p>{hasSelection ? '当前没有包含所选卡牌的阵容' : '当前筛选下没有阵容'}</p></div>
+              <div className="empty-state"><Layers3 size={24} aria-hidden="true" /><p>{hasSelection ? '当前没有包含所选卡牌的可成型阵容' : '当前没有可成型的阵容'}</p></div>
+            )}
+            {relatedLineups.length > 0 && (
+              <details className="related-lineups">
+                <summary className="related-lineups-toggle">
+                  <span className="related-lineups-title"><Layers3 size={17} aria-hidden="true" /> 相关阵容</span>
+                  <span className="related-lineups-count">{relatedLineups.length} 套</span>
+                  <ChevronDown className="related-lineups-chevron" size={16} aria-hidden="true" />
+                </summary>
+                <div className="lineup-list">
+                  {relatedLineups.map(lineup => <LineupPanel key={lineup.id} lineup={lineup} lobby={lobbyTribes} openCard={setOpenCard} />)}
+                </div>
+              </details>
             )}
           </section>
 
