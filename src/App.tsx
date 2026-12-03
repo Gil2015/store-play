@@ -1,7 +1,7 @@
 import { Anchor, Bird, ChartNoAxesColumnIncreasing, Check, ChevronDown, CircleDot, Cog, Fish, Flame, Ghost, Layers3, PawPrint, RotateCcw, Skull, Sparkles, Star, Swords, X, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { countCards, filterLineups, isCardAvailable, parseDataset } from './library'
+import { countCards, filterLineups, findRelatedLineups, isCardAvailable, parseDataset } from './library'
 import type { Card, Lineup } from './library'
 import seedData from './data/37.2.json'
 
@@ -19,8 +19,9 @@ const tribeIcons = new Map<string, LucideIcon>([
 function CardPortrait({ card, enlarged = false }: { card: Card; enlarged?: boolean }) {
   const [failedLocal, setFailedLocal] = useState(false)
   const [failedRemote, setFailedRemote] = useState(false)
-  const tribe = card.tribeIds[0]
-  const Icon = card.kind === 'spell' ? Sparkles : tribeIcons.get(tribe) ?? Swords
+  const tribe = card.tribeIds === 'all' ? undefined : card.tribeIds[0]
+  const tribeIcon = tribe ? tribeIcons.get(tribe) : undefined
+  const Icon = card.kind === 'spell' ? Sparkles : tribeIcon ?? Swords
   const localUrl = localArtwork[`./assets/cards/${card.id}.webp`]
   const useLocal = localUrl && !failedLocal
   const url = useLocal ? localUrl : `https://art.hearthstonejson.com/v1/256x/${encodeURIComponent(card.id)}.webp`
@@ -37,7 +38,7 @@ function CardPortrait({ card, enlarged = false }: { card: Card; enlarged?: boole
 }
 
 function cardLabel(card: Card) {
-  const names = card.tribeIds.map(id => tribalNames.get(id)).join(' / ')
+  const names = card.tribeIds === 'all' ? '全部种族' : card.tribeIds.map(id => tribalNames.get(id)).join(' / ')
   if (card.kind === 'spell') return names ? `酒馆法术 · ${names}` : '酒馆法术'
   return names || '中立'
 }
@@ -149,9 +150,7 @@ export function App() {
   const hasSelection = selectedCardIds.length > 0
   const matchesSelectedCards = (lineup: Lineup) => selectedCardIds.every(id => lineup.cardIds.includes(id))
   const lineups = lobbyLineups.filter(matchesSelectedCards)
-  const lobbyLineupIds = new Set(lobbyLineups.map(lineup => lineup.id))
-  const relatedLineups = dataset.lineups.filter(lineup =>
-    !lobbyLineupIds.has(lineup.id) && lineup.tribeIds.some(id => lobbyTribes.has(id)) && matchesSelectedCards(lineup))
+  const relatedLineups = findRelatedLineups(dataset, lobbyTribes).filter(matchesSelectedCards)
   const frequencies = countCards(dataset, lobbyLineups)
 
   function resetMatch() {

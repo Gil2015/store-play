@@ -8,7 +8,7 @@ export interface Card {
   name: string;
   tier: number;
   kind: 'minion' | 'spell';
-  tribeIds: string[];
+  tribeIds: string[] | 'all';
   poolTribeIds?: string[];
   text?: string;
   attack?: number;
@@ -147,8 +147,10 @@ export function parseDataset(json: string): Dataset {
     if (typeof tier !== 'number' || !Number.isInteger(tier) || tier < 1 || tier > 7) {
       throw new Error(`「${name}」的酒馆等级需要是 1 至 7 的整数。`);
     }
-    const cardTribes = readReferences(card.tribeIds, `「${name}」的入池种族`, knownTribes);
-    checkDistinct(cardTribes, `「${name}」的入池种族`);
+    const cardTribes = card.tribeIds === 'all'
+      ? 'all'
+      : readReferences(card.tribeIds, `「${name}」的牌面种族`, knownTribes);
+    if (cardTribes !== 'all') checkDistinct(cardTribes, `「${name}」的牌面种族`);
     const poolTribeIds = card.poolTribeIds === undefined
       ? undefined
       : readReferences(card.poolTribeIds, `「${name}」的额外入池条件`, knownTribes);
@@ -199,7 +201,7 @@ export function parseDataset(json: string): Dataset {
 
 export function isCardAvailable(card: Card, lobby: ReadonlySet<string>): boolean {
   const poolTribes = card.poolTribeIds ?? card.tribeIds;
-  return lobby.size === 0 || poolTribes.length === 0 || poolTribes.some((id) => lobby.has(id));
+  return lobby.size === 0 || poolTribes === 'all' || poolTribes.length === 0 || poolTribes.some((id) => lobby.has(id));
 }
 
 export function filterLineups(dataset: Dataset, lobbyTribeIds: Iterable<string>): Lineup[] {
@@ -211,6 +213,26 @@ export function filterLineups(dataset: Dataset, lobbyTribeIds: Iterable<string>)
     const card = cardsById.get(cardId);
     return card !== undefined && isCardAvailable(card, lobby);
   }));
+}
+
+export function findRelatedLineups(dataset: Dataset, lobby: ReadonlySet<string>): Lineup[] {
+  if (lobby.size === 0) return [];
+
+  const cardsById = new Map(dataset.cards.map((card) => [card.id, card]));
+  const matchesTribe = (id: string) => lobby.has(id);
+  const related: { lineup: Lineup; missingCount: number }[] = [];
+
+  for (const lineup of dataset.lineups) {
+    const lineupCards = lineup.cardIds.map((id) => cardsById.get(id)!);
+    const missingCount = lineupCards.filter((card) => !isCardAvailable(card, lobby)).length;
+    if (missingCount === 0) continue;
+
+    const matches = lineup.tribeIds.some(matchesTribe) || lineupCards.some((card) =>
+      card.tribeIds === 'all' || card.tribeIds.some(matchesTribe) || card.poolTribeIds?.some(matchesTribe));
+    if (matches) related.push({ lineup, missingCount });
+  }
+
+  return related.sort((left, right) => left.missingCount - right.missingCount).map(({ lineup }) => lineup);
 }
 
 export function countCards(dataset: Dataset, lineups: readonly Lineup[]): { card: Card; count: number }[] {
