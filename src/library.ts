@@ -10,6 +10,10 @@ export interface Card {
   kind: 'minion' | 'spell';
   tribeIds: string[];
   poolTribeIds?: string[];
+  text?: string;
+  attack?: number;
+  health?: number;
+  cost?: number;
 }
 
 export interface Lineup {
@@ -28,18 +32,6 @@ export interface Dataset {
   tribes: Tribe[];
   cards: Card[];
   lineups: Lineup[];
-}
-
-export interface ImportPreview {
-  mode: 'append' | 'replace';
-  dataset: Dataset;
-  added: Lineup[];
-  updated: Lineup[];
-  unchanged: number;
-  removed: number;
-  addedCards: number;
-  updatedCards: number;
-  changed: boolean;
 }
 
 type Fields = Record<string, unknown>;
@@ -61,6 +53,14 @@ function readText(value: unknown, label: string): string {
 function readOptionalText(value: unknown, label: string): string | undefined {
   if (value === undefined || value === '') return undefined;
   return readText(value, label);
+}
+
+function readOptionalStat(value: unknown, label: string): number | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
+    throw new Error(`${label}需要是非负整数。`);
+  }
+  return value;
 }
 
 function readId(value: unknown, label: string): string {
@@ -107,7 +107,7 @@ function readSourceUrl(value: unknown, label: string): string | undefined {
     const parsed = new URL(url);
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
   } catch {
-    // Report the same import error for invalid URLs and unsupported protocols.
+    // Report the same validation error for invalid URLs and unsupported protocols.
   }
   throw new Error(`${label}需要是有效的 HTTP 或 HTTPS 链接。`);
 }
@@ -149,10 +149,22 @@ export function parseDataset(json: string): Dataset {
     }
     const cardTribes = readReferences(card.tribeIds, `「${name}」的入池种族`, knownTribes);
     checkDistinct(cardTribes, `「${name}」的入池种族`);
-    if (card.poolTribeIds === undefined) return { id, name, tier, kind, tribeIds: cardTribes };
-    const poolTribeIds = readReferences(card.poolTribeIds, `「${name}」的额外入池条件`, knownTribes);
-    checkDistinct(poolTribeIds, `「${name}」的额外入池条件`);
-    return { id, name, tier, kind, tribeIds: cardTribes, poolTribeIds };
+    const poolTribeIds = card.poolTribeIds === undefined
+      ? undefined
+      : readReferences(card.poolTribeIds, `「${name}」的额外入池条件`, knownTribes);
+    if (poolTribeIds) checkDistinct(poolTribeIds, `「${name}」的额外入池条件`);
+    return {
+      id,
+      name,
+      tier,
+      kind,
+      tribeIds: cardTribes,
+      poolTribeIds,
+      text: readOptionalText(card.text, `「${name}」的卡牌效果`),
+      attack: readOptionalStat(card.attack, `「${name}」的攻击力`),
+      health: readOptionalStat(card.health, `「${name}」的生命值`),
+      cost: readOptionalStat(card.cost, `「${name}」的费用`),
+    };
   });
   const cardIds = cards.map(({ id }) => id);
   checkDistinct(cardIds, '卡牌');
@@ -161,7 +173,10 @@ export function parseDataset(json: string): Dataset {
   const lineups = readList(fields.lineups, '阵容', (item, index): Lineup => {
     const label = `第 ${index + 1} 套阵容`;
     const lineup = readObject(item, label);
-    const id = readId(lineup.id, `${label} ID`);
+    const id = readText(lineup.id, `${label} ID`);
+    if (!/^[0-9]{3}$/.test(id) || id === '000') {
+      throw new Error(`${label} ID 需要是 001 至 999 的三位数字字符串。`);
+    }
     const name = readText(lineup.name, `${label}名称`);
     const lineupTribes = readReferences(lineup.tribeIds, `「${name}」的流派种族`, knownTribes);
     checkDistinct(lineupTribes, `「${name}」的流派种族`);
@@ -182,79 +197,17 @@ export function parseDataset(json: string): Dataset {
   return { schemaVersion: 1, patch, tribes, cards, lineups };
 }
 
-function mergeById<T extends { id: string }>(current: readonly T[], incoming: readonly T[]) {
-  const merged = new Map(current.map((item) => [item.id, item]));
-  const added: T[] = [];
-  const updated: T[] = [];
-
-  for (const item of incoming) {
-    const existing = merged.get(item.id);
-    if (existing === undefined) {
-      added.push(item);
-    } else if (JSON.stringify(existing) !== JSON.stringify(item)) {
-      updated.push(item);
-    }
-    merged.set(item.id, item);
-  }
-
-  return { items: [...merged.values()], added, updated };
-}
-
-export function previewImport(current: Dataset | null, incoming: Dataset): ImportPreview {
-  if (!current || current.patch !== incoming.patch) {
-    return {
-      mode: 'replace',
-      dataset: incoming,
-      added: incoming.lineups,
-      updated: [],
-      unchanged: 0,
-      removed: current?.lineups.length ?? 0,
-      addedCards: incoming.cards.length,
-      updatedCards: 0,
-      changed: true,
-    };
-  }
-
-  const tribes = mergeById(current.tribes, incoming.tribes);
-  const cards = mergeById(current.cards, incoming.cards);
-  const lineups = mergeById(current.lineups, incoming.lineups);
-  return {
-    mode: 'append',
-    dataset: { ...current, tribes: tribes.items, cards: cards.items, lineups: lineups.items },
-    added: lineups.added,
-    updated: lineups.updated,
-    unchanged: incoming.lineups.length - lineups.added.length - lineups.updated.length,
-    removed: 0,
-    addedCards: cards.added.length,
-    updatedCards: cards.updated.length,
-    changed: [tribes, cards, lineups].some(({ added, updated }) => added.length + updated.length > 0),
-  };
-}
-
-export function filterLineups(
-  dataset: Dataset,
-  lobbyTribeIds: Iterable<string>,
-  flowTribeIds: Iterable<string> = [],
-): Lineup[] {
+export function filterLineups(dataset: Dataset, lobbyTribeIds: Iterable<string>): Lineup[] {
   const lobby = new Set(lobbyTribeIds);
-  const flow = new Set(flowTribeIds);
+  if (lobby.size === 0) return [...dataset.lineups];
   const cardsById = new Map(dataset.cards.map((card) => [card.id, card]));
 
-  return dataset.lineups.filter((lineup) => {
-    if (flow.size > 0 && !lineup.tribeIds.some((id) => flow.has(id))) return false;
-    if (lobby.size === 0) return true;
-    return lineup.cardIds.every((cardId) => {
-      const card = cardsById.get(cardId);
-      if (!card) return false;
-      const poolTribes = card.poolTribeIds ?? card.tribeIds;
-      return poolTribes.length === 0 || poolTribes.some((id) => lobby.has(id));
-    });
-  });
-}
-
-export function availableFlowTribes(dataset: Dataset, lobbyLineups: readonly Lineup[]): Tribe[] {
-  const usedTribes = new Set(lobbyLineups.flatMap((lineup) => lineup.tribeIds));
-  return dataset.tribes.filter((tribe) => usedTribes.has(tribe.id));
+  return dataset.lineups.filter((lineup) => lineup.cardIds.every((cardId) => {
+    const card = cardsById.get(cardId);
+    if (!card) return false;
+    const poolTribes = card.poolTribeIds ?? card.tribeIds;
+    return poolTribes.length === 0 || poolTribes.some((id) => lobby.has(id));
+  }));
 }
 
 export function countCards(dataset: Dataset, lineups: readonly Lineup[]): { card: Card; count: number }[] {

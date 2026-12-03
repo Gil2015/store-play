@@ -1,14 +1,13 @@
-import { Anchor, Bird, ChartNoAxesColumnIncreasing, ChevronDown, CircleDot, Cog, Database, Fish, Flame, Ghost, Layers3, PawPrint, RotateCcw, Skull, Sparkles, Star, Swords, Zap } from 'lucide-react'
+import { Anchor, Bird, ChartNoAxesColumnIncreasing, Check, ChevronDown, CircleDot, Cog, Fish, Flame, Ghost, Layers3, PawPrint, RotateCcw, Skull, Sparkles, Star, Swords, X, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { LibraryDialog } from './LibraryDialog'
-import { availableFlowTribes, countCards, filterLineups, parseDataset } from './library'
-import type { Card, Lineup, Tribe } from './library'
-import { initializeLibrary } from './storage'
-import type { LibrarySnapshot } from './storage'
+import { useEffect, useRef, useState } from 'react'
+import { countCards, filterLineups, parseDataset } from './library'
+import type { Card, Lineup } from './library'
 import seedData from './data/37.2.json'
 
-const seed = parseDataset(JSON.stringify(seedData))
+const dataset = parseDataset(JSON.stringify(seedData))
+const tribalNames = new Map(dataset.tribes.map(tribe => [tribe.id, tribe.name]))
+const cards = new Map(dataset.cards.map(card => [card.id, card]))
 const localArtwork = import.meta.glob<string>('./assets/cards/*.webp', { eager: true, import: 'default', query: '?url&no-inline' })
 
 const tribeIcons = new Map<string, LucideIcon>([
@@ -17,27 +16,7 @@ const tribeIcons = new Map<string, LucideIcon>([
   ['undead', Skull], ['aberration', Ghost],
 ])
 
-function toggleSelection(selection: string[], id: string) {
-  return selection.includes(id) ? selection.filter(selected => selected !== id) : [...selection, id]
-}
-
-function TribeButtons({ tribes, selected, onToggle }: {
-  tribes: Tribe[]
-  selected: string[]
-  onToggle: (id: string) => void
-}) {
-  return tribes.map(tribe => {
-    const Icon = tribeIcons.get(tribe.id) ?? CircleDot
-    return (
-      <button key={tribe.id} className="tribe-chip" data-tribe={tribe.id}
-        type="button" aria-pressed={selected.includes(tribe.id)} onClick={() => onToggle(tribe.id)}>
-        <Icon size={16} aria-hidden="true" /> {tribe.name}
-      </button>
-    )
-  })
-}
-
-function CardPortrait({ card }: { card: Card }) {
+function CardPortrait({ card, enlarged = false }: { card: Card; enlarged?: boolean }) {
   const [failedLocal, setFailedLocal] = useState(false)
   const [failedRemote, setFailedRemote] = useState(false)
   const tribe = card.tribeIds[0]
@@ -50,24 +29,59 @@ function CardPortrait({ card }: { card: Card }) {
     <span className="card-portrait" data-tribe={tribe} data-kind={card.kind} aria-hidden="true">
       <Icon className="portrait-mark" size={28} strokeWidth={1.35} />
       {!failedRemote && (
-        <img src={url} alt="" loading="lazy" decoding="async" draggable="false"
+        <img src={url} alt="" loading={enlarged ? 'eager' : 'lazy'} decoding="async" draggable="false"
           onError={() => useLocal ? setFailedLocal(true) : setFailedRemote(true)} />
       )}
     </span>
   )
 }
 
-function cardLabel(card: Card, tribalNames: Map<string, string>) {
+function cardLabel(card: Card) {
   const names = card.tribeIds.map(id => tribalNames.get(id)).join(' / ')
   if (card.kind === 'spell') return names ? `酒馆法术 · ${names}` : '酒馆法术'
   return names || '中立'
 }
 
-function LineupPanel({ lineup, cards, tribalNames }: {
-  lineup: Lineup
-  cards: Map<string, Card>
-  tribalNames: Map<string, string>
-}) {
+function CardDialog({ card, onClose }: { card: Card; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    dialog.current?.showModal()
+  }, [])
+
+  return (
+    <dialog ref={dialog} className="card-dialog" aria-labelledby="card-dialog-title" onClose={onClose}
+      onClick={event => {
+        if (event.target === event.currentTarget) dialog.current?.close()
+      }}>
+      <div className="card-dialog-header">
+        <h2 id="card-dialog-title">{card.name}</h2>
+        <button type="button" className="dialog-close" aria-label="关闭卡牌详情" onClick={() => dialog.current?.close()}>
+          <X size={17} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="card-dialog-body">
+        <div className="card-dialog-art"><CardPortrait card={card} enlarged /></div>
+        <div className="card-dialog-info">
+          <div className="card-dialog-meta">
+            <span>{card.tier} 星</span>
+            <span>{cardLabel(card)}</span>
+          </div>
+          {(card.attack !== undefined || card.health !== undefined || card.cost !== undefined) && (
+            <div className="card-dialog-stats">
+              {card.attack !== undefined && <span>攻击力 {card.attack}</span>}
+              {card.health !== undefined && <span>生命值 {card.health}</span>}
+              {card.cost !== undefined && <span>{card.cost} 枚铸币</span>}
+            </div>
+          )}
+          <p className="card-dialog-text">{card.text ?? '暂无卡牌效果'}</p>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+
+function LineupPanel({ lineup, openCard }: { lineup: Lineup; openCard: (card: Card) => void }) {
   const orderedCards = lineup.cardIds.map(id => cards.get(id)!).sort((left, right) => {
     if (left.kind !== right.kind) return left.kind === 'minion' ? -1 : 1
     return right.tier - left.tier
@@ -80,29 +94,32 @@ function LineupPanel({ lineup, cards, tribalNames }: {
         <div className="lineup-tags">
           {lineup.tribeIds.map(id => <span className="lineup-tag" data-tribe={id} key={id}>{tribalNames.get(id)}</span>)}
         </div>
+        <span className="lineup-id" title={`阵容 ID ${lineup.id}`}>#{lineup.id}</span>
       </div>
       <ul className="lineup-cards" aria-label="阵容卡牌">
         {orderedCards.map((card, index) => (
           <li key={`${card.id}-${index}`} className="card-tile">
-            <div className="tile-art">
-              <CardPortrait card={card} />
-              <span className="tier" aria-label={`${card.tier}星`}><Star size={10} fill="currentColor" aria-hidden="true" />{card.tier}</span>
-            </div>
-            <div className="tile-caption">
-              <span className="card-name">{card.name}</span>
-              <span className="card-tribe">{cardLabel(card, tribalNames)}</span>
-            </div>
+            <button type="button" className="card-tile-button" title={card.name} aria-label={`查看${card.name}详情`}
+              onClick={() => openCard(card)}>
+              <span className="tile-art">
+                <CardPortrait card={card} />
+                <span className="tier" aria-label={`${card.tier}星`}><Star size={10} fill="currentColor" aria-hidden="true" />{card.tier}</span>
+              </span>
+              <span className="tile-caption">
+                <span className="card-name">{card.name}</span>
+                <span className="card-tribe">{cardLabel(card)}</span>
+              </span>
+            </button>
           </li>
         ))}
       </ul>
-      {(lineup.notes || lineup.author || lineup.sourceUrl) && (
+      {(lineup.notes || lineup.sourceUrl) && (
         <details className="lineup-details">
-          <summary>打法与来源 <ChevronDown size={14} aria-hidden="true" /></summary>
+          <summary>打法 <ChevronDown size={14} aria-hidden="true" /></summary>
           {lineup.notes && <p>{lineup.notes}</p>}
-          {(lineup.author || lineup.sourceUrl) && (
+          {lineup.sourceUrl && (
             <div className="lineup-source">
-              {lineup.author && <span>作者 {lineup.author}</span>}
-              {lineup.sourceUrl && <a href={lineup.sourceUrl} target="_blank" rel="noreferrer">查看原帖</a>}
+              <a href={lineup.sourceUrl} target="_blank" rel="noreferrer">查看原帖</a>
             </div>
           )}
         </details>
@@ -112,62 +129,38 @@ function LineupPanel({ lineup, cards, tribalNames }: {
 }
 
 export function App() {
-  const [snapshot, setSnapshot] = useState<LibrarySnapshot>()
-  const [storageError, setStorageError] = useState(false)
   const [lobby, setLobby] = useState<string[]>([])
-  const [flow, setFlow] = useState<string[]>([])
+  const [selectedCardIds, setSelectedCardIds] = useState<string[]>([])
+  const [openCard, setOpenCard] = useState<Card | null>(null)
   const [pane, setPane] = useState<'lineups' | 'cards'>('lineups')
-  const [managing, setManaging] = useState(false)
-  const [notice, setNotice] = useState('')
+  const lobbyFilters = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    initializeLibrary(seed).then(setSnapshot, () => {
-      setStorageError(true)
-      setSnapshot({ revision: 0, dataset: seed })
-    })
-  }, [])
-
-  useEffect(() => {
-    if (!notice) return
-    const dismissal = window.setTimeout(() => setNotice(''), 3300)
-    return () => window.clearTimeout(dismissal)
-  }, [notice])
-
-  const dataset = snapshot?.dataset
-  const tribes = dataset?.tribes ?? []
-  const tribalNames = new Map(tribes.map(tribe => [tribe.id, tribe.name]))
-  const cards = new Map(dataset?.cards.map(card => [card.id, card]))
-  const lobbyLineups = dataset ? filterLineups(dataset, lobby) : []
-  const flowTribes = dataset ? availableFlowTribes(dataset, lobbyLineups) : []
-  const lineups = dataset ? filterLineups(dataset, lobby, flow) : []
-  const frequencies = dataset ? countCards(dataset, lineups) : []
+  const lobbyLineups = filterLineups(dataset, lobby)
+  const hasSelection = selectedCardIds.length > 0
+  const lineups = hasSelection
+    ? lobbyLineups.filter(lineup => selectedCardIds.every(id => lineup.cardIds.includes(id)))
+    : lobbyLineups
+  const frequencies = countCards(dataset, lobbyLineups)
 
   function resetMatch() {
     setLobby([])
-    setFlow([])
+    setSelectedCardIds([])
     setPane('lineups')
   }
 
-  function updateLobby(id: string) {
-    if (!dataset) return
-    const nextLobby = toggleSelection(lobby, id)
-    const nextFlow = new Set(availableFlowTribes(dataset, filterLineups(dataset, nextLobby)).map(tribe => tribe.id))
-    setLobby(nextLobby)
-    setFlow(current => current.filter(id => nextFlow.has(id)))
+  function toggleTribe(id: string) {
+    setLobby(current => current.includes(id) ? current.filter(tribe => tribe !== id) : [...current, id])
   }
 
-  function updateLibrary(next: LibrarySnapshot) {
-    if (!next.dataset || next.dataset.patch !== dataset?.patch) resetMatch()
-    if (next.dataset && next.dataset.patch === dataset?.patch) {
-      const nextDataset = next.dataset
-      const tribeIds = new Set(nextDataset.tribes.map(tribe => tribe.id))
-      const nextLobby = lobby.filter(id => tribeIds.has(id))
-      const nextFlow = new Set(availableFlowTribes(nextDataset, filterLineups(nextDataset, nextLobby)).map(tribe => tribe.id))
-      setLobby(nextLobby)
-      setFlow(current => current.filter(id => nextFlow.has(id)))
-    }
-    setStorageError(false)
-    setSnapshot(next)
+  function toggleCard(id: string) {
+    setSelectedCardIds(current => current.includes(id) ? current.filter(selected => selected !== id) : [...current, id])
+  }
+
+  function showPane(nextPane: typeof pane) {
+    if (nextPane === pane) return
+    const filtersBottom = lobbyFilters.current?.getBoundingClientRect().bottom ?? 0
+    if (filtersBottom < 0) window.scrollBy(0, filtersBottom)
+    setPane(nextPane)
   }
 
   return (
@@ -177,108 +170,108 @@ export function App() {
           <div className="site-brand">
             <span className="brand-mark"><Flame size={24} strokeWidth={1.65} aria-hidden="true" /></span>
             <h1>酒馆战棋速查</h1>
-            {dataset && <span className="patch" aria-label={`补丁 ${dataset.patch}`}>{dataset.patch}</span>}
+            <span className="patch" aria-label={`补丁 ${dataset.patch}`}>{dataset.patch}</span>
           </div>
-          <button className="button button-secondary manage-button" type="button" disabled={!snapshot}
-            onClick={() => setManaging(true)}>
-            <Database size={15} aria-hidden="true" /> 资料管理
-          </button>
         </div>
       </header>
 
       <main className="workspace">
-        {storageError && <p className="storage-error" role="alert">浏览器暂时无法访问本地资料。当前显示内置阵容。</p>}
-        {!snapshot && <p className="empty-state" role="status">正在读取资料…</p>}
-        {snapshot && !dataset && (
-          <div className="empty-state empty-library">
-            <Database size={30} aria-hidden="true" />
-            <h2>资料库为空</h2>
-            <button className="button button-primary" onClick={() => setManaging(true)}>导入资料</button>
+        <section className="filters" ref={lobbyFilters} aria-labelledby="lobby-heading">
+          <div className="section-heading filter-heading">
+            <h2 id="lobby-heading">本局种族</h2>
+            <button className="button button-quiet" onClick={resetMatch} type="button">
+              <RotateCcw size={15} aria-hidden="true" /> 新对局
+            </button>
           </div>
-        )}
-        {dataset && (
-          <>
-            <section className="filters" aria-labelledby="lobby-heading">
-              <div className="section-heading filter-heading">
-                <h2 id="lobby-heading">本局种族</h2>
-                <button className="button button-quiet" onClick={resetMatch} type="button">
-                  <RotateCcw size={15} aria-hidden="true" /> 新对局
+          <div className="lobby-picks" role="group" aria-label="本局种族筛选">
+            <button type="button" className="tribe-chip" aria-pressed={lobby.length === 0} onClick={() => setLobby([])}>全部</button>
+            {dataset.tribes.map(tribe => {
+              const Icon = tribeIcons.get(tribe.id) ?? CircleDot
+              return (
+                <button key={tribe.id} className="tribe-chip" data-tribe={tribe.id} type="button"
+                  aria-pressed={lobby.includes(tribe.id)} onClick={() => toggleTribe(tribe.id)}>
+                  <Icon size={16} aria-hidden="true" /> {tribe.name}
                 </button>
-              </div>
-              <div className="lobby-picks" role="group" aria-label="本局种族筛选">
-                <TribeButtons tribes={tribes} selected={lobby} onToggle={updateLobby} />
-              </div>
-              {flowTribes.length > 0 && (
-                <div className="flow-picks" role="group" aria-label="流派种族筛选">
-                  <span className="flow-label">流派种族</span>
-                  <button className="tribe-chip all-chip" type="button" aria-pressed={flow.length === 0}
-                    onClick={() => setFlow([])}>全部</button>
-                  <TribeButtons tribes={flowTribes} selected={flow} onToggle={id => setFlow(current => toggleSelection(current, id))} />
-                </div>
-              )}
-            </section>
+              )
+            })}
+          </div>
+        </section>
 
-            <div className="mobile-nav" role="group" aria-label="查看内容">
-              <button type="button" aria-pressed={pane === 'lineups'} onClick={() => setPane('lineups')}>
-                <Layers3 size={16} aria-hidden="true" /> 阵容 <span>{lineups.length}</span>
-              </button>
-              <button type="button" aria-pressed={pane === 'cards'} onClick={() => setPane('cards')}>
-                <ChartNoAxesColumnIncreasing size={16} aria-hidden="true" /> 单卡 <span>{frequencies.length}</span>
+        <div className="results-controls" data-has-selection={hasSelection}>
+          {hasSelection && (
+            <div className="card-filter" role="group" aria-label="已勾选单卡">
+              <div className="card-filter-chips">
+                {selectedCardIds.map(id => {
+                  const { name } = cards.get(id)!
+                  return (
+                    <button key={id} className="button button-secondary card-filter-chip" type="button"
+                      title={name} aria-label={`取消勾选${name}`} onClick={() => toggleCard(id)}>
+                      <span>{name}</span><X size={13} aria-hidden="true" />
+                    </button>
+                  )
+                })}
+              </div>
+              <button className="button button-quiet clear-card-filter" type="button" onClick={() => setSelectedCardIds([])}>
+                清除勾选
               </button>
             </div>
+          )}
 
-            <div className="results">
-              <section className="results-pane" data-active={pane === 'lineups'} aria-labelledby="lineup-heading">
-                <div className="section-heading result-heading">
-                  <h2 id="lineup-heading"><Layers3 size={20} aria-hidden="true" /> 推荐阵容</h2>
-                  <span aria-live="polite">{lineups.length} 套</span>
-                </div>
-                {lineups.length > 0 ? (
-                  <div className="lineup-list">
-                    {lineups.map(lineup => <LineupPanel key={`${dataset.patch}-${lineup.id}`} lineup={lineup} cards={cards} tribalNames={tribalNames} />)}
-                  </div>
-                ) : (
-                  <div className="empty-state"><Layers3 size={24} aria-hidden="true" /><p>当前筛选下没有阵容</p></div>
-                )}
-              </section>
+          <div className="mobile-nav" role="group" aria-label="查看内容">
+            <button type="button" aria-pressed={pane === 'lineups'} onClick={() => showPane('lineups')}>
+              <Layers3 size={16} aria-hidden="true" /> 阵容 <span aria-live="polite">{lineups.length}</span>
+            </button>
+            <button type="button" aria-pressed={pane === 'cards'} onClick={() => showPane('cards')}>
+              <ChartNoAxesColumnIncreasing size={16} aria-hidden="true" /> 单卡 <span>{frequencies.length}</span>
+            </button>
+          </div>
+        </div>
 
-              <section className="results-pane" data-active={pane === 'cards'} aria-labelledby="frequency-heading">
-                <div className="section-heading result-heading">
-                  <h2 id="frequency-heading"><ChartNoAxesColumnIncreasing size={20} aria-hidden="true" /> 单卡频次</h2>
-                  <span>{frequencies.length} 张</span>
-                </div>
-                {frequencies.length > 0 ? (
-                  <ol className="frequency-list">
-                    {frequencies.map(({ card, count }) => (
-                      <li className="frequency-row" key={card.id}>
-                        <CardPortrait card={card} />
-                        <div className="frequency-info">
-                          <span className="card-name">{card.name}</span>
-                          <span className="card-tribe">{card.tier} 星 · {cardLabel(card, tribalNames)}</span>
-                        </div>
-                        <div className="frequency-value">
-                          <span aria-label={`出现于 ${count} / ${lineups.length} 套`}><strong>{count}</strong> / {lineups.length} 套</span>
-                          <span className="frequency-track" aria-hidden="true"><span style={{ width: `${count / lineups.length * 100}%` }} /></span>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                ) : <div className="empty-state"><ChartNoAxesColumnIncreasing size={24} aria-hidden="true" /><p>当前没有单卡统计</p></div>}
-              </section>
+        <div className="results">
+          <section className="results-pane" data-active={pane === 'lineups'} aria-labelledby="lineup-heading">
+            <div className="section-heading result-heading">
+              <h2 id="lineup-heading"><Layers3 size={20} aria-hidden="true" /> 推荐阵容</h2>
+              <span aria-live="polite">{lineups.length} 套</span>
             </div>
-          </>
-        )}
+            {lineups.length > 0 ? (
+              <div className="lineup-list">
+                {lineups.map(lineup => <LineupPanel key={lineup.id} lineup={lineup} openCard={setOpenCard} />)}
+              </div>
+            ) : (
+              <div className="empty-state"><Layers3 size={24} aria-hidden="true" /><p>{hasSelection ? '当前没有包含所选卡牌的阵容' : '当前筛选下没有阵容'}</p></div>
+            )}
+          </section>
+
+          <section className="results-pane frequency-pane" data-active={pane === 'cards'} aria-labelledby="frequency-heading">
+            <div className="section-heading result-heading">
+              <h2 id="frequency-heading"><ChartNoAxesColumnIncreasing size={20} aria-hidden="true" /> 单卡频次</h2>
+              <span>{frequencies.length} 张</span>
+            </div>
+            {frequencies.length > 0 ? (
+              <ol className="frequency-list">
+                {frequencies.map(({ card, count }) => (
+                  <li key={card.id}>
+                    <button className="frequency-row" type="button" aria-pressed={selectedCardIds.includes(card.id)}
+                      onClick={() => toggleCard(card.id)}>
+                      <span className="frequency-check" aria-hidden="true"><Check size={12} /></span>
+                      <CardPortrait card={card} />
+                      <span className="frequency-info">
+                        <span className="card-name">{card.name}</span>
+                        <span className="card-tribe">{card.tier} 星 · {cardLabel(card)}</span>
+                      </span>
+                      <span className="frequency-value">
+                        <span aria-label={`出现于 ${count} / ${lobbyLineups.length} 套`}><strong>{count}</strong> / {lobbyLineups.length} 套</span>
+                        <span className="frequency-track" aria-hidden="true"><span style={{ width: `${count / lobbyLineups.length * 100}%` }} /></span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : <div className="empty-state"><ChartNoAxesColumnIncreasing size={24} aria-hidden="true" /><p>当前没有单卡统计</p></div>}
+          </section>
+        </div>
       </main>
-
-      <div className="notice" role="status">{notice && <span>{notice}</span>}</div>
-      {managing && snapshot && (
-        <LibraryDialog snapshot={snapshot} builtIn={seed} onClose={() => setManaging(false)} onOutdated={updateLibrary}
-          onSaved={(next, message) => {
-            updateLibrary(next)
-            setManaging(false)
-            setNotice(message)
-          }} />
-      )}
+      {openCard && <CardDialog card={openCard} onClose={() => setOpenCard(null)} />}
     </>
   )
 }
