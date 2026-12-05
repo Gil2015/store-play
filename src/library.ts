@@ -1,13 +1,15 @@
 export interface Tribe {
   id: string;
   name: string;
+  active?: boolean;
 }
 
 export interface Card {
   id: string;
   name: string;
-  tier: number;
-  kind: 'minion' | 'spell';
+  tier?: number;
+  kind: 'minion' | 'spell' | 'skill';
+  pool?: 'tavern' | 'lesser-timewarp' | 'greater-timewarp' | 'special';
   tribeIds: string[] | 'all';
   poolTribeIds?: string[];
   text?: string;
@@ -21,6 +23,14 @@ export interface Lineup {
   name: string;
   tribeIds: string[];
   cardIds: string[];
+  transitionCardIds?: string[];
+  spellIds?: string[];
+  timewarpIds?: string[];
+  requiredTimewarpIds?: string[];
+  strength?: number;
+  difficulty?: number;
+  operationDifficulty?: number;
+  scoreExplanation?: string;
   notes?: string;
   author?: string;
   sourceUrl?: string;
@@ -59,6 +69,14 @@ function readOptionalStat(value: unknown, label: string): number | undefined {
   if (value === undefined) return undefined;
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
     throw new Error(`${label}需要是非负整数。`);
+  }
+  return value;
+}
+
+function readOptionalScore(value: unknown, label: string): number | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 1 || value > 10) {
+    throw new Error(`${label}需要在 1 至 10 之间。`);
   }
   return value;
 }
@@ -129,7 +147,9 @@ export function parseDataset(json: string): Dataset {
   const tribes = readList(fields.tribes, '种族', (item, index): Tribe => {
     const label = `第 ${index + 1} 个种族`;
     const tribe = readObject(item, label);
-    return { id: readId(tribe.id, `${label} ID`), name: readText(tribe.name, `${label}名称`) };
+    const { active } = tribe;
+    if (active !== undefined && typeof active !== 'boolean') throw new Error(`${label}的启用状态需要是布尔值。`);
+    return { id: readId(tribe.id, `${label} ID`), name: readText(tribe.name, `${label}名称`), active };
   });
   const tribeIds = tribes.map(({ id }) => id);
   checkDistinct(tribeIds, '种族');
@@ -140,11 +160,15 @@ export function parseDataset(json: string): Dataset {
     const card = readObject(item, label);
     const id = readId(card.id, `${label} ID`);
     const name = readText(card.name, `${label}名称`);
-    const { kind, tier } = card;
-    if (kind !== 'minion' && kind !== 'spell') {
-      throw new Error(`「${name}」的类型需要是 minion 或 spell。`);
+    const { kind, pool, tier } = card;
+    if (kind !== 'minion' && kind !== 'spell' && kind !== 'skill') {
+      throw new Error(`「${name}」的类型需要是随从、法术或技能。`);
     }
-    if (typeof tier !== 'number' || !Number.isInteger(tier) || tier < 1 || tier > 7) {
+    if (pool !== undefined && pool !== 'tavern' && pool !== 'lesser-timewarp' && pool !== 'greater-timewarp' && pool !== 'special') {
+      throw new Error(`「${name}」的卡池类型无效。`);
+    }
+    if ((tier === undefined && (pool === undefined || pool === 'tavern')) ||
+      (tier !== undefined && (typeof tier !== 'number' || !Number.isInteger(tier) || tier < 1 || tier > 7))) {
       throw new Error(`「${name}」的酒馆等级需要是 1 至 7 的整数。`);
     }
     const cardTribes = card.tribeIds === 'all'
@@ -160,6 +184,7 @@ export function parseDataset(json: string): Dataset {
       name,
       tier,
       kind,
+      pool,
       tribeIds: cardTribes,
       poolTribeIds,
       text: readOptionalText(card.text, `「${name}」的卡牌效果`),
@@ -184,11 +209,22 @@ export function parseDataset(json: string): Dataset {
     checkDistinct(lineupTribes, `「${name}」的流派种族`);
     const lineupCards = readReferences(lineup.cardIds, `「${name}」的卡牌`, knownCards);
     if (lineupCards.length === 0) throw new Error(`「${name}」至少需要一张卡牌。`);
+    const optionalCards = (refs: unknown, label: string) => refs === undefined
+      ? undefined
+      : readReferences(refs, `「${name}」的${label}`, knownCards);
     return {
       id,
       name,
       tribeIds: lineupTribes,
       cardIds: lineupCards,
+      transitionCardIds: optionalCards(lineup.transitionCardIds, '过渡牌'),
+      spellIds: optionalCards(lineup.spellIds, '酒馆法术'),
+      timewarpIds: optionalCards(lineup.timewarpIds, '时空扭曲选项'),
+      requiredTimewarpIds: optionalCards(lineup.requiredTimewarpIds, '必需时空扭曲选项'),
+      strength: readOptionalScore(lineup.strength, `「${name}」的模型强度`),
+      difficulty: readOptionalScore(lineup.difficulty, `「${name}」的成型难度`),
+      operationDifficulty: readOptionalScore(lineup.operationDifficulty, `「${name}」的操作难度`),
+      scoreExplanation: readOptionalText(lineup.scoreExplanation, `「${name}」的评分说明`),
       notes: readOptionalText(lineup.notes, `「${name}」的打法`),
       author: readOptionalText(lineup.author, `「${name}」的作者`),
       sourceUrl: readSourceUrl(lineup.sourceUrl, `「${name}」的来源链接`),
@@ -199,20 +235,43 @@ export function parseDataset(json: string): Dataset {
   return { schemaVersion: 1, patch, tribes, cards, lineups };
 }
 
+export function timewarpRound(card: Card): 6 | 9 | undefined {
+  if (card.pool === 'lesser-timewarp') return 6;
+  if (card.pool === 'greater-timewarp') return 9;
+  return undefined;
+}
+
 export function isCardAvailable(card: Card, lobby: ReadonlySet<string>): boolean {
   const poolTribes = card.poolTribeIds ?? card.tribeIds;
   return lobby.size === 0 || poolTribes === 'all' || poolTribes.length === 0 || poolTribes.some((id) => lobby.has(id));
 }
 
+export function requiredCardIds(lineup: Lineup): readonly string[] {
+  return lineup.requiredTimewarpIds?.length ? [...lineup.cardIds, ...lineup.requiredTimewarpIds] : lineup.cardIds;
+}
+
+export const NEUTRAL_FILTER = 'neutral';
+
+export function isNeutralLineup(lineup: Lineup, cardsById: ReadonlyMap<string, Card>): boolean {
+  return lineup.tribeIds.length === 0 && requiredCardIds(lineup).every((id) => {
+    const card = cardsById.get(id);
+    return card !== undefined && (card.tribeIds === 'all' || card.tribeIds.length === 0) && !card.poolTribeIds?.length;
+  });
+}
+
 export function filterLineups(dataset: Dataset, lobbyTribeIds: Iterable<string>): Lineup[] {
   const lobby = new Set(lobbyTribeIds);
   if (lobby.size === 0) return [...dataset.lineups];
+  const includeNeutral = lobby.delete(NEUTRAL_FILTER);
   const cardsById = new Map(dataset.cards.map((card) => [card.id, card]));
 
-  return dataset.lineups.filter((lineup) => lineup.cardIds.every((cardId) => {
-    const card = cardsById.get(cardId);
-    return card !== undefined && isCardAvailable(card, lobby);
-  }));
+  return dataset.lineups.filter((lineup) => {
+    if (isNeutralLineup(lineup, cardsById)) return includeNeutral;
+    return lobby.size > 0 && requiredCardIds(lineup).every((cardId) => {
+      const card = cardsById.get(cardId);
+      return card !== undefined && isCardAvailable(card, lobby);
+    });
+  });
 }
 
 export function findRelatedLineups(dataset: Dataset, lobby: ReadonlySet<string>): Lineup[] {
@@ -223,8 +282,9 @@ export function findRelatedLineups(dataset: Dataset, lobby: ReadonlySet<string>)
   const related: { lineup: Lineup; missingCount: number }[] = [];
 
   for (const lineup of dataset.lineups) {
-    const lineupCards = lineup.cardIds.map((id) => cardsById.get(id)!);
-    const missingCount = lineupCards.filter((card) => !isCardAvailable(card, lobby)).length;
+    const required = requiredCardIds(lineup);
+    const lineupCards = required.map((id) => cardsById.get(id)).filter((card) => card !== undefined);
+    const missingCount = required.length - lineupCards.filter((card) => isCardAvailable(card, lobby)).length;
     if (missingCount === 0 || missingCount > 3) continue;
 
     const matchesPrintedTribe = lineupCards.some((card) => card.tribeIds !== 'all' && card.tribeIds.some(matchesTribe));
@@ -239,11 +299,19 @@ export function findRelatedLineups(dataset: Dataset, lobby: ReadonlySet<string>)
 }
 
 export type CardSort = 'frequency' | 'tier' | 'tribe';
+export type LineupSort = 'id' | 'difficulty' | 'operationDifficulty' | 'strength';
+
+export function compareLineups(left: Lineup, right: Lineup, sort: LineupSort): number {
+  const byId = left.id.localeCompare(right.id);
+  if (sort === 'difficulty' || sort === 'operationDifficulty') return (left[sort] ?? Infinity) - (right[sort] ?? Infinity) || byId;
+  if (sort === 'strength') return (right.strength ?? -1) - (left.strength ?? -1) || byId;
+  return byId;
+}
 
 export function countCards(dataset: Dataset, lineups: readonly Lineup[], sort: CardSort = 'frequency'): { card: Card; count: number }[] {
   const counts = new Map<string, number>();
   for (const lineup of lineups) {
-    for (const cardId of new Set(lineup.cardIds)) {
+    for (const cardId of new Set(requiredCardIds(lineup))) {
       counts.set(cardId, (counts.get(cardId) ?? 0) + 1);
     }
   }
@@ -257,13 +325,13 @@ export function countCards(dataset: Dataset, lineups: readonly Lineup[], sort: C
   if (sort === 'frequency') return entries.sort(byFrequency);
 
   const byTier = (left: (typeof entries)[number], right: (typeof entries)[number]) =>
-    right.card.tier - left.card.tier || byFrequency(left, right);
+    (right.card.tier ?? 0) - (left.card.tier ?? 0) || byFrequency(left, right);
   if (sort === 'tier') return entries.sort(byTier);
 
   const tribeOrder = new Map(dataset.tribes.map(({ id }, index) => [id, index]));
   const lastTribe = dataset.tribes.length;
   const cardTribeRank = (card: Card) => {
-    if (card.kind === 'spell') return lastTribe + 2;
+    if (card.kind !== 'minion') return lastTribe + 2;
     if (card.tribeIds === 'all') return lastTribe;
     return Math.min(lastTribe + 1, ...card.tribeIds.map((id) => tribeOrder.get(id) ?? lastTribe + 1));
   };

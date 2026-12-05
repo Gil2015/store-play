@@ -2,754 +2,6614 @@
   "schemaVersion": 1,
   "patch": "37.2",
   "tribes": [
-    {"id": "beast", "name": "野兽"},
-    {"id": "demon", "name": "恶魔"},
-    {"id": "dragon", "name": "龙"},
-    {"id": "elemental", "name": "元素"},
-    {"id": "mechanical", "name": "机械"},
-    {"id": "murloc", "name": "鱼人"},
-    {"id": "pirate", "name": "海盗"},
-    {"id": "quilboar", "name": "野猪人"},
-    {"id": "undead", "name": "亡灵"},
-    {"id": "aberration", "name": "畸变怪"}
+    {
+      "id": "beast",
+      "name": "野兽"
+    },
+    {
+      "id": "demon",
+      "name": "恶魔"
+    },
+    {
+      "id": "dragon",
+      "name": "龙"
+    },
+    {
+      "id": "elemental",
+      "name": "元素"
+    },
+    {
+      "id": "mechanical",
+      "name": "机械"
+    },
+    {
+      "id": "murloc",
+      "name": "鱼人"
+    },
+    {
+      "id": "pirate",
+      "name": "海盗"
+    },
+    {
+      "id": "quilboar",
+      "name": "野猪人"
+    },
+    {
+      "id": "undead",
+      "name": "亡灵"
+    },
+    {
+      "id": "aberration",
+      "name": "畸变怪"
+    },
+    {
+      "id": "naga",
+      "name": "纳迦",
+      "active": false
+    }
   ],
   "cards": [
-    {"id": "BG37_022", "name": "鳄鱼人园丁", "tier": 5, "kind": "minion", "tribeIds": ["murloc"], "text": "在你使用3张随从牌后，随机获取一张等级3的酒馆法术牌。（还剩3张！）", "attack": 4, "health": 6},
-    {"id": "BG36_704", "name": "萨满招潮者", "tier": 5, "kind": "minion", "tribeIds": ["murloc"], "text": "每当你对一个鱼人施放法术，使你手牌中和场上的鱼人获得+3/+4。", "attack": 6, "health": 9},
-    {"id": "BG27_556", "name": "凶饿的觅食者", "tier": 3, "kind": "minion", "tribeIds": ["murloc"], "text": "每场战斗中，一旦你有空位，召唤你手牌中攻击力最高的鱼人，其登场仅限本场战斗。", "attack": 4, "health": 5},
-    {"id": "BG_LOE_077", "name": "布莱恩·铜须", "tier": 5, "kind": "minion", "tribeIds": [], "text": "你的战吼会触发\n两次。", "attack": 2, "health": 4},
-    {"id": "BG26_354", "name": "合唱鱼人", "tier": 6, "kind": "minion", "tribeIds": ["murloc"], "text": "战斗开始时：获得你手牌中所有随从牌的属性值。", "attack": 6, "health": 6},
-    {"id": "BG35_883", "name": "巴琳达·斯通赫尔斯", "tier": 6, "kind": "minion", "tribeIds": [], "text": "你的以友方随从为目标的法术会施放\n两次。", "attack": 6, "health": 6},
-    {"id": "BG31_149", "name": "气泡枪手", "tier": 1, "kind": "minion", "tribeIds": ["murloc"], "text": "战吼：获得一个随机额外关键词。", "attack": 2, "health": 2},
-    {"id": "BG22_403", "name": "小瞎眼", "tier": 6, "kind": "minion", "tribeIds": ["murloc"], "text": "在你的回合结束时，触发相邻随从的战吼。", "attack": 8, "health": 5},
-    {"id": "BG31_148", "name": "黑客鱼人", "tier": 5, "kind": "minion", "tribeIds": ["murloc"], "text": "战吼：使你的其他随从获得+3/+2。你的战队中每有一个不同的额外关键词，重复一次。", "attack": 5, "health": 3},
-    {"id": "BG26_ICC_901", "name": "达卡莱附魔师", "tier": 5, "kind": "minion", "tribeIds": [], "text": "你的回合结束效果会触发两次。", "attack": 1, "health": 5},
-    {"id": "BG31_301", "name": "高效机师", "tier": 5, "kind": "minion", "tribeIds": ["dragon"], "text": "发动（1）：触发另一个友方随从的回合结束时效果。", "attack": 5, "health": 6},
-    {"id": "BG32_821", "name": "邪火咒龙", "tier": 6, "kind": "minion", "tribeIds": ["dragon", "demon"], "text": "在你的回合结束时，你的酒馆法术在本局对战中使随从额外获得+1/+1。", "attack": 8, "health": 7},
-    {"id": "BG37_023", "name": "血鳍智者", "tier": 5, "kind": "minion", "tribeIds": ["murloc"], "text": "在你的回合结束时，施放你手牌中最左边的酒馆法术牌的一张复制（尽可能以本随从为目标）。", "attack": 6, "health": 8},
-    {"id": "BG37_862", "name": "滑滑", "tier": 3, "kind": "minion", "tribeIds": ["murloc"], "text": "发动（0）：选择你手牌中一张使随从获得属性值的酒馆法术牌，使其额外获得+3/+3。", "attack": 4, "health": 3},
-    {"id": "BG28_169", "name": "艾泽里特强化", "tier": 6, "kind": "spell", "tribeIds": [], "text": "使你的随从获得+2/+2，触发\n两次。", "cost": 4},
-    {"id": "BG37_016", "name": "热火舞者", "tier": 4, "kind": "minion", "tribeIds": ["elemental"], "text": "战吼，亡语：随机获取一张元素祈咒。", "attack": 4, "health": 4},
-    {"id": "BG28_707", "name": "活化艾泽里特", "tier": 5, "kind": "minion", "tribeIds": ["elemental"], "text": "每当你施放一个酒馆法术，使酒馆中的元素在本局对战中获得+3/+3。", "attack": 6, "health": 6},
-    {"id": "BG31_871", "name": "狂蝠恐惧卫士", "tier": 6, "kind": "minion", "tribeIds": ["demon"], "text": "在你施放一个酒馆法术后，另一个友方恶魔会吞食\n酒馆中的一个随从以获得其属性值。", "attack": 6, "health": 2},
-    {"id": "BG37_312", "name": "神殿守卫", "tier": 4, "kind": "minion", "tribeIds": [], "text": "发动（0）：直到下回合，使另一个随从获得2个随机额外关键词。", "attack": 3, "health": 5},
-    {"id": "BG37_883", "name": "观潮元素", "tier": 5, "kind": "minion", "tribeIds": ["elemental"], "text": "在你的回合结束时，使你的元素获得+3/+3。你的战队中每有一个不同的额外关键词，重复一次。", "attack": 4, "health": 8},
-    {"id": "BGS_123", "name": "酒馆旋风", "tier": 4, "kind": "minion", "tribeIds": ["elemental"], "text": "战吼：随机获取一张元素牌。", "attack": 2, "health": 2},
-    {"id": "BG37_888", "name": "沙漠决斗者", "tier": 6, "kind": "minion", "tribeIds": ["elemental"], "text": "每当一个友方元素获得一个额外关键词，使你的随从获得+6/+6。", "attack": 6, "health": 6},
-    {"id": "BG36_352", "name": "无羁雷暴", "tier": 6, "kind": "minion", "tribeIds": ["elemental"], "text": "在你使用3张元素牌后，获得酒馆中生命值最高的随从的属性值。（还剩3张！）", "attack": 3, "health": 9},
-    {"id": "BG34_858", "name": "空气亡魂", "tier": 5, "kind": "minion", "tribeIds": ["elemental"], "text": "在你花掉7枚铸币后，施放乘借东风。（还剩7枚！）", "attack": 3, "health": 6},
-    {"id": "BG34_865", "name": "爆焰灯神", "tier": 4, "kind": "minion", "tribeIds": ["elemental"], "text": "战吼：在本局对战中，在酒馆刷新后，使酒馆中一个随机随从获得+10/+10。", "attack": 5, "health": 5},
-    {"id": "BGS_078", "name": "巨大的金刚鹦鹉", "tier": 3, "kind": "minion", "tribeIds": ["beast"], "text": "进击：触发你最左边的亡语（本随从的除外）。", "attack": 4, "health": 3},
-    {"id": "BG37_014", "name": "裂地元素", "tier": 6, "kind": "minion", "tribeIds": ["elemental"], "text": "亡语：使你的元素获得+2/+2。（在本局对战中，你每使用过一张元素牌都会提升！）", "attack": 8, "health": 3},
-    {"id": "BGS_121", "name": "温和的灯神", "tier": 5, "kind": "minion", "tribeIds": ["elemental"], "text": "嘲讽。亡语：随机获取一张元素牌。", "attack": 5, "health": 6},
-    {"id": "BG25_354", "name": "提图斯·瑞文戴尔", "tier": 5, "kind": "minion", "tribeIds": [], "text": "你的亡语额外触发一次。", "attack": 1, "health": 7},
-    {"id": "BGS_020", "name": "蛮鱼斥候", "tier": 5, "kind": "minion", "tribeIds": ["murloc"], "text": "战吼：如果你控制着其他鱼人，发现一张鱼人牌。", "attack": 3, "health": 2},
-    {"id": "BG34_142", "name": "狂热变装鱼人", "tier": 5, "kind": "minion", "tribeIds": ["murloc"], "text": "圣盾。战斗开始时：获得你手牌中攻击力\n最高的随从牌的攻击力。", "attack": 4, "health": 5},
-    {"id": "BG26_137", "name": "裁脍鱼人", "tier": 4, "kind": "minion", "tribeIds": ["murloc"], "text": "当本牌在你手牌中时，在你使用一张鱼人牌后，获得+6/+6。", "attack": 6, "health": 6},
-    {"id": "BG33_893", "name": "原始鱼人画家", "tier": 6, "kind": "minion", "tribeIds": ["murloc"], "text": "在你使用一张等级3或以下的牌后，使你的鱼人获得+4/+4。", "attack": 3, "health": 7},
-    {"id": "BGS_018", "name": "巨狼戈德林", "tier": 6, "kind": "minion", "tribeIds": ["beast"], "text": "亡语：在本局对战中，你的野兽拥有+5/+5（无论它们在哪）。", "attack": 5, "health": 5},
-    {"id": "BG35_604", "name": "下水道老鼠头目", "tier": 5, "kind": "minion", "tribeIds": ["beast"], "text": "亡语：召唤两只下水道老鼠。下水道老鼠能召唤2/3并具有嘲讽的乌龟。", "attack": 4, "health": 6},
-    {"id": "BG26_802", "name": "香蕉猛猿", "tier": 4, "kind": "minion", "tribeIds": ["beast"], "text": "在战斗中，在你召唤一只野兽后，使其攻击力翻倍。", "attack": 3, "health": 6},
-    {"id": "BG37_327", "name": "巨硕恐狼", "tier": 4, "kind": "minion", "tribeIds": ["beast"], "text": "进击：获取一张戈德林的祝福。", "attack": 6, "health": 6},
-    {"id": "BG37_330", "name": "强大的尤尔查", "tier": 4, "kind": "minion", "tribeIds": ["beast"], "text": "亡语：召唤一只2/2的猿猴。（在本局对战中你每施放一个酒馆法术都会提升！）", "attack": 4, "health": 4},
-    {"id": "BG37_323", "name": "蛙鸣魔法师", "tier": 5, "kind": "minion", "tribeIds": ["beast"], "text": "复仇（4）：你的酒馆法术在本局对战中使随从额外获得+1/+2。", "attack": 4, "health": 8},
-    {"id": "BG36_204", "name": "猎头狮鹫", "tier": 4, "kind": "minion", "tribeIds": ["beast"], "text": "进击：随机获取一张野兽牌。", "attack": 3, "health": 5},
-    {"id": "BG35_602", "name": "深潜巨兽", "tier": 5, "kind": "minion", "tribeIds": ["beast"], "text": "每当你召唤野兽时，使其获得+2攻击力并永久提升此效果。", "attack": 3, "health": 8},
-    {"id": "BG37_326", "name": "飞猴", "tier": 3, "kind": "minion", "tribeIds": ["beast"], "text": "亡语：获取2张香蕉果盘。", "attack": 4, "health": 4},
-    {"id": "BG37_328", "name": "年迈的枭兽", "tier": 6, "kind": "minion", "tribeIds": ["beast"], "text": "每当你对本随从施放法术，使你的野兽在本局对战中获得+2/+2（无论它们在哪）。", "attack": 9, "health": 9},
-    {"id": "BG25_010", "name": "断手被遗忘者", "tier": 3, "kind": "minion", "tribeIds": ["undead"], "text": "亡语：召唤一只2/1并具有复生的手。", "attack": 2, "health": 1},
-    {"id": "BG34_692", "name": "被遗忘者纺织工", "tier": 6, "kind": "minion", "tribeIds": ["undead"], "text": "在你施放一个酒馆法术后，你的亡灵在本局对战中拥有+3攻击力（无论它们\n在哪）。", "attack": 3, "health": 8},
-    {"id": "BG33_823", "name": "空军上将罗杰斯", "tier": 6, "kind": "minion", "tribeIds": ["pirate"], "text": "在你花掉9枚铸币后，随机获取一张悬赏令。（还剩9枚！）", "attack": 4, "health": 5},
-    {"id": "BG33_825", "name": "骄傲的私掠者", "tier": 5, "kind": "minion", "tribeIds": ["pirate"], "text": "你的悬赏令会施放\n两次。", "attack": 8, "health": 8},
-    {"id": "BG31_835", "name": "致命打击者", "tier": 6, "kind": "minion", "tribeIds": ["undead"], "text": "复仇（4）：随机获取一张亡灵牌。亡语：从你的手牌中召唤它，其登场仅限本场战斗。", "attack": 8, "health": 8},
-    {"id": "BG34_694", "name": "冬拥食尸鬼", "tier": 5, "kind": "minion", "tribeIds": ["undead"], "text": "亡语：获取一张惊扰墓穴。", "attack": 5, "health": 3},
-    {"id": "BG30_129", "name": "古墓捣蛋鬼", "tier": 6, "kind": "minion", "tribeIds": ["undead"], "text": "每当你即将召唤放不下的随从，使你的随从永久获得+2/+2。", "attack": 4, "health": 10},
-    {"id": "BG37_871", "name": "惊悚管理员", "tier": 4, "kind": "minion", "tribeIds": ["undead"], "text": "发动（1）：对另一个亡灵施放邪恶仪式。", "attack": 5, "health": 4},
-    {"id": "BG37_012", "name": "暮光截击飞龙", "tier": 4, "kind": "minion", "tribeIds": ["dragon"], "text": "在你的回合结束时，随机获取一张多彩幼龙。", "attack": 3, "health": 5},
-    {"id": "BG37_011", "name": "鳞甲龙君", "tier": 6, "kind": "minion", "tribeIds": ["dragon"], "text": "发动（2）：施放巨龙风暴。在你使用一张龙牌后，复原此效果。", "attack": 5, "health": 7},
-    {"id": "BG32_822", "name": "火铸唤魔师", "tier": 6, "kind": "minion", "tribeIds": ["dragon"], "text": "战斗开始时：使你的龙获得+2/+2。在你施放一个酒馆法术后永久提升此效果。", "attack": 8, "health": 6},
-    {"id": "BG29_813", "name": "执念诗心龙", "tier": 4, "kind": "minion", "tribeIds": ["dragon"], "text": "圣盾。相邻的龙可永久保留战斗阶段获得的额外关键词和属性值。", "attack": 2, "health": 3},
-    {"id": "BG34_633", "name": "龙族看护员", "tier": 5, "kind": "minion", "tribeIds": ["dragon"], "text": "战吼，亡语：随机获取一张多彩幼龙。", "attack": 7, "health": 4},
-    {"id": "BGS_041", "name": "奥术守护者卡雷苟斯", "tier": 5, "kind": "minion", "tribeIds": ["dragon"], "text": "在你触发一个战吼后，使你的龙获得+2/+2。", "attack": 4, "health": 12},
-    {"id": "BG24_003", "name": "虚空幼龙", "tier": 5, "kind": "minion", "tribeIds": ["dragon"], "text": "在你的回合结束时，使你的龙获得+2/+2并提升此效果。", "attack": 4, "health": 12},
-    {"id": "BG28_595", "name": "生火专家", "tier": 5, "kind": "minion", "tribeIds": ["dragon"], "text": "在你的回合结束时，随机获取2张\n酒馆法术牌。", "attack": 8, "health": 8},
-    {"id": "BG36_109", "name": "疑之影", "tier": 6, "kind": "minion", "tribeIds": ["aberration"], "text": "每当一张牌被置入你的手牌，使你的神明获得+4/+5。", "attack": 6, "health": 8},
-    {"id": "BG36_113", "name": "飘荡祭品", "tier": 3, "kind": "minion", "tribeIds": ["aberration"], "text": "嘲讽。复生。亡语：使你的神明获得+2/+1。", "attack": 2, "health": 1},
-    {"id": "BG36_116", "name": "孢林卵怪", "tier": 2, "kind": "minion", "tribeIds": ["aberration"], "text": "亡语：召唤一个1/1的触手。使你的随从获得+1攻击力。", "attack": 2, "health": 2},
-    {"id": "BG37_521", "name": "粘稠软泥怪", "tier": 3, "kind": "minion", "tribeIds": ["aberration"], "text": "进击：获取一张成长软泥怪。", "attack": 2, "health": 4},
-    {"id": "BG37_514", "name": "噩兆软泥怪", "tier": 5, "kind": "minion", "tribeIds": ["aberration"], "text": "战吼，亡语：获取一张成长软泥怪。", "attack": 5, "health": 3},
-    {"id": "BG37_052", "name": "蹒跚的暗影魔", "tier": 5, "kind": "minion", "tribeIds": ["aberration"], "text": "发动（0）：弃一张牌以及相邻的牌。每弃掉一张，获得1枚铸币。", "attack": 4, "health": 8},
-    {"id": "BG36_312", "name": "摧心招募者", "tier": 4, "kind": "minion", "tribeIds": ["aberration"], "text": "发动（0）：弃一张牌以随机获取一张畸变怪。", "attack": 6, "health": 2},
-    {"id": "BGFYM_005", "name": "预言者阿菲拉斯", "tier": 5, "kind": "minion", "tribeIds": ["aberration"], "text": "每当你弃掉一张牌，使你的神明获得+1/+1并提升此效果。", "attack": 3, "health": 6},
-    {"id": "BG36_305", "name": "成长软泥怪", "tier": 1, "kind": "minion", "tribeIds": ["aberration"], "text": "如果你弃掉本牌，使你的随从和神明获得+2/+1。提升此后成长软泥怪的效果。（无法三连。）", "attack": 2, "health": 1},
-    {"id": "BG26_148", "name": "报废废铁回收机", "tier": 5, "kind": "minion", "tribeIds": ["mechanical"], "text": "亡语：随机获取一张磁力机械牌。", "attack": 6, "health": 5},
-    {"id": "BG34_175", "name": "废铁枪骑士", "tier": 5, "kind": "minion", "tribeIds": ["mechanical"], "text": "在你磁力吸附一个随从后，使你的随从获得+5/+5。", "attack": 5, "health": 5},
-    {"id": "BGS_012", "name": "坎格尔的学徒", "tier": 5, "kind": "minion", "tribeIds": [], "poolTribeIds": ["mechanical"], "text": "亡语：召唤你本场战斗中最先死亡的2个机械的原始版复制。", "attack": 3, "health": 6},
-    {"id": "BGS_071", "name": "偏折机器人", "tier": 3, "kind": "minion", "tribeIds": ["mechanical"], "text": "圣盾\n在战斗阶段中，每当你召唤一个机械，便获得+2攻击力和圣盾。", "attack": 3, "health": 2},
-    {"id": "BG33_809", "name": "神圣火花机器人", "tier": 4, "kind": "minion", "tribeIds": ["mechanical"], "text": "嘲讽。圣盾。亡语：获取一张圣洁庇护。", "attack": 4, "health": 1},
-    {"id": "BG37_173", "name": "电涌圣洁庇护机", "tier": 6, "kind": "minion", "tribeIds": ["mechanical"], "text": "在你对本随从施放法术后，施放圣洁庇护。", "attack": 4, "health": 8},
-    {"id": "BG37_178", "name": "明光生成机", "tier": 6, "kind": "minion", "tribeIds": ["mechanical"], "text": "在一个友方随从失去圣盾后，你的酒馆法术在本局对战中使随从额外获得+1攻击力。", "attack": 6, "health": 6},
-    {"id": "BG37_182", "name": "防御机械体", "tier": 5, "kind": "minion", "tribeIds": ["mechanical"], "text": "嘲讽。每当本随从被攻击，使一个不同的友方随从获得圣盾。", "attack": 3, "health": 10},
-    {"id": "BG32_172", "name": "自动装配机", "tier": 4, "kind": "minion", "tribeIds": ["mechanical"], "text": "磁力。亡语：召唤一个星元自动机。", "attack": 2, "health": 2},
-    {"id": "BG_DEEP_015", "name": "义肢假手", "tier": 3, "kind": "minion", "tribeIds": ["undead", "mechanical"], "text": "磁力。复生\n可以磁力吸附在机械或亡灵上。", "attack": 3, "health": 1},
-    {"id": "BG_TTN_401", "name": "星元自动机", "tier": 2, "kind": "minion", "tribeIds": ["mechanical"], "text": "在本局对战中，你每召唤过一个其他星元自动机，便拥有+3/+2（无论本随从在哪）。", "attack": 3, "health": 4},
-    {"id": "BG37_018", "name": "原型构筑机", "tier": 3, "kind": "minion", "tribeIds": ["mechanical"], "text": "每场战斗中，一旦你有空位，召唤一个星元自动机，并使其获得本随从的额外关键词。", "attack": 1, "health": 1},
-    {"id": "BG26_817", "name": "刀剑收藏家", "tier": 4, "kind": "minion", "tribeIds": ["pirate"], "text": "同时对其攻击目标相邻的敌人造成伤害。", "attack": 3, "health": 2},
-    {"id": "BG33_826", "name": "老迈的船长", "tier": 6, "kind": "minion", "tribeIds": ["pirate"], "text": "每当你释放一个酒馆法术，使你的海盗获得+3/+2。", "attack": 6, "health": 6},
-    {"id": "BGS_126", "name": "野火元素", "tier": 3, "kind": "minion", "tribeIds": ["elemental"], "text": "在本随从攻击并消灭一个随从后，对一个相邻的敌人造成超过目标生命值的伤害。", "attack": 6, "health": 3},
-    {"id": "BG22_402", "name": "螳螂妖女皇", "tier": 6, "kind": "minion", "tribeIds": [], "text": "烈毒。战斗开始时：你每有一个随从类型，获得+5/+5和一个随机额外关键词。", "attack": 5, "health": 5},
-    {"id": "BG37_318", "name": "多面乐师", "tier": 5, "kind": "minion", "tribeIds": [], "text": "在你的回合结束时，使每个类型的各一个友方随从获得+3/+3并提升此效果。", "attack": 6, "health": 6},
-    {"id": "BG33_885", "name": "鲜血精研者", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"], "text": "进击：在本局对战中，你的鲜血宝石使随从额外获得+1/+1。", "attack": 4, "health": 9},
-    {"id": "BG33_883", "name": "剃刀沼泽织藤者", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"], "text": "进击：本随从对自身使用4张永久的鲜血宝石。", "attack": 4, "health": 4},
-    {"id": "BG23_318", "name": "莽神火车王", "tier": 5, "kind": "minion", "tribeIds": [], "text": "亡语：消灭击杀本随从的随从。", "attack": 6, "health": 2},
-    {"id": "BG26_867", "name": "三只小野猪", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"], "text": "亡语：本随从对你的所有野猪人各使用3张鲜血宝石。", "attack": 3, "health": 3},
-    {"id": "BG23_017", "name": "鲜血勇士", "tier": 6, "kind": "minion", "tribeIds": ["quilboar"], "text": "战吼，亡语：在本局对战中，你的鲜血宝石使随从额外获得+1/+1。", "attack": 9, "health": 4},
-    {"id": "BG28_583", "name": "地卜大师鲁古格", "tier": 4, "kind": "minion", "tribeIds": ["quilboar"], "text": "圣盾。每当一张鲜血宝石被用于本随从时，本随从对一个不同的友方随从使用一张鲜血宝石。", "attack": 4, "health": 6},
-    {"id": "BG35_433", "name": "赤牙荆棘培育师", "tier": 4, "kind": "minion", "tribeIds": ["quilboar"], "text": "在你的回合结束时，获取一张鲜血宝石。该宝石还能使野猪人获得复生。", "attack": 3, "health": 7},
-    {"id": "BG35_431", "name": "大地之歌萨满祭司", "tier": 6, "kind": "minion", "tribeIds": ["quilboar"], "text": "风怒。在你的回合结束时，本随从对你的所有随从各使用一张鲜血宝石。本随从每拥有一个额外关键词，重复一次。", "attack": 4, "health": 5},
-    {"id": "BG37_038", "name": "残暴的刺棘野猪人", "tier": 4, "kind": "minion", "tribeIds": ["quilboar"], "text": "在你花掉5枚铸币后，直到下回合，随机获得一个额外关键词。（还剩5枚！）", "attack": 4, "health": 7},
-    {"id": "BG37_034", "name": "虚触大地祭司", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"], "text": "每当一个友方随从获得一个额外关键词，本随从对你的所有随从各使用2张鲜血宝石。", "attack": 5, "health": 7},
-    {"id": "BG32_892", "name": "梦境审判官", "tier": 5, "kind": "minion", "tribeIds": ["demon"], "text": "每当你施放一个酒馆法术，对你的英雄造成1点伤害并使你的恶魔获得+1/+1。", "attack": 5, "health": 5},
-    {"id": "BG32_873", "name": "灰烬腐蚀者", "tier": 4, "kind": "minion", "tribeIds": ["demon"], "text": "在你的英雄受到伤害后，回溯该伤害并使酒馆中的随从在本回合中获得+1/+2。", "attack": 4, "health": 8},
-    {"id": "BG36_731", "name": "鬼影幻术师", "tier": 4, "kind": "minion", "tribeIds": ["demon"], "text": "亡语：获取一张理性癫狂。", "attack": 4, "health": 2},
-    {"id": "BG36_762", "name": "恶魔干扰者", "tier": 5, "kind": "minion", "tribeIds": ["demon"], "text": "每当你对本随从施放法术，使酒馆中的随从在本局对战中获得+1/+1。", "attack": 5, "health": 8},
-    {"id": "BG26_523", "name": "提克迪奥斯", "tier": 6, "kind": "minion", "tribeIds": ["demon"], "text": "在你的英雄受到伤害后，使你的恶魔获得+2/+2。在你的回合结束时，提升此效果。", "attack": 4, "health": 8},
-    {"id": "BG26_525", "name": "奇瑰打击乐手", "tier": 4, "kind": "minion", "tribeIds": ["demon"], "text": "战吼：\n发现一张恶魔牌，对你的英雄造成等同于其等级的伤害。", "attack": 4, "health": 4},
-    {"id": "BG37_006", "name": "散漫的睡魔", "tier": 5, "kind": "minion", "tribeIds": ["demon"], "text": "坚韧。每当本随从被攻击时，随机获取一张酒馆法术牌。", "attack": 6, "health": 5},
-    {"id": "BG37_Giant_302", "name": "时空扭曲巨狼幼崽", "tier": 3, "kind": "minion", "tribeIds": ["beast"], "text": "亡语：获取一张戈德林的祝福。", "attack": 8, "health": 5},
-    {"id": "BG34_Giant_362", "name": "时空扭曲戈德林", "tier": 5, "kind": "minion", "tribeIds": ["beast"], "text": "亡语：施放戈德林的祝福，触发两次。", "attack": 12, "health": 12},
-    {"id": "BG37_Giant_894", "name": "时空扭曲混编战团", "tier": 5, "kind": "minion", "tribeIds": "all", "text": "亡语：使每个类型的各一个友方随从永久获得+2/+2。在你使用没有类型的随从牌后提升此效果。", "attack": 5, "health": 5},
-    {"id": "BG37_033", "name": "自由斗士", "tier": 5, "kind": "minion", "tribeIds": ["pirate"], "text": "每当你购买消耗为（2）或以下的牌，使你的海盗获得+4/+4。", "attack": 6, "health": 6},
-    {"id": "BG37_231", "name": "违规的银行职员", "tier": 4, "kind": "minion", "tribeIds": ["pirate"], "text": "发动（1）：酒馆中卡牌消耗的铸币减少（1）枚。", "attack": 5, "health": 6},
-    {"id": "BG37_232", "name": "无情的追猎者", "tier": 3, "kind": "minion", "tribeIds": ["pirate"], "text": "当你出售本随从时，刷新酒馆，使其中额外加入两张消耗为（1）的悬赏令。", "attack": 4, "health": 3},
-    {"id": "BG37_Giant_231", "name": "时空扭曲前台礼宾", "tier": 5, "kind": "minion", "tribeIds": ["pirate"], "text": "使随从获得属性值的酒馆法术消耗的铸币减少（1）枚。", "attack": 5, "health": 7},
-    {"id": "BG36_344", "name": "掠夺大师钩牙", "tier": 6, "kind": "minion", "tribeIds": ["pirate"], "text": "在你发现一张牌后，使你的其他海盗获得+2/+2。（在本局对战中你每使用过一张金色随从牌都会提升！）", "attack": 8, "health": 8},
-    {"id": "BG37_Giant_232", "name": "时空扭曲投递员", "tier": 5, "kind": "minion", "tribeIds": ["pirate"], "text": "发动（2）：发现一个等级4的金色随从。", "attack": 4, "health": 9},
-    {"id": "BG37_051", "name": "孢林感染者", "tier": 4, "kind": "minion", "tribeIds": ["aberration"], "text": "亡语：召唤两个1/1的触手，并使其获得本随从的攻击力。", "attack": 6, "health": 4},
-    {"id": "BG37_512", "name": "无面通灵师", "tier": 3, "kind": "minion", "tribeIds": ["aberration"], "text": "复生。发动（0）：弃掉一张牌，使你最左边的畸变怪获得直到下回合的复生。", "attack": 5, "health": 1},
-    {"id": "BG37_054", "name": "复仇的布道者", "tier": 4, "kind": "minion", "tribeIds": ["aberration"], "text": "复仇（3）：使你的神明获得+7/+7。", "attack": 2, "health": 7},
-    {"id": "BG37_049", "name": "污秽拷问者", "tier": 5, "kind": "minion", "tribeIds": ["aberration"], "text": "每当你召唤一个畸变怪，使其获得+3攻击力。（在本局对战中你每弃掉一张牌都会提升！）", "attack": 4, "health": 9},
-    {"id": "BG37_510", "name": "无情的看守", "tier": 6, "kind": "minion", "tribeIds": ["aberration"], "text": "复仇（4）：对生命值最高的敌方随从造成等同于本随从攻击力的伤害。", "attack": 5, "health": 11},
-    {"id": "BG34_320", "name": "最后的生物", "tier": 7, "kind": "minion", "tribeIds": "all", "text": "进击：使每个类型的各一个友方随从永久获得+10/+10并提升此效果。", "attack": 10, "health": 10},
-    {"id": "BG37_Giant_901", "name": "时空扭曲随从滚球", "tier": 5, "kind": "minion", "tribeIds": "all", "text": "发动（3）：使一个不同的友方随从获得本随从的属性值。", "attack": 10, "health": 10},
-    {"id": "BG37_015", "name": "海啸冲浪者", "tier": 3, "kind": "minion", "tribeIds": ["elemental"], "text": "在你的回合结束时，随机获取一张元素祈咒。", "attack": 3, "health": 3},
-    {"id": "BG37_Giant_830", "name": "时空扭曲雷霆骑士", "tier": 5, "kind": "minion", "tribeIds": ["elemental"], "text": "战吼，亡语：获取一张号令元素。", "attack": 5, "health": 5},
-    {"id": "BG37_019", "name": "硬锤英雄", "tier": 4, "kind": "minion", "tribeIds": ["mechanical"], "text": "在一个友方随从失去圣盾后，使你的随从获得+1/+1。在你磁力吸附后，提升此效果。", "attack": 4, "health": 4},
-    {"id": "BG37_Giant_533", "name": "时空扭曲废铁残械", "tier": 5, "kind": "minion", "tribeIds": ["mechanical"], "text": "发动（2）：发现3张磁力机械牌。", "attack": 6, "health": 8},
-    {"id": "BG37_181", "name": "时空扭曲机鱼圣者", "tier": 5, "kind": "minion", "tribeIds": ["mechanical", "murloc"], "text": "圣盾。在另一个友方随从失去圣盾后，获得圣盾。", "attack": 12, "health": 5},
-    {"id": "BG34_Giant_205", "name": "时空扭曲娜拉", "tier": 5, "kind": "minion", "tribeIds": "all", "text": "在回合结束时，使每个类型的各一个友方随从获得+3/+3。（在本回合中，你每施放过一个酒馆法术都会提升！）", "attack": 13, "health": 13},
-    {"id": "BG33_884", "name": "血吻督军", "tier": 6, "kind": "minion", "tribeIds": ["quilboar"], "text": "每当一个友方进击随从攻击，本随从对你的所有随从各使用3张鲜血宝石。", "attack": 5, "health": 5},
-    {"id": "BG_BOT_911", "name": "吵吵模组", "tier": 2, "kind": "minion", "tribeIds": ["mechanical"], "text": "磁力\n圣盾\n嘲讽", "attack": 2, "health": 4},
-    {"id": "BG37_Giant_812", "name": "时空扭曲宝石走私商", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"], "text": "战吼，发动（0）：本随从对你的所有其他随从各使用2张鲜血宝石。", "attack": 6, "health": 6},
-    {"id": "BG37_Giant_810", "name": "时空扭曲獠牙队长", "tier": 5, "kind": "minion", "tribeIds": ["quilboar"], "text": "每当你花掉5枚铸币，本随从对你的所有野猪人各使用一张鲜血宝石。（还剩5枚！）", "attack": 9, "health": 6},
-    {"id": "BG28_309", "name": "木乃伊工匠", "tier": 3, "kind": "minion", "tribeIds": ["undead"], "text": "亡语：使一个不同的友方亡灵获得复生。", "attack": 5, "health": 2},
-    {"id": "BG37_876", "name": "被缚的影魔", "tier": 5, "kind": "minion", "tribeIds": ["undead"], "text": "每当一个友方亡语随从死亡，你的亡灵在本局对战中拥有+2攻击力（无论它们在哪）。", "attack": 4, "health": 8},
-    {"id": "BG37_Giant_822", "name": "时空扭曲梦魇", "tier": 5, "kind": "minion", "tribeIds": ["undead"], "text": "亡语：使一个不同的友方亡灵获得“亡语：召唤一个时空扭曲梦魇”。", "attack": 8, "health": 5},
-    {"id": "BG32_891", "name": "影舞者", "tier": 4, "kind": "minion", "tribeIds": ["demon"], "text": "嘲讽。亡语：获取一张富足之杖。", "attack": 4, "health": 3},
-    {"id": "BG37_Giant_500", "name": "时空扭曲哈霍兰", "tier": 5, "kind": "minion", "tribeIds": ["undead", "beast"], "text": "每当你使用一张亡语或进击随从牌，触发其亡语和进击效果。", "attack": 8, "health": 9}
-  ],
-  "lineups": [
     {
-      "id": "001",
-      "name": "鱼人法术手牌鱼",
-      "tribeIds": [
-        "murloc"
-      ],
-      "cardIds": [
-        "BG37_022",
-        "BG36_704",
-        "BG27_556",
-        "BG_LOE_077",
-        "BG26_354",
-        "BG35_883"
-      ],
-      "author": "村雨",
-      "notes": "对鱼人施法，靠萨满招潮者养手牌和场上的鱼人。合唱鱼人吸收手牌随从的属性，场上有空位时由凶饿的觅食者拉出手牌大鱼。"
-    },
-    {
-      "id": "002",
-      "name": "鱼人关键词挂机",
-      "tribeIds": [
-        "murloc"
-      ],
-      "cardIds": [
-        "BG31_149",
-        "BG22_403",
-        "BG31_148",
-        "BG26_ICC_901",
-        "BG31_301",
-        "BG_LOE_077"
-      ],
-      "author": "村雨",
-      "notes": "用气泡枪手和鳛芙的学徒堆额外关键词，小瞎眼在回合结束时触发黑客鱼人的战吼，让其余随从成长。高效机师可以额外触发小瞎眼。"
-    },
-    {
-      "id": "003",
-      "name": "鱼人滑滑流",
-      "tribeIds": [
-        "murloc"
-      ],
-      "cardIds": [
-        "BG32_821",
-        "BG37_023",
-        "BG37_862",
-        "BG_LOE_077",
-        "BG26_ICC_901",
-        "BG28_169"
-      ],
-      "author": "村雨",
-      "notes": "把艾泽里特强化一类的群体法术放在手牌最左侧，铜须辅助获取资源，用滑滑、多彩幼龙和浅鳍秘法师增强法术。回合结束由血鳍智者施放其复制。指向友方的法术也可配合巴琳达。"
-    },
-    {
-      "id": "004",
-      "name": "元魔吞噬流",
-      "tribeIds": [
-        "elemental"
-      ],
-      "cardIds": [
-        "BG37_016",
-        "BG28_707",
-        "BG31_871",
-        "BG31_871",
-        "BG35_883",
-        "BG_LOE_077"
-      ],
-      "author": "村雨",
-      "notes": "施放元素祈咒，靠活化艾泽里特养酒馆里的元素，再让狂蝠恐惧卫士把属性吞给恶魔。"
-    },
-    {
-      "id": "005",
-      "name": "元素关键词",
-      "tribeIds": [
-        "elemental"
-      ],
-      "cardIds": [
-        "BG37_016",
-        "BG37_312",
-        "BG37_883",
-        "BGS_123",
-        "BG37_888",
-        "BG_LOE_077"
-      ],
-      "author": "村雨",
-      "notes": "用铜须补充资源，靠元素祈咒和神殿守卫提供额外关键词，再由沙漠决斗者和观潮元素强化队伍。"
-    },
-    {
-      "id": "006",
-      "name": "元素雷暴流",
-      "tribeIds": [
-        "elemental"
-      ],
-      "cardIds": [
-        "BG36_352",
-        "BG36_352",
-        "BG34_858",
-        "BG34_865",
-        "BGS_123",
-        "BG_LOE_077"
-      ],
-      "author": "村雨",
-      "notes": "用空气亡魂和爆焰灯神养酒馆，铜须配合战吼补资源。持续打出元素，让无羁雷暴吸收酒馆里的高属性。"
-    },
-    {
-      "id": "007",
-      "name": "元素亡语流",
-      "tribeIds": [
-        "elemental"
-      ],
-      "cardIds": [
-        "BGS_078",
-        "BG37_014",
-        "BG37_014",
-        "BG37_016",
-        "BGS_121",
-        "BG25_354"
-      ],
-      "author": "村雨",
-      "notes": "用元素祈咒给裂地元素、热火舞者和灯神补复生，让鹦鹉触发摆在最左侧的裂地元素亡语来强化元素。"
-    },
-    {
-      "id": "008",
-      "name": "鱼人手牌鱼",
-      "tribeIds": [
-        "murloc"
-      ],
-      "cardIds": [
-        "BGS_020",
-        "BG34_142",
-        "BG27_556",
-        "BG_LOE_077",
-        "BG26_354",
-        "BG26_137"
-      ],
-      "author": "村雨",
-      "notes": "用铜须配合蛮鱼斥候反复获取并打出鱼人，养在手里的裁脍鱼人。开战后由合唱鱼人吸收手牌属性，觅食者负责拉出大鱼。"
-    },
-    {
-      "id": "009",
-      "name": "鱼人原始画家",
-      "tribeIds": [
-        "murloc"
-      ],
-      "cardIds": [
-        "BG37_022",
-        "BG37_022",
-        "BG36_704",
-        "BG_LOE_077",
-        "BG33_893",
-        "BG33_893"
-      ],
-      "author": "村雨",
-      "notes": "用鳄鱼人园丁和铜须补资源，连续打出三本及以下的牌，触发原始鱼人画家为鱼人加属性。"
-    },
-    {
-      "id": "010",
-      "name": "野兽白狼流",
+      "id": "BG19_010",
+      "name": "下水道老鼠",
+      "kind": "minion",
       "tribeIds": [
         "beast"
       ],
-      "cardIds": [
-        "BGS_078",
-        "BGS_018",
-        "BG35_604",
-        "BG25_354",
-        "BG26_802",
-        "BG26_802"
-      ],
-      "author": "村雨",
-      "notes": "让鹦鹉触发戈德林的亡语，把属性加给所有野兽，再让香蕉猛猿为战斗里新召唤的野兽翻倍攻击。"
+      "tier": 2,
+      "text": "亡语：召唤一只2/3并具有嘲讽的龟。",
+      "attack": 3,
+      "health": 2
     },
     {
-      "id": "011",
-      "name": "戈德林法术流",
+      "id": "BG20_100",
+      "name": "剃刀沼泽地卜师",
+      "kind": "minion",
       "tribeIds": [
-        "beast"
+        "quilboar"
       ],
-      "cardIds": [
-        "BG37_327",
-        "BG35_604",
-        "BG37_330",
-        "BG37_323",
-        "BG26_802",
-        "BG26_802"
-      ],
-      "author": "村雨",
-      "notes": "让巨硕恐狼进击拿戈德林的祝福，靠蛙鸣魔法师或多彩幼龙提高法术收益，再由香蕉猛猿翻倍召唤物的攻击。"
+      "tier": 1,
+      "text": "战吼：获取2张\n鲜血宝石。",
+      "attack": 2,
+      "health": 1
     },
     {
-      "id": "012",
-      "name": "巨兽频率流",
+      "id": "BG20_101",
+      "name": "路霸野猪人",
+      "kind": "minion",
       "tribeIds": [
-        "beast"
+        "quilboar"
       ],
-      "cardIds": [
-        "BG36_204",
-        "BG35_604",
-        "BG35_604",
-        "BG35_602",
-        "BG26_802",
-        "BG26_802"
-      ],
-      "author": "村雨",
-      "notes": "用猎头狮鹫补资源。战斗中持续召唤野兽，累积深潜巨兽的增益，并利用香蕉猛猿翻倍攻击。"
+      "tier": 2,
+      "text": "进击：获取一张\n鲜血宝石。",
+      "attack": 2,
+      "health": 4
     },
     {
-      "id": "013",
-      "name": "枭兽法术流",
+      "id": "BG20_104",
+      "name": "狂棍野猪人",
+      "kind": "minion",
       "tribeIds": [
-        "beast"
+        "quilboar"
       ],
-      "cardIds": [
-        "BG37_326",
-        "BG35_604",
-        "BG35_883",
-        "BG25_354",
-        "BG37_328",
-        "BG26_802"
-      ],
-      "author": "村雨",
-      "notes": "把指向法术施放在年迈的枭兽身上，由巴琳达加倍触发来增强所有野兽，最后配合猛猿翻倍攻击。"
+      "tier": 4,
+      "text": "风怒。进击：本随从对你的所有其他随从各使用一张鲜血宝石。",
+      "attack": 2,
+      "health": 7
     },
     {
-      "id": "014",
-      "name": "亡灵电表流",
+      "id": "BG21_015",
+      "name": "泰蕾苟萨",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 2,
+      "text": "本随从可永久保留战斗阶段获得的额外关键词和属性值。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG22_202",
+      "name": "塔德",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 2,
+      "text": "当你出售本随从时，随机获取一张鱼人牌。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG22_402",
+      "name": "螳螂妖女皇",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 6,
+      "text": "烈毒。战斗开始时：你每有一个随从类型，获得+5/+5和一个随机额外关键词。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG22_403",
+      "name": "小瞎眼",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 6,
+      "text": "在你的回合结束时，触发相邻随从的战吼。",
+      "attack": 8,
+      "health": 5
+    },
+    {
+      "id": "BG23_016",
+      "name": "海礁探险者",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "战吼：发现你尚未控制的一个类型的一张随从牌。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG23_017",
+      "name": "鲜血勇士",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 6,
+      "text": "战吼，亡语：在本局对战中，你的鲜血宝石使随从额外获得+1/+1。",
+      "attack": 9,
+      "health": 4
+    },
+    {
+      "id": "BG23_318",
+      "name": "莽神火车王",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "亡语：消灭击杀本随从的随从。",
+      "attack": 6,
+      "health": 2
+    },
+    {
+      "id": "BG24_003",
+      "name": "虚空幼龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 5,
+      "text": "在你的回合结束时，使你的龙获得+2/+2并提升此效果。",
+      "attack": 4,
+      "health": 12
+    },
+    {
+      "id": "BG24_018",
+      "name": "蓝壳始祖龟",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "如果你输掉了上一场战斗，出售本随从可以获得5枚铸币。",
+      "attack": 3,
+      "health": 6
+    },
+    {
+      "id": "BG24_500",
+      "name": "琥珀卫士",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 3,
+      "text": "嘲讽。战斗开始时：使另一条友方的龙获得+2/+2和圣盾。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BG24_715",
+      "name": "耐心的侦查员",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "当你出售本随从时，发现一个等级1的随从。（每回合都会提升！）",
+      "attack": 1,
+      "health": 1
+    },
+    {
+      "id": "BG25_001",
+      "name": "复活的骑兵",
+      "kind": "minion",
       "tribeIds": [
         "undead"
       ],
-      "cardIds": [
-        "BG25_010",
-        "BG25_010",
-        "BG34_692",
-        "BG33_823",
-        "BG33_825",
-        "BG31_835"
-      ],
-      "author": "村雨",
-      "notes": "靠海盗悬赏令或铜须供应资源，反复施放酒馆法术，让被遗忘者纺织工累积全局亡灵攻击。成型后可把海盗换成能反复召唤的亡灵。"
+      "tier": 1,
+      "text": "嘲讽，复生",
+      "attack": 2,
+      "health": 1
     },
     {
-      "id": "015",
-      "name": "亡灵挤爆流",
+      "id": "BG25_010",
+      "name": "断手被遗忘者",
+      "kind": "minion",
       "tribeIds": [
         "undead"
       ],
-      "cardIds": [
-        "BGS_078",
-        "BG34_694",
-        "BG30_129",
-        "BG25_354",
-        "BG37_871",
-        "BG35_883"
-      ],
-      "author": "村雨",
-      "notes": "给亡灵施放邪恶仪式，让鹦鹉触发相关亡语，在满场时把召唤转成古墓捣蛋鬼的全队增益。惊悚管理员发动时也能配合巴琳达。"
+      "tier": 3,
+      "text": "亡语：召唤一只2/1并具有复生的手。",
+      "attack": 2,
+      "health": 1
     },
     {
-      "id": "016",
-      "name": "龙族法术挂机",
+      "id": "BG25_011",
+      "name": "死亡群居蛛魔",
+      "kind": "minion",
       "tribeIds": [
-        "dragon"
+        "undead"
       ],
-      "cardIds": [
-        "BG32_821",
-        "BG37_023",
-        "BG37_012",
-        "BG31_301",
-        "BG37_011",
-        "BG26_ICC_901"
-      ],
-      "author": "村雨",
-      "notes": "暮光截击飞龙提供多彩幼龙和经济，鳞甲龙君施放巨龙风暴。把要复制的酒馆法术放在手牌最左侧，配合血鳍智者、高效机师和附魔师在回合结束时扩大收益。"
+      "tier": 2,
+      "text": "战吼：在本局对战中，你的亡灵拥有+1攻击力（无论它们在哪）。",
+      "attack": 1,
+      "health": 4
     },
     {
-      "id": "017",
-      "name": "龙族法术红龙",
+      "id": "BG25_013",
+      "name": "腐皮豺狼人",
+      "kind": "minion",
       "tribeIds": [
-        "dragon"
+        "undead"
       ],
-      "cardIds": [
-        "BG32_822",
-        "BG29_813",
-        "BG29_813",
-        "BG32_822",
-        "BG33_823",
-        "BG33_825"
-      ],
-      "author": "村雨",
-      "notes": "用海盗悬赏令持续施法，强化火铸唤魔师的战斗开始效果。让执念诗心龙站在要保留战斗属性的龙旁边。"
+      "tier": 1,
+      "text": "在本场战斗中，每有一个友方随从死亡，便拥有+1攻击力。",
+      "attack": 1,
+      "health": 4
     },
     {
-      "id": "018",
-      "name": "龙族卡雷流",
+      "id": "BG25_016",
+      "name": "辛多雷直射手",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "圣盾。风怒。进击：移除目标的所有额外关键词。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG25_022",
+      "name": "血色骷髅",
+      "kind": "minion",
       "tribeIds": [
-        "dragon"
+        "undead"
       ],
-      "cardIds": [
-        "BG34_633",
-        "BG22_403",
-        "BG34_633",
-        "BGS_041",
-        "BGS_041",
-        "BG_LOE_077"
-      ],
-      "author": "村雨",
-      "notes": "多打战吼牌，靠卡雷苟斯养全体友方龙。让两张龙族看护员夹着小瞎眼，回合结束借铜须多拿多彩幼龙。"
+      "tier": 2,
+      "text": "复生。亡语：使一个友方亡灵获得+1/+2。",
+      "attack": 2,
+      "health": 1
     },
     {
-      "id": "019",
-      "name": "虚空幼龙挂机",
-      "tribeIds": [
-        "dragon"
-      ],
-      "cardIds": [
-        "BG24_003",
-        "BG28_595",
-        "BG37_012",
-        "BG31_301",
-        "BG31_301",
-        "BG26_ICC_901"
-      ],
-      "author": "村雨",
-      "notes": "生火专家和暮光截击飞龙提供资源。用附魔师和多张高效机师反复触发虚空幼龙，让全体龙成长。"
-    },
-    {
-      "id": "020",
-      "name": "电表畸变怪",
-      "tribeIds": [
-        "aberration"
-      ],
-      "cardIds": [
-        "BG36_109",
-        "BG36_109",
-        "BG33_825",
-        "BG33_823",
-        "BG36_113",
-        "BG36_116"
-      ],
-      "author": "村雨",
-      "notes": "借海盗悬赏令或铜须体系持续拿牌，触发疑之影给神明加属性。保留畸变怪死亡位来召唤神明。"
-    },
-    {
-      "id": "021",
-      "name": "软泥怪弃牌流",
-      "tribeIds": [
-        "aberration"
-      ],
-      "cardIds": [
-        "BG37_521",
-        "BG37_514",
-        "BG37_052",
-        "BG36_312",
-        "BGFYM_005",
-        "BG36_305"
-      ],
-      "author": "村雨",
-      "notes": "由粘稠软泥怪和噩兆软泥怪生成成长软泥怪，再用暗影魔或招募者弃掉它，让随从和神明成长。"
-    },
-    {
-      "id": "022",
-      "name": "机械磁力流",
-      "tribeIds": [
-        "mechanical"
-      ],
-      "cardIds": [
-        "BG26_148",
-        "BG26_148",
-        "BG34_175",
-        "BG34_175",
-        "BGS_012",
-        "BG25_354"
-      ],
-      "author": "村雨",
-      "notes": "让回收机的亡语提供磁力牌，再用磁力吸附触发废铁枪骑士，让全队机械成长。坎格尔和瑞文戴尔用来重复回收机亡语。"
-    },
-    {
-      "id": "023",
-      "name": "机械圣盾流",
-      "tribeIds": [
-        "mechanical"
-      ],
-      "cardIds": [
-        "BGS_071",
-        "BG33_809",
-        "BG37_173",
-        "BG35_883",
-        "BG37_178",
-        "BG37_182"
-      ],
-      "author": "村雨",
-      "notes": "用明光生成机提高酒馆法术给的攻击力，对电涌圣洁庇护机施法来强化圣盾随从。偏折机器人可准备两张。"
-    },
-    {
-      "id": "024",
-      "name": "机械星元机",
-      "tribeIds": [
-        "mechanical"
-      ],
-      "cardIds": [
-        "BG32_172",
-        "BGS_012",
-        "BG25_354",
-        "BG_DEEP_015",
-        "BG_TTN_401",
-        "BG37_018"
-      ],
-      "author": "村雨",
-      "notes": "借自动装配机和原型构筑机反复召唤星元自动机。配合坎格尔的学徒与瑞文戴尔增加召唤次数。"
-    },
-    {
-      "id": "025",
-      "name": "海盗悬赏令",
+      "id": "BG25_032",
+      "name": "佩吉·斯特迪伯",
+      "kind": "minion",
       "tribeIds": [
         "pirate"
       ],
+      "tier": 3,
+      "text": "每当一张卡牌被置入你的手牌，使另一个友方海盗获得+2/+2。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG25_034",
+      "name": "杉德尔船长",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 7,
+      "text": "战吼：使一个等级6或以下的友方随从变为金色。",
+      "attack": 9,
+      "health": 9
+    },
+    {
+      "id": "BG25_354",
+      "name": "提图斯·瑞文戴尔",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "你的亡语额外触发一次。",
+      "attack": 1,
+      "health": 7
+    },
+    {
+      "id": "BG26_137",
+      "name": "裁脍鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 4,
+      "text": "当本牌在你手牌中时，在你使用一张鱼人牌后，获得+6/+6。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG26_146",
+      "name": "催眠机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 1,
+      "text": "磁力\n在你的回合结束时，获得+1生命值。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG26_147",
+      "name": "手风琴机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 3,
+      "text": "磁力。在你的回合开始时，获得1枚铸币。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG26_148",
+      "name": "报废废铁回收机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 5,
+      "text": "亡语：随机获取一张磁力机械牌。",
+      "attack": 6,
+      "health": 5
+    },
+    {
+      "id": "BG26_149",
+      "name": "极性B-Box拳手",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 7,
+      "text": "每当你对一个不同的随从磁力吸附时，还会对本随从磁力吸附。",
+      "attack": 5,
+      "health": 10
+    },
+    {
+      "id": "BG26_159",
+      "name": "暗膘爵士乐手",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 2,
+      "text": "战吼：在本局对战中，你的鲜血宝石会额外获得+1生命值。",
+      "attack": 2,
+      "health": 3
+    },
+    {
+      "id": "BG26_160",
+      "name": "刺头吹笛人",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 3,
+      "text": "亡语：在本局对战中，你的鲜血宝石会额外获得+1攻击力。",
+      "attack": 5,
+      "health": 1
+    },
+    {
+      "id": "BG26_174",
+      "name": "灵魂回溯者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 2,
+      "text": "在你的英雄\n受到伤害后，回溯该伤害并使本随从获得\n+2生命值。",
+      "attack": 4,
+      "health": 2
+    },
+    {
+      "id": "BG26_354",
+      "name": "合唱鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 6,
+      "text": "战斗开始时：获得你手牌中所有随从牌的属性值。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG26_523",
+      "name": "提克迪奥斯",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 6,
+      "text": "在你的英雄受到伤害后，使你的恶魔获得+2/+2。在你的回合结束时，提升此效果。",
+      "attack": 4,
+      "health": 8
+    },
+    {
+      "id": "BG26_524",
+      "name": "舞蹈王子玛克扎尔",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 3,
+      "text": "每回合中，有两次刷新会消耗生命值，而非铸币。（还剩2次！）",
+      "attack": 4,
+      "health": 3
+    },
+    {
+      "id": "BG26_525",
+      "name": "奇瑰打击乐手",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 4,
+      "text": "战吼：\n发现一张恶魔牌，对你的英雄造成等同于其等级的伤害。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG26_800",
+      "name": "魔刃豹",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 1,
+      "text": "亡语：召唤两只0/1并具有嘲讽的豹宝宝。",
+      "attack": 4,
+      "health": 1
+    },
+    {
+      "id": "BG26_802",
+      "name": "香蕉猛猿",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 4,
+      "text": "在战斗中，在你召唤一只野兽后，使其攻击力翻倍。",
+      "attack": 3,
+      "health": 6
+    },
+    {
+      "id": "BG26_805",
+      "name": "哼鸣蜂鸟",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 2,
+      "text": "战斗开始时：在本场战斗的剩余时间内，你的野兽拥有+1攻击力。",
+      "attack": 1,
+      "health": 4
+    },
+    {
+      "id": "BG26_810",
+      "name": "火药运输工",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 4,
+      "text": "每当你花掉5枚铸币，使你的海盗获得+3/+1。（还剩5枚！）",
+      "attack": 2,
+      "health": 5
+    },
+    {
+      "id": "BG26_814",
+      "name": "苦情民谣歌手",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 4,
+      "text": "战吼：使一个海盗获得+2生命值。（在本回合中你每花费一枚铸币都会提升！）",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG26_817",
+      "name": "刀剑收藏家",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 4,
+      "text": "同时对其攻击目标相邻的敌人造成伤害。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BG26_867",
+      "name": "三只小野猪",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 5,
+      "text": "亡语：本随从对你的所有野猪人各使用3张鲜血宝石。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG26_963",
+      "name": "电音合成师",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 2,
+      "text": "战吼，战斗开始时：使你的其他龙获得+1/+1。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG26_ICC_901",
+      "name": "达卡莱附魔师",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "你的回合结束效果会触发两次。",
+      "attack": 1,
+      "health": 5
+    },
+    {
+      "id": "BG27_000",
+      "name": "钢铁场地管理员",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "战吼：获取2张强固。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG27_005",
+      "name": "时空船长钩尾",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon",
+        "pirate"
+      ],
+      "tier": 3,
+      "text": "每当你施放一个酒馆法术，使你的随从获得+1攻击力。",
+      "attack": 1,
+      "health": 4
+    },
+    {
+      "id": "BG27_016",
+      "name": "萨格拉斯的勇士",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 7,
+      "text": "战吼，亡语：使酒馆中的随从在本局对战中获得+12/+12。",
+      "attack": 12,
+      "health": 12
+    },
+    {
+      "id": "BG27_017",
+      "name": "黑曜石掠夺者",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 7,
+      "text": "进击：对目标及一个相邻的随从造成等同于本随从攻击力的伤害。",
+      "attack": 11,
+      "health": 11
+    },
+    {
+      "id": "BG27_084",
+      "name": "机变甲虫",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 3,
+      "text": "抉择：使一只野兽获得+1/+1和复生；或者+4攻击力和风怒。",
+      "attack": 3,
+      "health": 1
+    },
+    {
+      "id": "BG27_556",
+      "name": "凶饿的觅食者",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 3,
+      "text": "每场战斗中，一旦你有空位，召唤你手牌中攻击力最高的鱼人，其登场仅限本场战斗。",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG28_168",
+      "name": "闪亮的戒指",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "使你的随从获得+1/+1。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_169",
+      "name": "艾泽里特强化",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 6,
+      "text": "使你的随从获得+2/+2，触发\n两次。",
+      "cost": 4
+    },
+    {
+      "id": "BG28_300",
+      "name": "无害的骨颅",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 1,
+      "text": "亡语：召唤两个1/1的骷髅。",
+      "attack": 1,
+      "health": 1
+    },
+    {
+      "id": "BG28_303",
+      "name": "变装盗墓贼",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "undead"
+      ],
+      "text": "战吼：消灭一个友方亡灵以获取一张它的原始版复制。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG28_309",
+      "name": "木乃伊工匠",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 3,
+      "text": "亡语：使一个不同的友方亡灵获得复生。",
+      "attack": 5,
+      "health": 2
+    },
+    {
+      "id": "BG28_500",
+      "name": "护甲储备",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "将你的护甲值变为5点。",
+      "cost": 3
+    },
+    {
+      "id": "BG28_503",
+      "name": "强固",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "使一个随从获得+3生命值和\n嘲讽。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_504",
+      "name": "招募新人",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "随机获取一张等级1的随从牌。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_507",
+      "name": "神圣赠礼",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 7,
+      "text": "使一个随从获得圣盾。",
+      "cost": 4
+    },
+    {
+      "id": "BG28_512",
+      "name": "附魔链索",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "随机偷取酒馆中的一个随从。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_518",
+      "name": "主厨甄选",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "选择一个随从。获取相同类型的另一张随从牌。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_520",
+      "name": "搞怪裤",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "使一个随从获得+1/+2和嘲讽。如果它已经拥有嘲讽，则移除。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_521",
+      "name": "位面望远镜",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "发现一个你的多数随从的类型的随从。",
+      "cost": 4
+    },
+    {
+      "id": "BG28_550",
+      "name": "竞技表演者",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "战吼：发现一张酒馆法术牌。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG28_571",
+      "name": "拼命发掘",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "获得1枚铸币。购买本牌会消耗生命值，而非铸币。",
+      "cost": 3
+    },
+    {
+      "id": "BG28_573",
+      "name": "优势压制",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "战斗开始时：随机将一个敌方随从的生命值变为1。",
+      "cost": 3
+    },
+    {
+      "id": "BG28_582",
+      "name": "重伤的强盗",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 3,
+      "text": "发动（0）：弃掉一张牌以获取3张鲜血宝石。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG28_583",
+      "name": "地卜大师鲁古格",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 4,
+      "text": "圣盾。每当一张鲜血宝石被用于本随从时，本随从对一个不同的友方随从使用一张鲜血宝石。",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG28_590",
+      "name": "翡翠始祖雏龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 1,
+      "text": "在你的回合结束时，获得+1/+1。",
+      "attack": 0,
+      "health": 3
+    },
+    {
+      "id": "BG28_595",
+      "name": "生火专家",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 5,
+      "text": "在你的回合结束时，随机获取2张\n酒馆法术牌。",
+      "attack": 8,
+      "health": 8
+    },
+    {
+      "id": "BG28_601",
+      "name": "克隆螺号",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "murloc"
+      ],
+      "text": "随机获取一张鱼人牌和一张它的复制。",
+      "cost": 4
+    },
+    {
+      "id": "BG28_607",
+      "name": "腐化糕点",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "poolTribeIds": [
+        "demon"
+      ],
+      "text": "选择一个友方恶魔，使其吞食酒馆中的3个随机随从，获得其属性值。",
+      "cost": 4
+    },
+    {
+      "id": "BG28_698",
+      "name": "查抄宝石",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "quilboar"
+      ],
+      "text": "本牌对一个随从使用3张鲜血宝石，并使其偷取相邻随从的所有鲜血宝石。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_707",
+      "name": "活化艾泽里特",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 5,
+      "text": "每当你施放一个酒馆法术，使酒馆中的元素在本局对战中获得+3/+3。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG28_800",
+      "name": "慎重投资",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "下回合获得2枚铸币。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_805",
+      "name": "钻探原油",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "你的铸币上限提高1枚。",
+      "cost": 3
+    },
+    {
+      "id": "BG28_810",
+      "name": "酒馆币",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "获得1枚铸币。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_814",
+      "name": "回响咆哮",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "使一个友方随从获得“在你的回合结束时，获得+3/+3。”",
+      "cost": 2
+    },
+    {
+      "id": "BG28_825",
+      "name": "防御者的仪式",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "使一个随从获得+7/+7和嘲讽。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_827",
+      "name": "快速浏览",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "获得2次免费的刷新。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_830",
+      "name": "点金之触",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "随机使酒馆中的一个随从变为\n金色。",
+      "cost": 5
+    },
+    {
+      "id": "BG28_838",
+      "name": "完美形象",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 6,
+      "text": "将一个随从的属性值变为20/20。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_845",
+      "name": "自然祝福",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "选择一个随从，使所有该类型的随从获得+2/+2。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_849",
+      "name": "顶尖好酒",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "刷新酒馆，\n使其中变为酒馆\n法术牌。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_882",
+      "name": "预订遗体",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "发现一张亡语随从牌。",
+      "cost": 3
+    },
+    {
+      "id": "BG28_884",
+      "name": "自负",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "如果你在你下一场战斗中获胜，获得3枚铸币。如果平局，获得1枚。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_886",
+      "name": "富足之杖",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "使酒馆中的随从在本局对战中获得+2/+2。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_888",
+      "name": "乱放的茶具",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "使每个类型的各一个友方随从获得+3/+3。",
+      "cost": 2
+    },
+    {
+      "id": "BG28_897",
+      "name": "香蕉果盘",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "使一个随从获得+2/+2。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_966",
+      "name": "意外之果",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "使酒馆中的随从获得+1/+2。",
+      "cost": 1
+    },
+    {
+      "id": "BG28_GIL_836",
+      "name": "猎头招聘",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "发现一张战吼随从牌。",
+      "cost": 3
+    },
+    {
+      "id": "BG29_300",
+      "name": "巨饿冬鳍鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 2,
+      "text": "嘲讽。每当本随从受到伤害，使你手牌中的一张随从牌获得+2/+1。",
+      "attack": 2,
+      "health": 6
+    },
+    {
+      "id": "BG29_503",
+      "name": "废铁残械",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 4,
+      "text": "战吼：选择一个友方机械，发现一个机械以对其磁力吸附。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG29_611",
+      "name": "拔线机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 1,
+      "text": "圣盾。亡语：召唤一个1/1的微型机器人。",
+      "attack": 1,
+      "health": 1
+    },
+    {
+      "id": "BG29_813",
+      "name": "执念诗心龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 4,
+      "text": "圣盾。相邻的龙可永久保留战斗阶段获得的额外关键词和属性值。",
+      "attack": 2,
+      "health": 3
+    },
+    {
+      "id": "BG30_103",
+      "name": "旅游大奖得主",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "使命：一旦本随从在战斗中存活，获取一份三连奖励。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG30_123",
+      "name": "无畏的食客",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 3,
+      "text": "抉择：在本局对战中，你的鲜血宝石使随从额外获得+1/+1；或者获取4张鲜血宝石。",
+      "attack": 2,
+      "health": 4
+    },
+    {
+      "id": "BG30_124",
+      "name": "雷鸣憎恶",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 5,
+      "text": "每当你召唤一个亡灵，永久获得+2/+2。（如果放不下，改为+6/+6！）",
+      "attack": 2,
+      "health": 6
+    },
+    {
+      "id": "BG30_129",
+      "name": "古墓捣蛋鬼",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 6,
+      "text": "每当你即将召唤放不下的随从，使你的随从永久获得+2/+2。",
+      "attack": 4,
+      "health": 10
+    },
+    {
+      "id": "BG30_804",
+      "name": "稳健异变",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "选择一个随从，随机将其变形成为高一级的随从并保留其属性值。",
+      "cost": 1
+    },
+    {
+      "id": "BG31_148",
+      "name": "黑客鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 5,
+      "text": "战吼：使你的其他随从获得+3/+2。你的战队中每有一个不同的额外关键词，重复一次。",
+      "attack": 5,
+      "health": 3
+    },
+    {
+      "id": "BG31_149",
+      "name": "气泡枪手",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 1,
+      "text": "战吼：获得一个随机额外关键词。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG31_177",
+      "name": "机械侏儒解译者",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 2,
+      "text": "每当你使用或磁力吸附一个机械时，使其获得+3/+1。",
+      "attack": 3,
+      "health": 1
+    },
+    {
+      "id": "BG31_300",
+      "name": "混响幼龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 3,
+      "text": "战吼：对一条友方的龙施放回响咆哮。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG31_301",
+      "name": "高效机师",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 5,
+      "text": "发动（1）：触发另一个友方随从的回合结束时效果。",
+      "attack": 5,
+      "health": 6
+    },
+    {
+      "id": "BG31_330",
+      "name": "厄运先知",
+      "kind": "minion",
+      "tribeIds": [
+        "demon",
+        "naga"
+      ],
+      "tier": 1,
+      "text": "战吼：你购买的下一张酒馆法术牌消耗的铸币减少（1）枚。",
+      "attack": 2,
+      "health": 1
+    },
+    {
+      "id": "BG31_815",
+      "name": "沙丘土著",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 1,
+      "text": "战吼：使酒馆中的元素在本局对战中获得+1/+1。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG31_816",
+      "name": "火焰投球手",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 2,
+      "text": "当你出售本随从时，使你的随从获得+1攻击力。提升你此后投球手的效果。",
+      "attack": 4,
+      "health": 3
+    },
+    {
+      "id": "BG31_818",
+      "name": "冰雪投球手",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 2,
+      "text": "当你出售本随从时，使你的随从获得+1生命值。提升你此后投球手的效果。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG31_819",
+      "name": "寒热骤变",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "elemental"
+      ],
+      "text": "获取一张火焰投球手和一张冰雪投球手。",
+      "cost": 4
+    },
+    {
+      "id": "BG31_835",
+      "name": "致命打击者",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 6,
+      "text": "复仇（4）：随机获取一张亡灵牌。亡语：从你的手牌中召唤它，其登场仅限本场战斗。",
+      "attack": 8,
+      "health": 8
+    },
+    {
+      "id": "BG31_871",
+      "name": "狂蝠恐惧卫士",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 6,
+      "text": "在你施放一个酒馆法术后，另一个友方恶魔会吞食\n酒馆中的一个随从以获得其属性值。",
+      "attack": 6,
+      "health": 2
+    },
+    {
+      "id": "BG31_881",
+      "name": "时间管理",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "抉择：使你的随从获得+2/+2；或者在你的下个回合开始时，使你的随从获得+2/+2，触发两次。",
+      "cost": 4
+    },
+    {
+      "id": "BG31_886",
+      "name": "森林秘宝",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "抉择：使一个随从获得+6/+6，触发两次；或者使你的随从获得+2/+2。",
+      "cost": 2
+    },
+    {
+      "id": "BG31_889",
+      "name": "分享关爱",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 7,
+      "text": "战斗开始时：你最左边的随从会获得等同于距其最近的敌方随从的属性值。",
+      "cost": 2
+    },
+    {
+      "id": "BG31_896",
+      "name": "降圣仪式",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 7,
+      "text": "发现一个等级7的随从。",
+      "cost": 5
+    },
+    {
+      "id": "BG31_999",
+      "name": "缝合回收者",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 7,
+      "text": "战斗开始时：消灭本随从左边的随从。亡语：召唤被消灭随从的完全相同的复制。（缝合回收者除外。）",
+      "attack": 16,
+      "health": 4
+    },
+    {
+      "id": "BG32_172",
+      "name": "自动装配机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 4,
+      "text": "磁力。亡语：召唤一个星元自动机。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG32_235",
+      "name": "冲浪的希尔梵",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 3,
+      "text": "在你的回合结束时，使相邻的随从获得+2攻击力。每有一个友方金色随从，重复一次。",
+      "attack": 2,
+      "health": 4
+    },
+    {
+      "id": "BG32_236",
+      "name": "夺金健将",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 1,
+      "text": "圣盾。本随从始终为金色，但不会获取三连奖励。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG32_237",
+      "name": "新锐植物学家",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "抉择：在本局对战中，你的酒馆法术使随从额外获得+2攻击力；或者+2生命值。",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG32_330",
+      "name": "好斗的斥候",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 1,
+      "text": "战斗开始时：如果本随从在你的手牌中，召唤一个它的复制。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG32_332",
+      "name": "鳛芙的学徒",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 4,
+      "text": "在你的回合结束时，获得+2/+2和一个随机额外关键词。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG32_336",
+      "name": "戈姆蛴食客",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 4,
+      "text": "嘲讽。战吼，亡语：获取一张海鲜乱炖。",
+      "attack": 4,
+      "health": 3
+    },
+    {
+      "id": "BG32_337",
+      "name": "海鲜乱炖",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "murloc"
+      ],
+      "text": "使一个随从获得+1/+1。你的战队中每有一个不同的额外关键词，重复一次。",
+      "cost": 2
+    },
+    {
+      "id": "BG32_340",
+      "name": "噬渊施法者",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 4,
+      "text": "战吼：消灭一个\n友方亡灵以发现一张亡灵牌。",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG32_820",
+      "name": "火鳞囤积者",
+      "kind": "minion",
+      "tribeIds": [
+        "naga",
+        "dragon"
+      ],
+      "tier": 5,
+      "text": "战吼，亡语：获取一张闪亮的戒指。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG32_821",
+      "name": "邪火咒龙",
+      "kind": "minion",
+      "tribeIds": [
+        "demon",
+        "dragon"
+      ],
+      "tier": 6,
+      "text": "在你的回合结束时，你的酒馆法术在本局对战中使随从额外获得+1/+1。",
+      "attack": 8,
+      "health": 7
+    },
+    {
+      "id": "BG32_822",
+      "name": "火铸唤魔师",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 6,
+      "text": "战斗开始时：使你的龙获得+2/+2。在你施放一个酒馆法术后永久提升此效果。",
+      "attack": 8,
+      "health": 6
+    },
+    {
+      "id": "BG32_860",
+      "name": "浅鳍秘法师",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 2,
+      "text": "当你出售本随从时，你的酒馆法术在本局对战中使随从额外获得+1/+1。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG32_873",
+      "name": "灰烬腐蚀者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 4,
+      "text": "在你的英雄受到伤害后，回溯该伤害并使酒馆中的随从在本回合中获得+1/+2。",
+      "attack": 4,
+      "health": 8
+    },
+    {
+      "id": "BG32_891",
+      "name": "影舞者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 4,
+      "text": "嘲讽。亡语：获取一张富足之杖。",
+      "attack": 4,
+      "health": 3
+    },
+    {
+      "id": "BG32_892",
+      "name": "梦境审判官",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 5,
+      "text": "每当你施放一个酒馆法术，对你的英雄造成1点伤害并使你的恶魔获得+1/+1。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG33_101",
+      "name": "新生幼苗",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "发现一个等级1的随从。",
+      "cost": 3
+    },
+    {
+      "id": "BG33_809",
+      "name": "神圣火花机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 4,
+      "text": "嘲讽。圣盾。亡语：获取一张圣洁庇护。",
+      "attack": 4,
+      "health": 1
+    },
+    {
+      "id": "BG33_811",
+      "name": "生命悬赏令",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "pirate"
+      ],
+      "text": "使四个友方随从获得+4生命值。",
+      "cost": 2
+    },
+    {
+      "id": "BG33_812",
+      "name": "敌对悬赏令",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "pirate"
+      ],
+      "text": "使四个友方随从获得+4攻击力。",
+      "cost": 2
+    },
+    {
+      "id": "BG33_813",
+      "name": "谋私悬赏令",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "pirate"
+      ],
+      "text": "使你最左边的随从获得+6/+6。",
+      "cost": 2
+    },
+    {
+      "id": "BG33_814",
+      "name": "友方悬赏令",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "pirate"
+      ],
+      "text": "随机获取一张你的多数随从的类型的随从牌。",
+      "cost": 2
+    },
+    {
+      "id": "BG33_815",
+      "name": "财富悬赏令",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "pirate"
+      ],
+      "text": "获得2枚铸币。",
+      "cost": 2
+    },
+    {
+      "id": "BG33_817",
+      "name": "圣洁庇护",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "mechanical"
+      ],
+      "text": "使你具有圣盾的随从获得+4\n攻击力。",
+      "cost": 1
+    },
+    {
+      "id": "BG33_821",
+      "name": "船难海贼",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 5,
+      "text": "战吼，亡语：随机获取一张悬赏令。",
+      "attack": 5,
+      "health": 4
+    },
+    {
+      "id": "BG33_822",
+      "name": "顶尖大盗",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 4,
+      "text": "进击：随机获取一张悬赏令。",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG33_823",
+      "name": "空军上将罗杰斯",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 6,
+      "text": "在你花掉9枚铸币后，随机获取一张悬赏令。（还剩9枚！）",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG33_825",
+      "name": "骄傲的私掠者",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 5,
+      "text": "你的悬赏令会施放\n两次。",
+      "attack": 8,
+      "health": 8
+    },
+    {
+      "id": "BG33_826",
+      "name": "老迈的船长",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 6,
+      "text": "每当你释放一个酒馆法术，使你的海盗获得+3/+2。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG33_883",
+      "name": "剃刀沼泽织藤者",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 5,
+      "text": "进击：本随从对自身使用4张永久的鲜血宝石。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG33_884",
+      "name": "血吻督军",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 6,
+      "text": "每当一个友方进击随从攻击，本随从对你的所有随从各使用3张鲜血宝石。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG33_885",
+      "name": "鲜血精研者",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 5,
+      "text": "进击：在本局对战中，你的鲜血宝石使随从额外获得+1/+1。",
+      "attack": 4,
+      "health": 9
+    },
+    {
+      "id": "BG33_886",
+      "name": "獠牙露营者",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 1,
+      "text": "进击：本随从对自身使用一张鲜血宝石。",
+      "attack": 2,
+      "health": 3
+    },
+    {
+      "id": "BG33_888",
+      "name": "护猪牧人",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "poolTribeIds": [
+        "quilboar"
+      ],
+      "text": "战吼：获取一张鲜血宝石。该宝石还能使野猪人获得圣盾。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG33_893",
+      "name": "原始鱼人画家",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 6,
+      "text": "在你使用一张等级3或以下的牌后，使你的鱼人获得+4/+4。",
+      "attack": 3,
+      "health": 7
+    },
+    {
+      "id": "BG33_924",
+      "name": "蓝色雏龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 3,
+      "text": "进击：在本局对战中，你的酒馆法术使随从额外获得+1\n生命值。",
+      "attack": 1,
+      "health": 5
+    },
+    {
+      "id": "BG34_142",
+      "name": "狂热变装鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 5,
+      "text": "圣盾。战斗开始时：获得你手牌中攻击力\n最高的随从牌的攻击力。",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG34_145",
+      "name": "未来鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 7,
+      "text": "在你的回合结束时，使你手牌中最左边的随从牌获得本随从的属性值。",
+      "attack": 17,
+      "health": 23
+    },
+    {
+      "id": "BG34_175",
+      "name": "废铁枪骑士",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 5,
+      "text": "在你磁力吸附一个随从后，使你的随从获得+5/+5。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG34_272",
+      "name": "展馆餐具",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 7,
+      "text": "使你的随从获得+3/+3。每有一个不同的友方随从类型，重复一次。",
+      "cost": 4
+    },
+    {
+      "id": "BG34_319",
+      "name": "莱，至高守护者",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 7,
+      "text": "战吼，亡语，进击：随机获取一张等级6的随从牌。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG34_320",
+      "name": "最后的生物",
+      "kind": "minion",
+      "tribeIds": "all",
+      "tier": 7,
+      "text": "进击：使每个类型的各一个友方随从永久获得+10/+10并提升此效果。",
+      "attack": 10,
+      "health": 10
+    },
+    {
+      "id": "BG34_322",
+      "name": "坚韧的科多兽",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 7,
+      "text": "在战斗中，在你召唤一个不同的随从后，使其获得本随从的双倍最大属性值。（每场战斗限3次。）",
+      "attack": 15,
+      "health": 30
+    },
+    {
+      "id": "BG34_330",
+      "name": "搜寻时光",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "发现一张你当前等级的随从牌，将其锁入你的手牌1个\n回合。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_444",
+      "name": "乘借东风",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "elemental"
+      ],
+      "text": "在本局对战中，在酒馆刷新后，使酒馆中一个随机随从获得+9/+9。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_500",
+      "name": "魔焰执行者",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental",
+        "demon"
+      ],
+      "tier": 4,
+      "text": "在你的回合结束时，吞食酒馆中生命值最高的随从以获得其\n属性值。",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG34_604",
+      "name": "英勇的逆袭者",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "潜行。进击：获得目标的攻击力。",
+      "attack": 1,
+      "health": 10
+    },
+    {
+      "id": "BG34_633",
+      "name": "龙族看护员",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 5,
+      "text": "战吼，亡语：随机获取一张多彩幼龙。",
+      "attack": 7,
+      "health": 4
+    },
+    {
+      "id": "BG34_690",
+      "name": "疫病行尸",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 4,
+      "text": "亡语：在本局对战中，你的亡灵拥有+2攻击力，无论它们在哪。（如果在战斗之外触发，改为+4！）",
+      "attack": 4,
+      "health": 2
+    },
+    {
+      "id": "BG34_692",
+      "name": "被遗忘者纺织工",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 6,
+      "text": "在你施放一个酒馆法术后，你的亡灵在本局对战中拥有+3攻击力（无论它们\n在哪）。",
+      "attack": 3,
+      "health": 8
+    },
+    {
+      "id": "BG34_694",
+      "name": "冬拥食尸鬼",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 5,
+      "text": "亡语：获取一张惊扰墓穴。",
+      "attack": 5,
+      "health": 3
+    },
+    {
+      "id": "BG34_856",
+      "name": "幼体水波",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 3,
+      "text": "亡语：在本局对战中，在酒馆刷新后，使酒馆中一个随机随从获得+4/+4。",
+      "attack": 5,
+      "health": 1
+    },
+    {
+      "id": "BG34_858",
+      "name": "空气亡魂",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 5,
+      "text": "在你花掉7枚铸币后，施放乘借东风。（还剩7枚！）",
+      "attack": 3,
+      "health": 6
+    },
+    {
+      "id": "BG34_865",
+      "name": "爆焰灯神",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 4,
+      "text": "战吼：在本局对战中，在酒馆刷新后，使酒馆中一个随机随从获得+10/+10。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG34_888",
+      "name": "惊扰墓穴",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "undead"
+      ],
+      "text": "发现一张亡灵牌。如果你在本回合中使用发现的这张牌，则该随从会死亡。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_889",
+      "name": "诺兹多姆的子嗣",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "poolTribeIds": [
+        "dragon"
+      ],
+      "text": "战斗开始时：使你最左边的随从的攻击力翻倍。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_950",
+      "name": "石器时代顽石",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 7,
+      "text": "发动（0）：使你在本回合中购买的下一个随从获得+20/+20并使其属性值翻倍。",
+      "attack": 10,
+      "health": 10
+    },
+    {
+      "id": "BG34_990",
+      "name": "黄金狂潮",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "poolTribeIds": [
+        "pirate"
+      ],
+      "text": "使你的随从获得+3/+3。使你的金色随从额外获得+3/+3。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_001",
+      "name": "时空扭曲卖艺者",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "战吼，亡语：下回合获得1枚铸币。",
+      "attack": 6,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_006",
+      "name": "时空扭曲熔融岩石",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你使用一张元素牌后，获得+1/+1并提升此效果。",
+      "attack": 7,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_007",
+      "name": "时空扭曲吵吵机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "嘲讽。圣盾。复生",
+      "attack": 6,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_009",
+      "name": "时空扭曲雄斑虎",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你的回合结束时，召唤一只具有本随从属性值的雌斑虎。",
+      "attack": 7,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_017",
+      "name": "时空扭曲寻宝鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "嘲讽。亡语：随机使你手牌中的一张随从牌获得+7/+7并召唤它，其登场仅限本场\n战斗。",
+      "attack": 7,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_032",
+      "name": "时空扭曲诺米",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你使用一张元素牌后，使酒馆中的随从在本局对战中获得+5/+5。",
+      "attack": 10,
+      "health": 10,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_035",
+      "name": "时空扭曲闪鳞纳迦",
+      "kind": "minion",
+      "tribeIds": [
+        "naga"
+      ],
+      "pool": "greater-timewarp",
+      "text": "嘲讽。塑造法术：使一个随从获得圣盾。",
+      "attack": 6,
+      "health": 12,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_038",
+      "name": "时空扭曲伊莉斯",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "在你刷新5次后，\n使酒馆中等级最高的随从变为金色。（还剩5次！）",
+      "attack": 6,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_039",
+      "name": "时空扭曲大奖得主",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "潜行。在你的回合开始时，如果本随从在上一场战斗中存活下来，获取一份\n三连奖励。",
+      "attack": 6,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_041",
+      "name": "时空扭曲护植绿龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "进击：触发你最右边的战吼和亡语。",
+      "attack": 5,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_042",
+      "name": "时空扭曲变色龙",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：变形成为本随从左边的随从的复制。",
+      "attack": 6,
+      "health": 15,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_064",
+      "name": "时空扭曲雏龙走私商",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当一个友方随从获得攻击力，使其获得+3生命值。",
+      "attack": 3,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_066",
+      "name": "时空扭曲旱地元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental",
+        "pirate"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "酒馆总会额外提供1张酒馆法术牌。你的酒馆法术使随从额外获得+2/+2。",
+      "attack": 5,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_067",
+      "name": "时空扭曲商贩元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你的回合结束时，获取一张商贩元素。",
+      "attack": 8,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_069",
+      "name": "时空扭曲吹笛人",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当本随从受到伤害，在本局对战中，你的鲜血宝石使随从额外获得+1攻击力。（每场战斗限3次。）",
+      "attack": 2,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_071",
+      "name": "时空扭曲低音提琴鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "亡语：召唤你手牌中生命值最高的随从并使其获得圣盾，其登场仅限本场战斗。",
+      "attack": 7,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_072",
+      "name": "时空扭曲弹跳鱼",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你出售一个等级2的随从后，随机获取一张等级1的随从牌。",
+      "attack": 5,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_074t",
+      "name": "时空扭曲奈利的船",
+      "kind": "minion",
+      "tribeIds": [
+        "beast",
+        "pirate"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在每个回合开始时，为这艘船发现一位海盗船员。亡语：召唤并获取船上的海盗。",
+      "attack": 2,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_081",
+      "name": "时空扭曲群居蛛魔",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当本随从受到伤害时，在本局对战中，你的亡灵拥有+1攻击力（无论它们在哪）。",
+      "attack": 1,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_082",
+      "name": "时空扭曲回收师",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "复仇（4）：你的铸币上限提高1枚。",
+      "attack": 2,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_102",
+      "name": "时空扭曲狂棍野猪人",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "风怒。进击：本随从对你的所有其他随从各使用2张永久的鲜血宝石。",
+      "attack": 7,
+      "health": 14,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_110",
+      "name": "时空扭曲海玻璃",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "圣盾。进击：本随从的属性值翻倍。（每场战斗限2次。）",
+      "attack": 10,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_120",
+      "name": "时空扭曲解译者",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当你使用或磁力吸附一个机械时，使你的机械获得+3/+3。",
+      "attack": 6,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_201",
+      "name": "时空扭曲野猪",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每有三只友方时空扭曲野猪死亡，随机获取一张金色野兽牌。（还剩0只！）",
+      "attack": 1,
+      "health": 1,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_202",
+      "name": "时空扭曲巨蜥",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你触发一个亡语后，永久获得+4/+3。",
+      "attack": 4,
+      "health": 3,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_204",
+      "name": "时空扭曲匪贼",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "嘲讽。复生。亡语：获取一张酒馆币。",
+      "attack": 4,
+      "health": 3,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_205",
+      "name": "时空扭曲娜拉",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "greater-timewarp",
+      "text": "在回合结束时，使每个类型的各一个友方随从获得+3/+3。（在本回合中，你每施放过一个酒馆法术都会提升！）",
+      "attack": 13,
+      "health": 13,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_206",
+      "name": "时空扭曲奔波尔霸",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你的回合结束时，获得+2/+2。（在本局对战中你每触发一个战吼都会提升！）",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_207",
+      "name": "时空扭曲摩拉克力斯",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "圣盾。每当本随从消灭一个随从时，使你手牌中最左边的随从牌获得+4/+4。",
+      "attack": 10,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_208",
+      "name": "时空扭曲帕格",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每场战斗一次：当本随从攻击并消灭一个随从时，获取一份三连奖励。",
+      "attack": 8,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_209",
+      "name": "时空扭曲武道家",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你的回合结束时，对相邻的机械施放维修作业。",
+      "attack": 6,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_300",
+      "name": "时空扭曲回溯者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你的英雄受到伤害后，回溯该伤害并使你的恶魔获得+2生命值。",
+      "attack": 5,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_302",
+      "name": "时空扭曲旋翼机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "圣盾。复仇（3）：随机获取一张机械牌。",
+      "attack": 4,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_305",
+      "name": "时空扭曲地卜师",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "复仇（5）：获取一张鲜血宝石。在本局对战中，你的鲜血宝石使随从额外获得+1/+1。",
+      "attack": 2,
+      "health": 9,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_306",
+      "name": "时空扭曲爵士乐手",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "亡语：在本局对战中，你的鲜血宝石会额外获得+2生命值。",
+      "attack": 5,
+      "health": 3,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_311",
+      "name": "时空扭曲破坏魔",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当一个随从被吞食，本随从获得其属性值。",
+      "attack": 4,
+      "health": 2,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_313",
+      "name": "时空扭曲基尔加丹",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当酒馆刷新，酒馆额外提供两个具有+7/+7的恶魔。（每回合都会升级！）",
+      "attack": 7,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_314",
+      "name": "时空扭曲诗心龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "圣盾。你的所有龙均可永久保留战斗阶段获得的额外关键词和属性值。",
+      "attack": 6,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_318",
+      "name": "时空扭曲小瞎眼",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你的回合结束时，触发所有友方战吼。",
+      "attack": 12,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_319",
+      "name": "时空扭曲鱼人画家",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你的回合结束时，使你的随从获得+1/+1。在你使用一张等级3或以下的牌后提升此效果。",
+      "attack": 4,
+      "health": 9,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_320",
+      "name": "时空扭曲秘法师",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你出售3个鱼人后，在本局对战中，你的酒馆法术使随从额外获得+2/+1。（还剩3个！）",
+      "attack": 6,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_321",
+      "name": "时空扭曲合唱鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：使相邻的鱼人获得你手牌中所有随从牌的属性值。",
+      "attack": 8,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_324",
+      "name": "时空扭曲召唤师",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental",
+        "naga"
+      ],
+      "pool": "greater-timewarp",
+      "text": "塑造法术：选择一个随从，将酒馆中的所有随从变形成为原有等级的所选类型的随从。",
+      "attack": 6,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_327",
+      "name": "时空扭曲佩吉",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当一张卡牌被置入你的手牌，使你的海盗获得+1/+1。",
+      "attack": 9,
+      "health": 5,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_328",
+      "name": "时空扭曲海浪剃刀号",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "poolTribeIds": [
+        "pirate"
+      ],
+      "text": "亡语：召唤并获取4个随机海盗。",
+      "attack": 12,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_331",
+      "name": "时空扭曲战争食尸鬼",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "greater-timewarp",
+      "text": "嘲讽。亡语：触发一个相邻随从的亡语（时空扭曲战争食尸鬼除外）。",
+      "attack": 9,
+      "health": 3,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_333",
+      "name": "时空扭曲侦查员",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "当你出售本随从时，随机获取1张等级7的随从牌。（每回合都会提升！）",
+      "attack": 7,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_342",
+      "name": "时空扭曲魔巫",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：使本随从右边的亡灵获得复生和“本随从复生时会具有所有生命值和附加效果”。",
+      "attack": 6,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_360",
+      "name": "时空扭曲影舞者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "嘲讽。在你的回合结束时，施放富足之杖。",
+      "attack": 6,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_362",
+      "name": "时空扭曲戈德林",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：施放戈德林的祝福，触发两次。",
+      "attack": 12,
+      "health": 12,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_370",
+      "name": "时空扭曲陆行鸟",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：触发所有友方亡语。",
+      "attack": 8,
+      "health": 4,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_580",
+      "name": "时空扭曲拉格纳罗斯",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "战斗开始时：对生命值最高的敌方随从造成等同于本随从攻击力的伤害。",
+      "attack": 8,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_581",
+      "name": "时空扭曲土狼",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当一只友方野兽死亡，永久获得+2/+3。",
+      "attack": 3,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_583",
+      "name": "时空扭曲吞噬者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（0）：吞食另一个友方随从以获得其属性值和3枚铸币。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_584",
+      "name": "时空扭曲基尔里克",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "嘲讽。亡语：随机获取一张恶魔牌。",
+      "attack": 4,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_585",
+      "name": "时空扭曲瓦拉斯塔兹",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "进击：随机获取一张龙牌。",
+      "attack": 6,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_586",
+      "name": "时空扭曲冰雪元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当酒馆刷新时，总会额外提供一个冻结的元素。",
+      "attack": 6,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_589",
+      "name": "时空扭曲水手",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "圣盾。每当酒馆刷新时，总会额外提供一个海盗。",
+      "attack": 5,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_590",
+      "name": "时空扭曲烂肠",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "亡语：召唤并获取一个随机亡灵造物。",
+      "attack": 7,
+      "health": 3,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_591",
+      "name": "时空扭曲侍战者",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你的回合开始时，转动尤格-萨隆的命运之轮。",
+      "attack": 4,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_593",
+      "name": "时空扭曲匪徒",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "每场战斗中，在你消灭第二个随从后，获取一张它的原始版\n复制。",
+      "attack": 5,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_594",
+      "name": "时空扭曲绿植",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "在你的回合结束时，随机获取一张你当前等级的随从牌。",
+      "attack": 8,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_595",
+      "name": "时空扭曲塔穆佐",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在战斗中，在你召唤一个随从后，使其属性值翻倍。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_596",
+      "name": "时空扭曲阿克蒙德",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你的英雄受到伤害后，回溯该伤害并使你下一个酒馆法术消耗的铸币减少（1）枚。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_597",
+      "name": "时空扭曲不朽者",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：获得相邻随从的属性值。",
+      "attack": 8,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_598",
+      "name": "时空扭曲母舰",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "复仇（4）：随机获取一张星灵随从牌。",
+      "attack": 5,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_602",
+      "name": "时空扭曲的雷",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "在你的回合开始时，获取你的英雄技能对应的伙伴。",
+      "attack": 3,
+      "health": 5,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_604",
+      "name": "时空扭曲小费酒客",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "发动（1）：你的铸币上限提高1枚。",
+      "attack": 6,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_605",
+      "name": "时空扭曲旅行者",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "复仇（4）：随机获取一张来自小型时空扭曲的消耗为1的牌。",
+      "attack": 4,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_608",
+      "name": "时空扭曲小野猪",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "复生。亡语：本随从对你的所有野猪人各使用3张鲜血宝石。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_609",
+      "name": "时空扭曲食尸卡布拉",
+      "kind": "minion",
+      "tribeIds": [
+        "undead",
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你触发一个亡语后，使你的随从永久获得+3/+2。",
+      "attack": 6,
+      "health": 15,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_618",
+      "name": "时空扭曲看管者",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：召唤五个1/1的骷髅。每有一个放不下的骷髅，使你的亡灵在本局对战中\n获得+1攻击力（无论它们在哪）。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_644",
+      "name": "时空扭曲宝石切分者",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "圣盾。在一个友方随从失去圣盾后，你的鲜血宝石会在本局对战中使随从额外获得+1攻击力。",
+      "attack": 5,
+      "health": 10,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_671",
+      "name": "时空扭曲泽鲁斯",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "每回合一次：从2个来自小型时空扭曲的随从中选择一个，变形成为该随从，并保留本随从的属性值。",
+      "attack": 6,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_676",
+      "name": "时空扭曲小号手",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你出售5个元素后，随机获取一张元素牌。（还剩5个！）",
+      "attack": 7,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_677",
+      "name": "时空扭曲战争机兵",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "磁力。在你磁力吸附本随从后，目标的属性值翻倍。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_679",
+      "name": "时空扭曲奇美拉",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "lesser-timewarp",
+      "text": "每当本随从受到伤害，使每个类型的各一个友方随从永久获得+2/+1。",
+      "attack": 1,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_680",
+      "name": "时空扭曲收藏家",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "greater-timewarp",
+      "text": "同时对其攻击目标相邻的随从造成伤害。进击：如果你控制着其他金色随从，获得圣盾。",
+      "attack": 12,
+      "health": 12,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_684",
+      "name": "时空扭曲米斯拉克斯",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：获得不同类型的3个友方随从的属性值（时空扭曲米斯拉克斯除外）。",
+      "attack": 8,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG34_Giant_777",
+      "name": "时空扭曲巨怪",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "嘲讽。在你购买一个元素后，获得其\n属性值。",
+      "attack": 9,
+      "health": 11,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Giant_801",
+      "name": "时空扭曲航天鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "当本牌在你手牌中时，在一个不同的友方鱼人获得属性值后，获得+3/+2。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_003",
+      "name": "奥拉基尔之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“随风而行”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_005",
+      "name": "伊莉斯之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“探险者领队”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_006",
+      "name": "乔治之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“圣光恩泽”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_008",
+      "name": "沙德沃克之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“奇诡尖啸”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_009",
+      "name": "塔隆之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“飞速复活”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_010",
+      "name": "巫妖王之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“复生庇佑”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_012",
+      "name": "杰弗里斯之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“三个愿望”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_HeroPowerSpell_015",
+      "name": "古夫之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“自然的平衡”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_PreMadeChamp_004",
+      "name": "时空扭曲丛林狮王",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "潜行。在你召唤一只野兽后，使其获得+4/+3。在你施放一个法术后提升。",
+      "attack": 8,
+      "health": 12,
+      "cost": 2
+    },
+    {
+      "id": "BG34_PreMadeChamp_011",
+      "name": "时空扭曲大恶魔",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你购买一张牌后，使你的恶魔获得+4/+4。",
+      "attack": 7,
+      "health": 13,
+      "cost": 1
+    },
+    {
+      "id": "BG34_PreMadeChamp_013",
+      "name": "时空扭曲小鬼渗透者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你花掉7枚铸币后，使酒馆中的随从在本局对战中获得+3/+3。（还剩7枚！）",
+      "attack": 13,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG34_PreMadeChamp_022",
+      "name": "时空扭曲彩鳞龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你的回合结束时，施放艾泽里特强化，触发两次。",
+      "attack": 8,
+      "health": 12,
+      "cost": 1
+    },
+    {
+      "id": "BG34_PreMadeChamp_031",
+      "name": "时空扭曲雷云元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语，复仇（3）：获取一张酒馆旋风。",
+      "attack": 11,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG34_PreMadeChamp_032",
+      "name": "时空扭曲基材元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "圣盾。在你的回合结束时，获取一张寒热骤变。",
+      "attack": 8,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_PreMadeChamp_049",
+      "name": "时空扭曲惊涛鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你使用一张鱼人牌后，使你手牌中和场上的随从获得+2/+2。",
+      "attack": 6,
+      "health": 14,
+      "cost": 2
+    },
+    {
+      "id": "BG34_PreMadeChamp_065",
+      "name": "时空扭曲劫掠者",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你使用一张等级4或以上的牌后，使你的海盗获得+3/+2。",
+      "attack": 14,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG34_PreMadeChamp_067",
+      "name": "时空扭曲掠夺者",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：你的铸币上限提高2枚。",
+      "attack": 15,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG34_PreMadeChamp_076",
+      "name": "时空扭曲血缚野猪人",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（0）：获取5张视为酒馆法术的鲜血宝石。",
+      "attack": 12,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG34_PreMadeChamp_078",
+      "name": "时空扭曲强盗",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（0）：弃一张牌以使本随从对你的所有随从各使用4张鲜血宝石。",
+      "attack": 7,
+      "health": 13,
+      "cost": 1
+    },
+    {
+      "id": "BG34_PreMadeChamp_083",
+      "name": "时空扭曲阿努巴拉克",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你使用一张亡灵牌后，在本局对战中，你的亡灵额外拥有+3攻击力。",
+      "attack": 12,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_PreMadeChamp_200",
+      "name": "时空扭曲百夫长",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你施放一个酒馆法术后，额外获取它的一张复制。（每回合限3次。）",
+      "attack": 8,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_300",
+      "name": "时空扭曲投资",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n在你的下一次时空扭曲中额外获得1枚时光标记。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_301",
+      "name": "时空扭曲豆茎",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "发现一张来自大型时空扭曲的消耗为（1）的卡牌，并将其锁入你的手牌1个回合。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_606",
+      "name": "时空扭曲超级赢家",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "发现一个等级3的暗月奖品。每三个回合，在回合开始时重复一次。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_607",
+      "name": "时空扭曲招募新人",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "获取等级1，2和3的随机随从牌各一张。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_609",
+      "name": "时空扭曲链索",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "获取一张附魔链索。在每个回合开始时重复一次。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_610",
+      "name": "时空扭曲卷轴",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "如果这张牌在你的手牌中，每个回合都会随机变成一张来自小型时空扭曲的消耗为2的牌。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_625",
+      "name": "时空扭曲秘术",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发现一个等级7的金色随从。",
+      "cost": 3
+    },
+    {
+      "id": "BG34_Treasure_900",
+      "name": "时空扭曲酒馆异变",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "获取一张酒馆异变。在每个回合开始时重复一次。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_902",
+      "name": "时空扭曲大劫案",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "从你上一局对战的战队中发现一个随从，并保留其属性值和额外关键词。",
+      "cost": 3
+    },
+    {
+      "id": "BG34_Treasure_903",
+      "name": "时空扭曲免费酬宾",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发现3个你当前等级的随从。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_905",
+      "name": "时空扭曲笼中之鼠",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "使一个随从获得+2/+2，然后使其属性值翻倍。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_912",
+      "name": "时空扭曲香蕉满手",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "用香蕉果盘填满你的手牌。在本局对战中，你的酒馆法术使随从额外获得+3/+3。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_917",
+      "name": "时空扭曲物色新人",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "在本局对战中，使酒馆中的随从获得+2/+2。酒馆中始终会有7张牌。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_919",
+      "name": "时空扭曲仪式",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发现两个等级7的随从。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_932",
+      "name": "时空扭曲钻探原油",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "你的铸币上限提高4枚。获得4枚铸币。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_933",
+      "name": "时空扭曲异变",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "选择一个随从，将其变形成为你发现的等级6的随从。将其属性值变为30/30。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_934",
+      "name": "时空扭曲护甲储备",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "购买时施放\n获得10点护甲值。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_937",
+      "name": "时空扭曲预订遗体",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发现一个等级5或以上的亡语随从，并使其获得复生。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_940",
+      "name": "时空扭曲主厨甄选",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "选择一个随从，获取相同类型的等级4，5，6的随机随从牌各一张。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_953",
+      "name": "时空扭曲的启示",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发现来自\n小型时空扭曲的消耗为（1）和（2）的随从牌各一张。",
+      "cost": 1
+    },
+    {
+      "id": "BG34_Treasure_955",
+      "name": "时空扭曲点金术",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "选择一个随从，将其变为金色。",
+      "cost": 2
+    },
+    {
+      "id": "BG34_Treasure_966",
+      "name": "时空扭曲窃取",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "从你上一局对战的战队中发现一个随从，并将其属性值变为20/20。",
+      "cost": 1
+    },
+    {
+      "id": "BG35_143",
+      "name": "深水酋长",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 4,
+      "text": "战吼，亡语：获取一张深水族群。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BG35_149",
+      "name": "深水族群",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "murloc"
+      ],
+      "text": "使一个随从获得+2/+2。使你的鱼人获得+2/+2。",
+      "cost": 2
+    },
+    {
+      "id": "BG35_150",
+      "name": "实验室助理",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 2,
+      "text": "战吼：在你的下3次刷新中各添加一个恶魔饲料。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG35_152",
+      "name": "虚空幼犬训练师",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 5,
+      "text": "战吼：在本局对战中，使酒馆中等级3或以下的随从获得+3/+3。",
+      "attack": 7,
+      "health": 7
+    },
+    {
+      "id": "BG35_155",
+      "name": "扭曲的愤怒卫士",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 6,
+      "text": "在你出售一个随从后，在你的下一次刷新中添加一个恶魔饲料。",
+      "attack": 8,
+      "health": 8
+    },
+    {
+      "id": "BG35_341",
+      "name": "附魔哨卫",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 4,
+      "text": "磁力。你的酒馆法术使随从额外获得+1/+1。",
+      "attack": 3,
+      "health": 5
+    },
+    {
+      "id": "BG35_431",
+      "name": "大地之歌萨满祭司",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 6,
+      "text": "风怒。在你的回合结束时，本随从对你的所有随从各使用一张鲜血宝石。本随从每拥有一个额外关键词，重复一次。",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG35_432",
+      "name": "刺背恶霸",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 2,
+      "text": "嘲讽。亡语：获取一张鲜血宝石。该宝石还能使野猪人获得\n嘲讽。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BG35_433",
+      "name": "赤牙荆棘培育师",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 4,
+      "text": "在你的回合结束时，获取一张鲜血宝石。该宝石还能使野猪人获得复生。",
+      "attack": 3,
+      "health": 7
+    },
+    {
+      "id": "BG35_602",
+      "name": "深潜巨兽",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 5,
+      "text": "每当你召唤野兽时，使其获得+2攻击力并永久提升此效果。",
+      "attack": 3,
+      "health": 8
+    },
+    {
+      "id": "BG35_604",
+      "name": "下水道老鼠头目",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 5,
+      "text": "亡语：召唤两只下水道老鼠。下水道老鼠能召唤2/3并具有嘲讽的乌龟。",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG35_814",
+      "name": "血色幸存飞龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 1,
+      "text": "使命：一旦本随从的攻击力达到6点，永久获得圣盾。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG35_883",
+      "name": "巴琳达·斯通赫尔斯",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 6,
+      "text": "你的以友方随从为目标的法术会施放\n两次。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG35_912",
+      "name": "艾欧娜尔的眷顾",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "选择一个随从。在本局对战中，使酒馆中该类型的随从获得+3/+3。",
+      "cost": 2
+    },
+    {
+      "id": "BG35_951",
+      "name": "暴风城之力",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "随机使四个友方随从获得+1/+2。",
+      "cost": 2
+    },
+    {
+      "id": "BG36_097",
+      "name": "蛊心魔古厄夏",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 5,
+      "text": "每当你弃掉一张牌，使你的其他随从获得+4/+4。",
+      "attack": 3,
+      "health": 9
+    },
+    {
+      "id": "BG36_098",
+      "name": "虚悯者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 1,
+      "text": "当你出售本随从时，获取一张1/1的触手。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BG36_099",
+      "name": "蚀脑怪",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 2,
+      "text": "发动（0）：弃掉一张牌以使你的神明获得+2/+2。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG36_100",
+      "name": "游荡摧心怪",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 2,
+      "text": "当你出售本随从时，随机获取2张酒馆法术牌。当你施放其中一张时，弃掉另一张。",
+      "attack": 1,
+      "health": 3
+    },
+    {
+      "id": "BG36_106",
+      "name": "克熙尔割喉者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 4,
+      "text": "每当你弃掉一张牌，使本随从和你的神明获得+4/+4。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG36_109",
+      "name": "疑之影",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 6,
+      "text": "每当一张牌被置入你的手牌，使你的神明获得+4/+5。",
+      "attack": 6,
+      "health": 8
+    },
+    {
+      "id": "BG36_110",
+      "name": "欢悦",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 1,
+      "text": "战吼：使你的神明获得+2/+1。",
+      "attack": 2,
+      "health": 3
+    },
+    {
+      "id": "BG36_111",
+      "name": "惧之煞",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 7,
+      "text": "每当你施放一个酒馆法术，使你的随从和神明获得+3/+3。",
+      "attack": 10,
+      "health": 13
+    },
+    {
+      "id": "BG36_113",
+      "name": "飘荡祭品",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 3,
+      "text": "嘲讽。复生。亡语：使你的神明获得+2/+1。",
+      "attack": 2,
+      "health": 1
+    },
+    {
+      "id": "BG36_116",
+      "name": "孢林卵怪",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 2,
+      "text": "亡语：召唤一个1/1的触手。使你的随从获得+1攻击力。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG36_204",
+      "name": "猎头狮鹫",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 4,
+      "text": "进击：随机获取一张野兽牌。",
+      "attack": 3,
+      "health": 5
+    },
+    {
+      "id": "BG36_245",
+      "name": "符文奥术师",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 4,
+      "text": "战斗开始时：施放闪亮的戒指，触发\n两次。",
+      "attack": 2,
+      "health": 4
+    },
+    {
+      "id": "BG36_303",
+      "name": "腐蚀的铸币",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "获得2枚铸币。如果你弃掉本牌，你的铸币上限提高2枚。",
+      "cost": 2
+    },
+    {
+      "id": "BG36_305",
+      "name": "成长软泥怪",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "special",
+      "text": "如果你弃掉本牌，使你的随从和神明获得+2/+1。提升此后成长软泥怪的效果。（无法三连。）",
+      "attack": 2,
+      "health": 1
+    },
+    {
+      "id": "BG36_308",
+      "name": "无面行动者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 4,
+      "text": "当你出售本随从时，随机获取2张畸变怪。当你使用其中一张时，弃掉另一张。",
+      "attack": 4,
+      "health": 2
+    },
+    {
+      "id": "BG36_311",
+      "name": "深渊使者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 3,
+      "text": "发动（0）：弃一张牌以随机获取一张酒馆法术牌。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG36_312",
+      "name": "摧心招募者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 4,
+      "text": "发动（0）：弃一张牌以随机获取一张畸变怪。",
+      "attack": 6,
+      "health": 2
+    },
+    {
+      "id": "BG36_333",
+      "name": "囚牢恶霸",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 7,
+      "text": "进击：召唤一个具有本随从属性值的魔像，并使其率先攻击目标。",
+      "attack": 13,
+      "health": 17
+    },
+    {
+      "id": "BG36_344",
+      "name": "掠夺大师钩牙",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 6,
+      "text": "在你发现一张牌后，使你的其他海盗获得+2/+2。（在本局对战中你每使用过一张金色随从牌都会提升！）",
+      "attack": 8,
+      "health": 8
+    },
+    {
+      "id": "BG36_352",
+      "name": "无羁雷暴",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 6,
+      "text": "在你使用3张元素牌后，获得酒馆中生命值最高的随从的属性值。（还剩3张！）",
+      "attack": 3,
+      "health": 9
+    },
+    {
+      "id": "BG36_354",
+      "name": "迷诱咒术师",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "发动（2）：偷取酒馆中攻击力最高的\n随从牌。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG36_520",
+      "name": "锈水爆破手",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 2,
+      "text": "战吼：获取一张上锁宝箱。如果你已有宝箱，改为使其提前1回合打开。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BG36_521",
+      "name": "铐住的哗变者",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 3,
+      "text": "亡语：获取一张上锁宝箱。如果你已有宝箱，改为使其提前1回合打开。",
+      "attack": 6,
+      "health": 3
+    },
+    {
+      "id": "BG36_620",
+      "name": "砰砰箱",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "嘲讽。战斗开始时：对所有其他随从造成3点伤害。",
+      "attack": 5,
+      "health": 10
+    },
+    {
+      "id": "BG36_624",
+      "name": "维修作业",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "使一个随从获得+4/+8。",
+      "cost": 2
+    },
+    {
+      "id": "BG36_640",
+      "name": "守门融合怪",
+      "kind": "minion",
+      "tribeIds": "all",
+      "tier": 6,
+      "text": "每当你对本随从施放一个法术，本随从施放乱放的茶具。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG36_704",
+      "name": "萨满招潮者",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 5,
+      "text": "每当你对一个鱼人施放法术，使你手牌中和场上的鱼人获得+3/+4。",
+      "attack": 6,
+      "health": 9
+    },
+    {
+      "id": "BG36_730",
+      "name": "受困的钟舌恶魔",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 3,
+      "text": "亡语：在你的下3次刷新中各添加一个恶魔饲料。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG36_731",
+      "name": "鬼影幻术师",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 4,
+      "text": "亡语：获取一张理性癫狂。",
+      "attack": 4,
+      "health": 2
+    },
+    {
+      "id": "BG36_762",
+      "name": "恶魔干扰者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 5,
+      "text": "每当你对本随从施放法术，使酒馆中的随从在本局对战中获得+1/+1。",
+      "attack": 5,
+      "health": 8
+    },
+    {
+      "id": "BG36_763",
+      "name": "财宝鹦鹉",
+      "kind": "minion",
+      "tribeIds": [
+        "beast",
+        "pirate"
+      ],
+      "tier": 3,
+      "text": "使命：一旦本随从造成35点伤害，获取一张点金之触。（还剩35点！）",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG36_854",
+      "name": "救援机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 4,
+      "text": "嘲讽。战吼，亡语：获取一张维修作业。",
+      "attack": 4,
+      "health": 1
+    },
+    {
+      "id": "BG36_880",
+      "name": "理性癫狂",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "demon"
+      ],
+      "text": "选择一个友方恶魔，使其吞食酒馆中的2个随机随从并获得其属性值和额外关键词。",
+      "cost": 3
+    },
+    {
+      "id": "BG36_883",
+      "name": "赢家的面包",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "使一个随从获得+2/+3。如果你赢得了下一场战斗，在你的下个回合开始时再使其获得+4/+6。",
+      "cost": 2
+    },
+    {
+      "id": "BG36_884",
+      "name": "武器锻造",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "获取3张尖利箭矢。",
+      "cost": 2
+    },
+    {
+      "id": "BG37_001",
+      "name": "着魔的工匠",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 2,
+      "text": "使命：购买5张牌，即可发现一个等级4的随从。（还剩5张！）",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG37_005",
+      "name": "强韧地狱犬",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 2,
+      "text": "坚韧",
+      "attack": 1,
+      "health": 4
+    },
+    {
+      "id": "BG37_006",
+      "name": "散漫的睡魔",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 5,
+      "text": "坚韧。每当本随从被攻击时，随机获取一张酒馆法术牌。",
+      "attack": 6,
+      "health": 5
+    },
+    {
+      "id": "BG37_007",
+      "name": "痛苦汇集者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 4,
+      "text": "在本局对战中，你的英雄每受到过一点伤害，便拥有+1/+2（无论本随从在哪）。",
+      "attack": 6,
+      "health": 3
+    },
+    {
+      "id": "BG37_008",
+      "name": "小鬼大帝",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 3,
+      "text": "嘲讽。坚韧。使命：一旦本随从被攻击5次，随机获取一张金色恶魔牌。（还剩5次！）",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG37_009",
+      "name": "未来的斗士",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 2,
+      "text": "在你的回合结束时，使你购买的下一张战吼随从牌的消耗减少（1）枚。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG37_011",
+      "name": "鳞甲龙君",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 6,
+      "text": "发动（2）：施放巨龙风暴。在你使用一张龙牌后，复原此效果。",
+      "attack": 5,
+      "health": 7
+    },
+    {
+      "id": "BG37_012",
+      "name": "暮光截击飞龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 4,
+      "text": "在你的回合结束时，随机获取一张多彩幼龙。",
+      "attack": 3,
+      "health": 5
+    },
+    {
+      "id": "BG37_013",
+      "name": "雷霆骑士",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 5,
+      "text": "当你出售本随从时，获取一张号令元素。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG37_014",
+      "name": "裂地元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 6,
+      "text": "亡语：使你的元素获得+2/+2。（在本局对战中，你每使用过一张元素牌都会提升！）",
+      "attack": 8,
+      "health": 3
+    },
+    {
+      "id": "BG37_015",
+      "name": "海啸冲浪者",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 3,
+      "text": "在你的回合结束时，随机获取一张元素祈咒。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG37_016",
+      "name": "热火舞者",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 4,
+      "text": "战吼，亡语：随机获取一张元素祈咒。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG37_018",
+      "name": "原型构筑机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 3,
+      "text": "每场战斗中，一旦你有空位，召唤一个星元自动机，并使其获得本随从的额外关键词。",
+      "attack": 1,
+      "health": 1
+    },
+    {
+      "id": "BG37_019",
+      "name": "硬锤英雄",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 4,
+      "text": "在一个友方随从失去圣盾后，使你的随从获得+1/+1。在你磁力吸附后，提升此效果。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG37_022",
+      "name": "鳄鱼人园丁",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 5,
+      "text": "在你使用3张随从牌后，随机获取一张等级3的酒馆法术牌。（还剩3张！）",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG37_023",
+      "name": "血鳍智者",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 5,
+      "text": "在你的回合结束时，施放你手牌中最左边的酒馆法术牌的一张复制（尽可能以本随从为目标）。",
+      "attack": 6,
+      "health": 8
+    },
+    {
+      "id": "BG37_031",
+      "name": "恶意砍价者",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 2,
+      "text": "在你的回合开始时，随机使酒馆中两张牌的消耗减少（1）枚。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "BG37_033",
+      "name": "自由斗士",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 5,
+      "text": "每当你购买消耗为（2）或以下的牌，使你的海盗获得+4/+4。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG37_034",
+      "name": "虚触大地祭司",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 5,
+      "text": "每当一个友方随从获得一个额外关键词，本随从对你的所有随从各使用2张鲜血宝石。",
+      "attack": 5,
+      "health": 7
+    },
+    {
+      "id": "BG37_035",
+      "name": "无畏的冒险者",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 5,
+      "text": "战吼：本随从对一个友方野猪人使用2张鲜血宝石。（你的战队中每有一个不同的额外关键词都会提升！）",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG37_037",
+      "name": "顽强的棘刺女巫",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 3,
+      "text": "使命：一旦对本随从施放8个法术，你的鲜血宝石在本局对战中使随从额外获得+2/+3。（还剩8个！）",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG37_038",
+      "name": "残暴的刺棘野猪人",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "tier": 4,
+      "text": "在你花掉5枚铸币后，直到下回合，随机获得一个额外关键词。（还剩5枚！）",
+      "attack": 4,
+      "health": 7
+    },
+    {
+      "id": "BG37_039",
+      "name": "萨隆邪铁巨怪",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 4,
+      "text": "每当你即将召唤放不下的随从，使你生命值最高的随从获得+10/+10。",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG37_041",
+      "name": "巡逻石像鬼",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 2,
+      "text": "战吼：获取一张邪恶仪式。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BG37_042",
+      "name": "地穴爬行者",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 3,
+      "text": "使命：一旦18个友方随从死亡，在本局对战中你的亡灵拥有+10攻击力，无论它们在哪。（还剩18个！）",
+      "attack": 5,
+      "health": 6
+    },
+    {
+      "id": "BG37_049",
+      "name": "污秽拷问者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 5,
+      "text": "每当你召唤一个畸变怪，使其获得+3攻击力。（在本局对战中你每弃掉一张牌都会提升！）",
+      "attack": 4,
+      "health": 9
+    },
+    {
+      "id": "BG37_050",
+      "name": "迸裂眼柄",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 3,
+      "text": "每当你召唤一个畸变怪，使本随从和你的神明获得+2/+1。",
+      "attack": 1,
+      "health": 6
+    },
+    {
+      "id": "BG37_051",
+      "name": "孢林感染者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 4,
+      "text": "亡语：召唤两个1/1的触手，并使其获得本随从的攻击力。",
+      "attack": 6,
+      "health": 4
+    },
+    {
+      "id": "BG37_052",
+      "name": "蹒跚的暗影魔",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 5,
+      "text": "发动（0）：弃一张牌以及相邻的牌。每弃掉一张，获得1枚铸币。",
+      "attack": 4,
+      "health": 8
+    },
+    {
+      "id": "BG37_054",
+      "name": "复仇的布道者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 4,
+      "text": "复仇（3）：使你的神明获得+7/+7。",
+      "attack": 2,
+      "health": 7
+    },
+    {
+      "id": "BG37_110",
+      "name": "化骨亡灵",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 4,
+      "text": "每当你对本随从施放法术，召唤一个1/1的骷髅（每回合限3次。）",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG37_170",
+      "name": "时空扭曲健身肌器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "使命：对本随从磁力吸附3个机械即可使本随从属性值翻倍。（还剩3个！）",
+      "attack": 4,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG37_173",
+      "name": "电涌圣洁庇护机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 6,
+      "text": "在你对本随从施放法术后，施放圣洁庇护。",
+      "attack": 4,
+      "health": 8
+    },
+    {
+      "id": "BG37_176",
+      "name": "时空扭曲强光护卫",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "圣盾。在一个友方圣盾防止伤害后，获得与伤害等量的攻击力。",
+      "attack": 7,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG37_178",
+      "name": "明光生成机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 6,
+      "text": "在一个友方随从失去圣盾后，你的酒馆法术在本局对战中使随从额外获得+1攻击力。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG37_180",
+      "name": "机器人发射机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 3,
+      "text": "圣盾。使命：一旦5个友方随从失去圣盾，随机获取两张磁力机械牌。（还剩5个！）",
+      "attack": 3,
+      "health": 1
+    },
+    {
+      "id": "BG37_181",
+      "name": "时空扭曲机鱼圣者",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical",
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "圣盾。在另一个友方随从失去圣盾后，获得圣盾。",
+      "attack": 12,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG37_182",
+      "name": "防御机械体",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 5,
+      "text": "嘲讽。每当本随从被攻击，使一个不同的友方随从获得圣盾。",
+      "attack": 3,
+      "health": 10
+    },
+    {
+      "id": "BG37_231",
+      "name": "违规的银行职员",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 4,
+      "text": "发动（1）：酒馆中卡牌消耗的铸币减少（1）枚。",
+      "attack": 5,
+      "health": 6
+    },
+    {
+      "id": "BG37_232",
+      "name": "无情的追猎者",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 3,
+      "text": "当你出售本随从时，刷新酒馆，使其中额外加入两张消耗为（1）的悬赏令。",
+      "attack": 4,
+      "health": 3
+    },
+    {
+      "id": "BG37_238",
+      "name": "廉价船员",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 1,
+      "text": "嘲讽。本随从消耗的铸币为（2）枚。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BG37_304",
+      "name": "越时坐骑",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 4,
+      "text": "亡语，进击：获取一张回响咆哮。",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG37_311",
+      "name": "巨龙风暴",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 6,
+      "poolTribeIds": [
+        "dragon"
+      ],
+      "text": "使你的龙获得“在你的回合结束时，获得+2/+2。”",
+      "cost": 3
+    },
+    {
+      "id": "BG37_312",
+      "name": "神殿守卫",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "发动（0）：直到下回合，使另一个随从获得2个随机额外关键词。",
+      "attack": 3,
+      "health": 5
+    },
+    {
+      "id": "BG37_314",
+      "name": "豪壮的火炮手",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "tier": 2,
+      "text": "使命：在你的回合结束时本随从具有7点或以上攻击力，即可使你的铸币上限提高1枚。",
+      "attack": 1,
+      "health": 7
+    },
+    {
+      "id": "BG37_318",
+      "name": "多面乐师",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "在你的回合结束时，使每个类型的各一个友方随从获得+3/+3并提升此效果。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG37_320",
+      "name": "戈德林的祝福",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "beast"
+      ],
+      "text": "在本局对战中，你的野兽拥有+1/+1（无论它们在哪）。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_321",
+      "name": "狡诈的变色龙",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 4,
+      "text": "发动（2）：发现一张亡语随从牌。直到下回合，复制其亡语。",
+      "attack": 9,
+      "health": 3
+    },
+    {
+      "id": "BG37_322",
+      "name": "巨狼幼崽",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 3,
+      "text": "战吼：获取一张戈德林的祝福。",
+      "attack": 4,
+      "health": 5
+    },
+    {
+      "id": "BG37_323",
+      "name": "蛙鸣魔法师",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 5,
+      "text": "复仇（4）：你的酒馆法术在本局对战中使随从额外获得+1/+2。",
+      "attack": 4,
+      "health": 8
+    },
+    {
+      "id": "BG37_324",
+      "name": "罗缇，魔暴龙形态",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 5,
+      "text": "使命：一旦本随从造成60点伤害，随机获取一张等级7的随从牌。（还剩60点！）",
+      "attack": 10,
+      "health": 10
+    },
+    {
+      "id": "BG37_325",
+      "name": "年轻的穆克拉",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 2,
+      "text": "战吼：获取2张香蕉果盘。",
+      "attack": 1,
+      "health": 1
+    },
+    {
+      "id": "BG37_326",
+      "name": "飞猴",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 3,
+      "text": "亡语：获取2张香蕉果盘。",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG37_327",
+      "name": "巨硕恐狼",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 4,
+      "text": "进击：获取一张戈德林的祝福。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG37_328",
+      "name": "年迈的枭兽",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 6,
+      "text": "每当你对本随从施放法术，使你的野兽在本局对战中获得+2/+2（无论它们在哪）。",
+      "attack": 9,
+      "health": 9
+    },
+    {
+      "id": "BG37_330",
+      "name": "强大的尤尔查",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 4,
+      "text": "亡语：召唤一只2/2的猿猴。（在本局对战中你每施放一个酒馆法术都会提升！）",
+      "attack": 4,
+      "health": 4
+    },
+    {
+      "id": "BG37_400",
+      "name": "聚集的奴隶主",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "使命：填满你的战队，即可使你的随从永久获得+2/+1。",
+      "attack": 2,
+      "health": 3
+    },
+    {
+      "id": "BG37_510",
+      "name": "无情的看守",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 6,
+      "text": "复仇（4）：对生命值最高的敌方随从造成等同于本随从攻击力的伤害。",
+      "attack": 5,
+      "health": 11
+    },
+    {
+      "id": "BG37_512",
+      "name": "无面通灵师",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 3,
+      "text": "复生。发动（0）：弃掉一张牌，使你最左边的畸变怪获得直到下回合的复生。",
+      "attack": 5,
+      "health": 1
+    },
+    {
+      "id": "BG37_514",
+      "name": "噩兆软泥怪",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 5,
+      "text": "战吼，亡语：获取一张成长软泥怪。",
+      "attack": 5,
+      "health": 3
+    },
+    {
+      "id": "BG37_515",
+      "name": "时空扭曲复制者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：弃掉你最右边的2张牌以召唤一个时空扭曲复制者。",
+      "attack": 12,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG37_516",
+      "name": "时空扭曲刀客",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "使命：将15张牌置入你的手牌，即可使你的酒馆法术在本局对战中使随从额外获得+5/+5。（还剩15张！）",
+      "attack": 6,
+      "health": 5,
+      "cost": 2
+    },
+    {
+      "id": "BG37_521",
+      "name": "粘稠软泥怪",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 3,
+      "text": "进击：获取一张成长软泥怪。",
+      "attack": 2,
+      "health": 4
+    },
+    {
+      "id": "BG37_862",
+      "name": "滑滑",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 3,
+      "text": "发动（0）：选择你手牌中一张使随从获得属性值的酒馆法术牌，使其额外获得+3/+3。",
+      "attack": 4,
+      "health": 3
+    },
+    {
+      "id": "BG37_863",
+      "name": "灰雾渗透者",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 3,
+      "text": "使命：一旦本随从受到20点伤害，获取一张布莱恩的好戏。（还剩20点！）",
+      "attack": 4,
+      "health": 6
+    },
+    {
+      "id": "BG37_864",
+      "name": "豪壮的新兵",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 4,
+      "text": "战吼：使你手牌中的一张随从牌获得+6/+6。（在本回合中你每施放过一个酒馆法术都会提升！）",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG37_870",
+      "name": "墓地潜伏者",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 3,
+      "text": "发动（0）：消灭一个其他友方亡灵以获得2枚铸币。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BG37_871",
+      "name": "惊悚管理员",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 4,
+      "text": "发动（1）：对另一个亡灵施放邪恶仪式。",
+      "attack": 5,
+      "health": 4
+    },
+    {
+      "id": "BG37_876",
+      "name": "被缚的影魔",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "tier": 5,
+      "text": "每当一个友方亡语随从死亡，你的亡灵在本局对战中拥有+2攻击力（无论它们在哪）。",
+      "attack": 4,
+      "health": 8
+    },
+    {
+      "id": "BG37_883",
+      "name": "观潮元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 5,
+      "text": "在你的回合结束时，使你的元素获得+3/+3。你的战队中每有一个不同的额外关键词，重复一次。",
+      "attack": 4,
+      "health": 8
+    },
+    {
+      "id": "BG37_886",
+      "name": "整蛊灶火",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 4,
+      "text": "使命：一旦友方随从获得额外关键词总计8次，获取一张惊喜元素。（还剩8次！）",
+      "attack": 7,
+      "health": 7
+    },
+    {
+      "id": "BG37_887",
+      "name": "飘荡灯神",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 3,
+      "text": "每当一个友方元素获得一个额外关键词，获得+3/+4。",
+      "attack": 6,
+      "health": 5
+    },
+    {
+      "id": "BG37_888",
+      "name": "沙漠决斗者",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 6,
+      "text": "每当一个友方元素获得一个额外关键词，使你的随从获得+6/+6。",
+      "attack": 6,
+      "health": 6
+    },
+    {
+      "id": "BG37_890",
+      "name": "水之祈咒",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "poolTribeIds": [
+        "elemental"
+      ],
+      "text": "使一个随从获得+6/+6。如果该随从是元素，还会使其获得直到下回合的圣盾。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_891",
+      "name": "土之祈咒",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 2,
+      "poolTribeIds": [
+        "elemental"
+      ],
+      "text": "使一个随从获得+3/+3。如果该随从是元素，还会使其获得直到下回合的嘲讽。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_892",
+      "name": "火之祈咒",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "elemental"
+      ],
+      "text": "使一个随从获得+4/+4。如果该随从是元素，还会使其获得直到下回合的复生。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_893",
+      "name": "气之祈咒",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "poolTribeIds": [
+        "elemental"
+      ],
+      "text": "使一个随从获得+5/+5。如果该随从是元素，还会使其获得直到下回合的风怒。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_894",
+      "name": "号令元素",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "poolTribeIds": [
+        "elemental"
+      ],
+      "text": "获取全部4张元素祈咒。",
+      "cost": 3
+    },
+    {
+      "id": "BG37_900",
+      "name": "邪恶仪式",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 3,
+      "poolTribeIds": [
+        "undead"
+      ],
+      "text": "使一个亡灵获得“亡语：召唤两个1/1的骷髅。”",
+      "cost": 1
+    },
+    {
+      "id": "BG37_901",
+      "name": "剧烈生长",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 4,
+      "text": "选择一个随从。随机施放2个酒馆法术（尽可能以其为目标）。",
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_170",
+      "name": "时空扭曲清理机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "当你出售本随从，获取一张具有本随从额外关键词和属性值的磁力卫星。",
+      "attack": 8,
+      "health": 10,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_171",
+      "name": "时空扭曲圣洁庇护机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你的回合结束时，施放圣洁庇护。每有一个友方圣盾随从，重复一次。",
+      "attack": 7,
+      "health": 4,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_172",
+      "name": "时空扭曲泡泡机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：使相邻的随从获得圣盾。如果相邻随从已有圣盾，该圣盾多承受2次伤害才会破灭。",
+      "attack": 3,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_230",
+      "name": "时空扭曲爆破手",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "战吼，亡语，进击：获取一张上锁宝箱。如果你已有宝箱，改为使其提前1回合打开。",
+      "attack": 5,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_231",
+      "name": "时空扭曲前台礼宾",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "greater-timewarp",
+      "text": "使随从获得属性值的酒馆法术消耗的铸币减少（1）枚。",
+      "attack": 5,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_232",
+      "name": "时空扭曲投递员",
+      "kind": "minion",
+      "tribeIds": [
+        "pirate"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（2）：发现一个等级4的金色随从。",
+      "attack": 4,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_300",
+      "name": "时空扭曲双头飞龙",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "嘲讽。亡语：触发相邻随从的战吼。",
+      "attack": 6,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_301",
+      "name": "时空扭曲水果商贩",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（0）：获取3张香蕉果盘。",
+      "attack": 6,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_302",
+      "name": "时空扭曲巨狼幼崽",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "亡语：获取一张戈德林的祝福。",
+      "attack": 8,
+      "health": 5,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_303",
+      "name": "时空扭曲啮笼鼠",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当另一只友方野兽攻击时，施放戈德林的祝福。",
+      "attack": 4,
+      "health": 12,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_304",
+      "name": "时空扭曲实验室助理",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "战吼，进击：在你的下3次刷新中各添加一个恶魔饲料。",
+      "attack": 5,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_305",
+      "name": "时空扭曲挑食魔犬",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（0）：选择酒馆中的一个随从，吞食该随从并获得其额外关键词和属性值。",
+      "attack": 3,
+      "health": 3,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_306",
+      "name": "时空扭曲混响幼龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（0）：对本随从和另一个友方随从施放回响咆哮。",
+      "attack": 4,
+      "health": 4,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_307",
+      "name": "时空扭曲暮光截击飞龙",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你的回合结束时，随机获取一张多彩幼龙并触发其战吼。",
+      "attack": 6,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_400",
+      "name": "时空扭曲越时坐骑",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战吼，亡语，进击：随机获取一张巨龙风暴。",
+      "attack": 5,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_401",
+      "name": "时空扭曲高效机师",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（3）：触发所有友方回合结束效果。",
+      "attack": 8,
+      "health": 10,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_402",
+      "name": "时空扭曲未来的斗士",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "酒馆中战吼随从消耗的铸币减少（1）枚。",
+      "attack": 6,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_500",
+      "name": "时空扭曲哈霍兰",
+      "kind": "minion",
+      "tribeIds": [
+        "undead",
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当你使用一张亡语或进击随从牌，触发其亡语和进击效果。",
+      "attack": 8,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_502",
+      "name": "时空扭曲摇滚堕落者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "坚韧。发动（1）：使另一个恶魔获得+15生命值和坚韧。",
+      "attack": 10,
+      "health": 11,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_503",
+      "name": "时空扭曲恐惧卫士",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你施放一个酒馆法术后，在你的下一次刷新中添加2个恶魔饲料。",
+      "attack": 7,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_520",
+      "name": "时空扭曲通灵师",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "复生。发动（0）：弃掉一张牌，使你最左边的畸变怪获得复生。",
+      "attack": 4,
+      "health": 2,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_521",
+      "name": "时空扭曲士兵",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当本随从获得属性值，使你的神明获得等量属性值。",
+      "attack": 4,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_522",
+      "name": "时空扭曲摧心怪",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（1）：随机获取3张酒馆法术牌，在你施放其中一个后，弃掉其余的。",
+      "attack": 3,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_523",
+      "name": "时空扭曲公爵",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在本局对战中，你每弃掉一张牌，便拥有+4/+4（无论本随从在哪）。",
+      "attack": 4,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_524",
+      "name": "时空扭曲腐质",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "在你对本随从施放法术后，获取一张成长软泥怪。（每回合限2次。）",
+      "attack": 5,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_525",
+      "name": "时空扭曲增生体",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当你弃掉一张随从牌，获得其额外关键词和属性值。",
+      "attack": 2,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_526",
+      "name": "时空扭曲克熙尔",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（0）：弃掉你的所有手牌。每弃掉一张，使你的随从获得+5/+5。",
+      "attack": 6,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_528",
+      "name": "时空扭曲转化者",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：使你的神明获得+4/+4。（在本局对战中你每弃掉一张牌都会提升！）",
+      "attack": 7,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_529",
+      "name": "时空扭曲虚空祭神师",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你弃掉一张牌后，获取一张该牌的复制。（每回合限3次。）",
+      "attack": 4,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_531",
+      "name": "时空扭曲恩佐斯的子嗣",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：使你的神明获得本随从的最大属性值。",
+      "attack": 7,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_532",
+      "name": "时空扭曲青铜门卫",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "磁力。坚韧",
+      "attack": 1,
+      "health": 20,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_533",
+      "name": "时空扭曲废铁残械",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（2）：发现3张磁力机械牌。",
+      "attack": 6,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_534",
+      "name": "时空扭曲苟拉斯之眼",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战斗开始时：获得你的神明的属性值。",
+      "attack": 1,
+      "health": 1,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_535",
+      "name": "时空扭曲甜食狂",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战吼，亡语：获取一张腐蚀的铸币。",
+      "attack": 8,
+      "health": 3,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_801",
+      "name": "时空扭曲投喂手",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战吼：使另一个鱼人变为金色。",
+      "attack": 5,
+      "health": 5,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_805",
+      "name": "时空扭曲真菌学家",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（1）：发现一张酒馆法术牌，获取一张1/1的鱼人并教会它该法术。",
+      "attack": 5,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_806",
+      "name": "时空扭曲柔术鱼人",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "进击：你的酒馆法术在本局对战中使随从额外获得+1/+1。",
+      "attack": 3,
+      "health": 5,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_810",
+      "name": "时空扭曲獠牙队长",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当你花掉5枚铸币，本随从对你的所有野猪人各使用一张鲜血宝石。（还剩5枚！）",
+      "attack": 9,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_811",
+      "name": "时空扭曲坚忍野猪",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "在你对随从使用鲜血宝石后，直到下回合，使其获得坚韧。（每回合限3次。）",
+      "attack": 5,
+      "health": 9,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_812",
+      "name": "时空扭曲宝石走私商",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战吼，发动（0）：本随从对你的所有其他随从各使用2张鲜血宝石。",
+      "attack": 6,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_815",
+      "name": "时空扭曲野猪预言者",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "嘲讽。在你使用一张野猪人后，获取一张鲜血宝石，并对本随从使用一张。",
+      "attack": 4,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_816",
+      "name": "时空扭曲废料铁匠",
+      "kind": "minion",
+      "tribeIds": [
+        "quilboar"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "战吼，亡语：获取一张能使野猪人获得嘲讽，圣盾或复生的鲜血宝石。",
+      "attack": 7,
+      "health": 3,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_820",
+      "name": "时空扭曲中士",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：使你的其他随从获得+3生命值。（在本随从获得攻击力后永久提升！）",
+      "attack": 8,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_822",
+      "name": "时空扭曲梦魇",
+      "kind": "minion",
+      "tribeIds": [
+        "undead"
+      ],
+      "pool": "greater-timewarp",
+      "text": "亡语：使一个不同的友方亡灵获得“亡语：召唤一个时空扭曲梦魇”。",
+      "attack": 8,
+      "health": 5,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_823",
+      "name": "时空扭曲刃豹",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "pool": "greater-timewarp",
+      "text": "每当一个友方亡语随从死亡，在本局对战中，你的酒馆法术使随从额外获得+1攻击力。",
+      "attack": 10,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_825",
+      "name": "时空扭曲盗墓贼",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "poolTribeIds": [
+        "undead"
+      ],
+      "text": "发动（0）：消灭另一个友方随从。直到下回合，获得“亡语：召唤该随从”。",
+      "attack": 4,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_826",
+      "name": "时空扭曲镜像法师",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发动（0）：获取一个随机友方随从的一张原始版复制（时空扭曲随从除外）。",
+      "attack": 9,
+      "health": 9,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_830",
+      "name": "时空扭曲雷霆骑士",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "greater-timewarp",
+      "text": "战吼，亡语：获取一张号令元素。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_831",
+      "name": "时空扭曲虚空构造体",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental",
+        "demon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（1）：酒馆中的随从属性值翻倍。",
+      "attack": 8,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_835",
+      "name": "时空扭曲喷涌元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "每当你使用一张元素牌，随机对其施放一个元素祈咒。",
+      "attack": 6,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_836",
+      "name": "时空扭曲雪崩召唤者",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（0）：出售一个友方元素以获得其额外关键词和属性值。",
+      "attack": 4,
+      "health": 6,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_880",
+      "name": "时空扭曲招财小猪",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "获得2枚铸币。（每回合都会提升！）",
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_882",
+      "name": "时空扭曲位面望远镜",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "发现一张具有黑暗之赐的你多数随从的类型的随从牌。",
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_885",
+      "name": "时空扭曲梦魇供能",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发现两张具有黑暗之赐的等级6的随从牌。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_886",
+      "name": "时空扭曲暴行祭礼",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "选择个随从，获取一张该随从的原始版复制。然后选择并使其获得一项黑暗之赐。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_887",
+      "name": "时空扭曲智慧之球",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "在本回合中，你的刷新有时为有用的刷新。",
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_889",
+      "name": "时空扭曲故事",
+      "kind": "spell",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "使一个随从获得每种额外关键词。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_891",
+      "name": "时空扭曲氏族训练官",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "发动（2）：使你攻击力最低的两个随从的属性值翻倍。",
+      "attack": 4,
+      "health": 4,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_892",
+      "name": "时空扭曲瓦洛",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "greater-timewarp",
+      "text": "发动（3）：发现一张等级4或以上的具有黑暗之赐的你多数随从的类型的随从牌。",
+      "attack": 10,
+      "health": 10,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_893",
+      "name": "时空扭曲姆诺兹多",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（0）：发现一张来自大型时空扭曲的消耗为（2）的卡牌。",
+      "attack": 8,
+      "health": 8,
+      "cost": 3
+    },
+    {
+      "id": "BG37_Giant_894",
+      "name": "时空扭曲混编战团",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "greater-timewarp",
+      "text": "亡语：使每个类型的各一个友方随从永久获得+2/+2。在你使用没有类型的随从牌后提升此效果。",
+      "attack": 5,
+      "health": 5,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_895",
+      "name": "时空扭曲高级侦查员",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "当你出售本随从时，发现一张具有黑暗之赐的等级2的随从牌。（每回合都会提升！）",
+      "attack": 7,
+      "health": 7,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_896",
+      "name": "时空扭曲反射工程师",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "在你对一个友方随从施放酒馆法术后，本随从对其左边的随从施放该法术。",
+      "attack": 7,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_897",
+      "name": "时空扭曲提克特斯",
+      "kind": "minion",
+      "tribeIds": [
+        "demon",
+        "aberration"
+      ],
+      "pool": "greater-timewarp",
+      "text": "发动（3）：发现一个等级3的暗月奖品。",
+      "attack": 6,
+      "health": 8,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_899",
+      "name": "时空扭曲米罗克",
+      "kind": "minion",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "发动（4）：发现一张来自小型时空扭曲的消耗为（2）的随从牌。",
+      "attack": 3,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_900",
+      "name": "时空扭曲融合巨怪",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "greater-timewarp",
+      "text": "圣盾。嘲讽。风怒。烈毒。亡语：召唤两个1/1的植物。",
+      "attack": 8,
+      "health": 8,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_901",
+      "name": "时空扭曲随从滚球",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "greater-timewarp",
+      "text": "发动（3）：使一个不同的友方随从获得本随从的属性值。",
+      "attack": 10,
+      "health": 10,
+      "cost": 2
+    },
+    {
+      "id": "BG37_Giant_902",
+      "name": "时空扭曲融合独行团",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "greater-timewarp",
+      "text": "每当你使用一张牌时，使等级与其相同或更高的友方随从获得+2/+2。",
+      "attack": 6,
+      "health": 7,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_910",
+      "name": "时空扭曲福尔摩斯",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "pool": "lesser-timewarp",
+      "text": "发动（0）：猜中来自你下一个对手战队的随从，获取一张该随从的复制。",
+      "attack": 4,
+      "health": 4,
+      "cost": 1
+    },
+    {
+      "id": "BG37_Giant_911",
+      "name": "时空扭曲深海融合怪",
+      "kind": "minion",
+      "tribeIds": "all",
+      "pool": "lesser-timewarp",
+      "text": "发动（1）：选择另一个友方随从，发现一张相同类型的随从牌。",
+      "attack": 5,
+      "health": 6,
+      "cost": 2
+    },
+    {
+      "id": "BG37_HeroPowerSpell_000",
+      "name": "蛇眼之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“好运当投”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_HeroPowerSpell_001",
+      "name": "克劳沃斯之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“双倍速”变为你的第二英雄技能。",
+      "cost": 1
+    },
+    {
+      "id": "BG37_HeroPowerSpell_003",
+      "name": "扣子之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“藏品增生”变为你的第二英雄技能。",
+      "cost": 2
+    },
+    {
+      "id": "BG37_HeroPowerSpell_004",
+      "name": "姆诺兹多之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“平行时间线”变为你的第二英雄技能。",
+      "cost": 2
+    },
+    {
+      "id": "BG37_HeroPowerSpell_005",
+      "name": "泽里克之力",
+      "kind": "skill",
+      "tribeIds": [],
+      "pool": "lesser-timewarp",
+      "text": "购买时施放\n将“克隆展览”变为你的第二英雄技能。",
+      "cost": 2
+    },
+    {
+      "id": "BGFYM_005",
+      "name": "预言者阿菲拉斯",
+      "kind": "minion",
+      "tribeIds": [
+        "aberration"
+      ],
+      "tier": 5,
+      "text": "每当你弃掉一张牌，使你的神明获得+1/+1并提升此效果。",
+      "attack": 3,
+      "health": 6
+    },
+    {
+      "id": "BGS_004",
+      "name": "愤怒编织者",
+      "kind": "minion",
+      "tribeIds": [
+        "demon"
+      ],
+      "tier": 1,
+      "text": "在你使用一张恶魔牌后，对你的英雄造成1点伤害并获得+2/+2。",
+      "attack": 1,
+      "health": 3
+    },
+    {
+      "id": "BGS_008",
+      "name": "阴森巨蟒",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 5,
+      "text": "亡语：随机召唤\n2个亡语随从。",
+      "attack": 7,
+      "health": 7
+    },
+    {
+      "id": "BGS_012",
+      "name": "坎格尔的学徒",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "poolTribeIds": [
+        "mechanical"
+      ],
+      "text": "亡语：召唤你本场战斗中最先死亡的2个机械的原始版复制。",
+      "attack": 3,
+      "health": 6
+    },
+    {
+      "id": "BGS_018",
+      "name": "巨狼戈德林",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 6,
+      "text": "亡语：在本局对战中，你的野兽拥有+5/+5（无论它们在哪）。",
+      "attack": 5,
+      "health": 5
+    },
+    {
+      "id": "BGS_020",
+      "name": "蛮鱼斥候",
+      "kind": "minion",
+      "tribeIds": [
+        "murloc"
+      ],
+      "tier": 5,
+      "text": "战吼：如果你控制着其他鱼人，发现一张鱼人牌。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BGS_041",
+      "name": "奥术守护者卡雷苟斯",
+      "kind": "minion",
+      "tribeIds": [
+        "dragon"
+      ],
+      "tier": 5,
+      "text": "在你触发一个战吼后，使你的龙获得+2/+2。",
+      "attack": 4,
+      "health": 12
+    },
+    {
+      "id": "BGS_071",
+      "name": "偏折机器人",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 3,
+      "text": "圣盾\n在战斗阶段中，每当你召唤一个机械，便获得+2攻击力和圣盾。",
+      "attack": 3,
+      "health": 2
+    },
+    {
+      "id": "BGS_078",
+      "name": "巨大的金刚鹦鹉",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 3,
+      "text": "进击：触发你最左边的亡语（本随从的除外）。",
+      "attack": 4,
+      "health": 3
+    },
+    {
+      "id": "BGS_115",
+      "name": "商贩元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 2,
+      "text": "当你出售\n本随从时，获取一张3/3的元素牌。",
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "id": "BGS_119",
+      "name": "爆裂飓风",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 1,
+      "text": "圣盾，风怒",
+      "attack": 2,
+      "health": 1
+    },
+    {
+      "id": "BGS_121",
+      "name": "温和的灯神",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 5,
+      "text": "嘲讽。亡语：随机获取一张元素牌。",
+      "attack": 5,
+      "health": 6
+    },
+    {
+      "id": "BGS_123",
+      "name": "酒馆旋风",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 4,
+      "text": "战吼：随机获取一张元素牌。",
+      "attack": 2,
+      "health": 2
+    },
+    {
+      "id": "BGS_126",
+      "name": "野火元素",
+      "kind": "minion",
+      "tribeIds": [
+        "elemental"
+      ],
+      "tier": 3,
+      "text": "在本随从攻击并消灭一个随从后，对一个相邻的敌人造成超过目标生命值的伤害。",
+      "attack": 6,
+      "health": 3
+    },
+    {
+      "id": "BGS_131",
+      "name": "致命的孢子",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 3,
+      "text": "烈毒",
+      "attack": 1,
+      "health": 1
+    },
+    {
+      "id": "BG_BOT_911",
+      "name": "吵吵模组",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 2,
+      "text": "磁力\n圣盾\n嘲讽",
+      "attack": 2,
+      "health": 4
+    },
+    {
+      "id": "BG_CFM_315",
+      "name": "雄斑虎",
+      "kind": "minion",
+      "tribeIds": [
+        "beast"
+      ],
+      "tier": 1,
+      "text": "战吼：召唤一头1/1的雌斑虎。",
+      "attack": 1,
+      "health": 1
+    },
+    {
+      "id": "BG_DEEP_015",
+      "name": "义肢假手",
+      "kind": "minion",
+      "tribeIds": [
+        "undead",
+        "mechanical"
+      ],
+      "tier": 3,
+      "text": "磁力。复生\n可以磁力吸附在机械或亡灵上。",
+      "attack": 3,
+      "health": 1
+    },
+    {
+      "id": "BG_LOE_077",
+      "name": "布莱恩·铜须",
+      "kind": "minion",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "你的战吼会触发\n两次。",
+      "attack": 2,
+      "health": 4
+    },
+    {
+      "id": "BG_TTN_401",
+      "name": "星元自动机",
+      "kind": "minion",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "tier": 2,
+      "text": "在本局对战中，你每召唤过一个其他星元自动机，便拥有+3/+2（无论本随从在哪）。",
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "id": "EBG_Spell_014",
+      "name": "尖利箭矢",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 1,
+      "text": "使一个随从获得+4攻击力。",
+      "cost": 1
+    },
+    {
+      "id": "EBG_Spell_017",
+      "name": "大地母亲之眼",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 6,
+      "text": "选择一个等级4或以下的友方随从，将其变为金色。",
+      "cost": 4
+    },
+    {
+      "id": "EBG_Spell_032",
+      "name": "祈请吞噬者",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "出售一个友方随从，使一个随机友方随从获得其属性值。",
+      "cost": 4
+    },
+    {
+      "id": "EBG_Spell_037",
+      "name": "身份揭晓",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 5,
+      "text": "发现一个新的英雄技能。",
+      "cost": 3
+    },
+    {
+      "id": "EBG_Spell_038",
+      "name": "哈缪尔遗失的法杖",
+      "kind": "spell",
+      "tribeIds": [],
+      "tier": 6,
+      "text": "选择一个随从。刷新酒馆，使其中的牌变为该类型的随从。",
+      "cost": 2
+    }
+  ],
+  "lineups": [
+    {
+      "id": "051",
+      "name": "亡灵 · 仪式溢出",
+      "tribeIds": [
+        "undead",
+        "beast"
+      ],
       "cardIds": [
-        "BG26_817",
-        "BG33_826",
-        "BG33_826",
-        "BG33_823",
+        "BG34_694",
+        "BGS_078",
+        "BG30_129",
+        "BG37_871",
+        "BG25_354",
+        "BG35_883"
+      ],
+      "notes": "四本先拿萨隆邪铁巨怪，五本可用雷鸣憎恶承接溢出。用惊悚管理员把邪恶仪式多次叠给最左侧的冬拥食尸鬼。尽量填满场面，让鹦鹉触发它的亡语，把溢出转成古墓捣蛋鬼的永久加成。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/deck-84",
+      "difficulty": 9,
+      "strength": 10.0,
+      "operationDifficulty": 5,
+      "scoreExplanation": "三回合平均身材增量 7,344，期末战斗价值 7,406，每回合约 2 次关键操作。主要计入邪恶仪式叠加、溢出召唤与永久全场增益。",
+      "transitionCardIds": [
+        "BG37_039",
+        "BG30_124"
+      ],
+      "spellIds": [
+        "BG37_900",
+        "BG34_888"
+      ],
+      "timewarpIds": [
+        "BG34_HeroPowerSpell_009",
+        "BG37_Giant_500"
+      ]
+    },
+    {
+      "id": "052",
+      "name": "野兽 · 戈德林召唤",
+      "tribeIds": [
+        "beast"
+      ],
+      "cardIds": [
+        "BGS_018",
+        "BGS_078",
+        "BG35_604",
+        "BG25_354",
+        "BG26_802"
+      ],
+      "notes": "没找到戈德林时，巨狼幼崽先供戈德林的祝福，猎头狮鹫补野兽。戈德林到手后把它放在其他亡语随从左侧，让鹦鹉尽早触发。老鼠头目提供多轮召唤，香蕉猛猿放大新召唤野兽的攻击。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/goldrinn-the-great-wolf-2",
+      "difficulty": 8,
+      "strength": 7.1,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 720，期末战斗价值 2,423，每回合约 0 次关键操作。主要计入戈德林永久光环、召唤空位与香蕉猛猿。",
+      "transitionCardIds": [
+        "BG37_322",
+        "BG36_204"
+      ],
+      "spellIds": [
+        "BG37_320"
+      ],
+      "timewarpIds": [
+        "BG34_HeroPowerSpell_010",
+        "BG34_Giant_362"
+      ]
+    },
+    {
+      "id": "053",
+      "name": "野猪人 · 关键词宝石",
+      "tribeIds": [
+        "quilboar",
+        "dragon"
+      ],
+      "cardIds": [
+        "BG37_034",
+        "BG37_312",
+        "BG35_431",
+        "BG33_885",
+        "BG26_ICC_901",
+        "BG37_Giant_401"
+      ],
+      "notes": "让神殿守卫给大地之歌萨满祭司补关键词，同时触发虚触大地祭司的全场宝石。进击和回合结束效果负责继续抬高宝石和盘面。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/deck-87",
+      "difficulty": 10,
+      "strength": 9.7,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 2,772，期末战斗价值 2,878，每回合约 2 次关键操作。主要计入新关键词触发的宝石与回合结束重复。",
+      "transitionCardIds": [
+        "BG26_160",
+        "BG37_038"
+      ],
+      "spellIds": [
+        "BG28_698"
+      ],
+      "timewarpIds": [
+        "BG37_HeroPowerSpell_001",
+        "BG37_Giant_810",
+        "BG37_Giant_889"
+      ]
+    },
+    {
+      "id": "054",
+      "name": "龙 · 巨龙风暴",
+      "tribeIds": [
+        "dragon"
+      ],
+      "cardIds": [
+        "BG37_011",
+        "BG32_821",
+        "BG37_012",
+        "BG26_ICC_901",
+        "BG37_Giant_401"
+      ],
+      "notes": "鳞甲龙君到手前用混响幼龙或虚空幼龙养龙。暮光截击飞龙供给龙牌，留一个操作位轮流打龙和发动，让巨龙风暴尽早叠给准备长期保留的龙。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/deck-86",
+      "difficulty": 10,
+      "strength": 6.4,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 912，期末战斗价值 971，每回合约 4 次关键操作。主要计入龙牌重置、巨龙风暴叠加和回合结束触发。",
+      "transitionCardIds": [
+        "BG31_300",
+        "BG24_003"
+      ],
+      "spellIds": [
+        "BG37_311"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_307"
+      ]
+    },
+    {
+      "id": "055",
+      "name": "龙 · 混响战吼",
+      "tribeIds": [
+        "dragon",
+        "murloc"
+      ],
+      "cardIds": [
+        "BG31_300",
+        "BG34_Giant_318",
+        "BG24_003",
+        "BG_LOE_077",
+        "BG26_ICC_901"
+      ],
+      "notes": "把混响幼龙放在小瞎眼旁边，借铜须和达卡莱不断追加回响咆哮。保留身材集中的龙，并把虚空幼龙作为另一条全龙成长线。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/reverber-drake",
+      "difficulty": 9,
+      "strength": 4.0,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 468，期末战斗价值 517，每回合约 1 次关键操作。主要计入战吼倍增、回响咆哮和虚空幼龙。",
+      "transitionCardIds": [
+        "BG37_012"
+      ],
+      "spellIds": [
+        "BG28_814"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_041"
+      ]
+    },
+    {
+      "id": "056",
+      "name": "鱼人 · 手牌成长",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG36_704",
+        "BG26_354",
+        "BG27_556",
+        "BG37_022",
+        "BGS_020"
+      ],
+      "notes": "把深水族群或低费香蕉果盘指向鱼人，让萨满招潮者同时养场上和手里的鱼。早期可以用巨饿冬鳍鱼人养手牌，成型后由合唱鱼人复制身材、凶饿的觅食者在有空位时拉出手里最大的鱼。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
+      "difficulty": 9,
+      "strength": 1.8,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 210，期末战斗价值 353，每回合约 2 次关键操作。主要计入鱼人法术成长、合唱鱼人复制与手牌召唤。",
+      "transitionCardIds": [
+        "BG29_300"
+      ],
+      "spellIds": [
+        "BG35_149",
+        "BG28_897"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_321",
+        "BG37_Giant_231"
+      ]
+    },
+    {
+      "id": "057",
+      "name": "机械 · 圣盾法术",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "cardIds": [
+        "BG37_019",
+        "BGS_071",
+        "BG33_809",
+        "BG37_182",
+        "BG37_173"
+      ],
+      "notes": "先用圣盾机械稳住，再用磁力提高硬锤英雄的加成。维修作业指向电涌圣洁庇护机可顺带施放圣洁庇护，防御机械体在战斗里补盾。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/deck-75",
+      "difficulty": 7,
+      "strength": 2.6,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 90，期末战斗价值 598，每回合约 4 次关键操作。主要计入磁力成长、圣洁庇护和有限次数的补盾。",
+      "transitionCardIds": [
+        "BG_BOT_911",
+        "BG31_177"
+      ],
+      "spellIds": [
+        "BG33_817",
+        "BG36_624"
+      ],
+      "timewarpIds": [
+        "BG34_HeroPowerSpell_006",
+        "BG37_Giant_172",
+        "BG37_Giant_171"
+      ]
+    },
+    {
+      "id": "058",
+      "name": "恶魔 · 自伤吞食",
+      "tribeIds": [
+        "demon",
+        "pirate"
+      ],
+      "cardIds": [
+        "BG32_892",
+        "BG31_871",
+        "BG32_873",
         "BG33_823",
         "BG33_825"
       ],
-      "author": "村雨",
-      "notes": "花金币让罗杰斯产出悬赏令，靠私掠者加倍施放，再由老迈的船长把施法次数转成全体海盗的属性。"
+      "notes": "确认灰烬腐蚀者在场再大量施法。先用自伤抬高酒馆随从身材，再让狂蝠持续吞食，海盗悬赏令则负责增加施法机会。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/batty-terrorguard",
+      "difficulty": 9,
+      "strength": 7.7,
+      "operationDifficulty": 9,
+      "scoreExplanation": "三回合平均身材增量 1,118，期末战斗价值 1,172，每回合约 18 次关键操作。主要计入自伤提高酒馆身材、施法触发吞食。",
+      "transitionCardIds": [
+        "BG26_174"
+      ],
+      "spellIds": [
+        "BG36_880"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_231",
+        "BG34_Giant_583"
+      ]
     },
     {
-      "id": "026",
-      "name": "多面乐师挂机",
+      "id": "059",
+      "name": "恶魔 · 提克迪奥斯自伤",
+      "tribeIds": [
+        "demon"
+      ],
+      "cardIds": [
+        "BG26_523",
+        "BGS_004",
+        "BG26_174",
+        "BG26_524",
+        "BG26_ICC_901"
+      ],
+      "notes": "编织者与舞蹈王子在回溯保护下提供受伤次数。有回溯效果在场时，拼命发掘也能用生命值买入并触发提克迪奥斯。拿到核心后优先保住回溯者和稳定的自伤来源。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/tichondrius",
+      "difficulty": 7,
+      "strength": 4.3,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 483，期末战斗价值 518，每回合约 3 次关键操作。主要计入受伤次数、回溯和提克迪奥斯成长。",
+      "transitionCardIds": [
+        "BG32_873"
+      ],
+      "spellIds": [
+        "BG28_571"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_583"
+      ]
+    },
+    {
+      "id": "060",
+      "name": "畸变怪 · 软泥弃牌",
+      "tribeIds": [
+        "aberration",
+        "beast"
+      ],
+      "cardIds": [
+        "BG37_514",
+        "BGS_078",
+        "BG37_052",
+        "BG37_512",
+        "BG25_354"
+      ],
+      "notes": "粘稠软泥怪可以在三本通过进击提供成长软泥怪。拿到噩兆软泥怪后，让它站最左的亡语位，借鹦鹉和提图斯补牌。把软泥和需要弃掉的腐蚀铸币排在相邻手牌位置，再发动暗影魔。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/deck-89",
+      "difficulty": 7,
+      "strength": 2.5,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 325，期末战斗价值 450，每回合约 1 次关键操作。主要计入软泥来源、每回合弃牌上限和递增身材。",
+      "transitionCardIds": [
+        "BG37_521"
+      ],
+      "spellIds": [
+        "BG36_303"
+      ],
+      "timewarpIds": [
+        "BG34_HeroPowerSpell_009",
+        "BG37_Giant_525",
+        "BG37_Giant_529"
+      ]
+    },
+    {
+      "id": "061",
+      "name": "中立 · 时空氏族训练官",
+      "tribeIds": [],
+      "cardIds": [
+        "BG37_Giant_891",
+        "BG37_Giant_891"
+      ],
+      "notes": "第 6 回合先找训练官，时空扭曲米罗克也能发现它。第 9 回合按已有牌和商店选择。点金术消耗 2 枚时光标记，单金每回合花 2 铸币发动后变为三倍。暴行祭礼消耗 1 枚时光标记，复制第二张后每回合花 4 铸币让两张各发动一次，合计变为四倍。已有两张时，点金其中一张可合计变为六倍。发动前让训练官占据最低攻击力位置，功能牌在发动完后再上场。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/clan-trainer",
+      "difficulty": 6,
+      "strength": 5.8,
+      "operationDifficulty": 2,
+      "scoreExplanation": "三回合平均身材增量 784，期末战斗价值 800，每回合约 2 次关键操作。主要计入双普通训练官按每回合最多两次发动。单金路线另外估算，按牌面 8/8 起算，三回合合计身材 432。已经有两张再点金时，每回合付 4 铸币可让目标合计变为 6 倍。",
+      "timewarpIds": [
+        "BG34_Treasure_955",
+        "BG37_Giant_886",
+        "BG37_Giant_899",
+        "BG34_Treasure_953"
+      ]
+    },
+    {
+      "id": "062",
+      "name": "混合 · 多面乐师",
       "tribeIds": [
         "pirate",
         "elemental",
         "dragon"
       ],
       "cardIds": [
-        "BG26_817",
-        "BGS_126",
-        "BG31_301",
-        "BG22_402",
+        "BG37_318",
         "BG26_ICC_901",
-        "BG37_318"
-      ],
-      "author": "村雨",
-      "notes": "多面乐师在回合结束时强化不同种族的友方随从，达卡莱附魔师和高效机师增加触发次数。"
-    },
-    {
-      "id": "027",
-      "name": "野猪进击猪",
-      "tribeIds": [
-        "quilboar"
-      ],
-      "cardIds": [
-        "BG33_885",
-        "BG33_883",
-        "BG23_318",
-        "BG22_402"
-      ],
-      "author": "村雨",
-      "notes": "鲜血精研者叠宝石强度，剃刀沼泽织藤者靠进击给自己贴宝石。前中期用少量随从提高进击牌的出手机会，后期补烈毒或用嘲讽保护后排。"
-    },
-    {
-      "id": "028",
-      "name": "野猪亡语猪",
-      "tribeIds": [
-        "quilboar"
-      ],
-      "cardIds": [
-        "BGS_078",
-        "BG26_867",
-        "BG23_017",
-        "BG28_583",
-        "BG35_433",
-        "BG25_354"
-      ],
-      "author": "村雨",
-      "notes": "用鲜血勇士和鲜血精研者提高宝石强度，赤牙荆棘培育师给三只小野猪和鲜血勇士贴复生。让三只小野猪成为最靠左的亡语随从，金刚鹦鹉就能触发其亡语，给全体野猪人贴宝石。"
-    },
-    {
-      "id": "029",
-      "name": "关键词挂机猪",
-      "tribeIds": [
-        "quilboar"
-      ],
-      "cardIds": [
-        "BG23_017",
-        "BG22_403",
-        "BG35_431",
-        "BG37_312",
-        "BG31_301",
-        "BG26_ICC_901"
-      ],
-      "author": "村雨",
-      "notes": "把鲜血勇士放在小瞎眼旁边，重复触发战吼来养宝石。用神殿守卫或元素祈咒给大地之歌萨满祭司叠关键词，再用高效机师多触发一次其回合结束效果。"
-    },
-    {
-      "id": "030",
-      "name": "野猪关键词猪",
-      "tribeIds": [
-        "quilboar"
-      ],
-      "cardIds": [
-        "BGS_078",
-        "BG23_017",
-        "BG37_038",
-        "BG37_034",
-        "BG37_312",
-        "BG25_354"
-      ],
-      "author": "村雨",
-      "notes": "让鲜血勇士成为最靠左的亡语随从，配合金刚鹦鹉提高宝石强度。残暴的刺棘野猪人和神殿守卫提供额外关键词，触发虚触大地祭司给全队贴宝石。"
-    },
-    {
-      "id": "031",
-      "name": "恶魔电表吞噬",
-      "tribeIds": [
-        "demon"
-      ],
-      "cardIds": [
-        "BG32_892",
-        "BG31_871",
-        "BG31_871",
-        "BG32_873",
-        "BG33_823",
-        "BG33_825"
-      ],
-      "author": "村雨",
-      "notes": "利用海盗悬赏令补经济，施放酒馆法术触发梦境审判官和灰烬腐蚀者。养大酒馆里的随从后，由狂蝠恐惧卫士把属性转给友方恶魔。"
-    },
-    {
-      "id": "032",
-      "name": "恶魔法术吞噬",
-      "tribeIds": [
-        "demon"
-      ],
-      "cardIds": [
-        "BG36_731",
-        "BG36_762",
-        "BG31_871",
-        "BG35_883",
-        "BG32_892",
-        "BG32_873"
-      ],
-      "author": "村雨",
-      "notes": "对恶魔干扰者施法养酒馆，配合巴琳达、梦境审判官与灰烬腐蚀者增加收益。用鬼影幻术师给的理性癫狂和狂蝠恐惧卫士吞食酒馆随从。"
-    },
-    {
-      "id": "033",
-      "name": "恶魔受伤流",
-      "tribeIds": [
-        "demon"
-      ],
-      "cardIds": [
-        "BG26_523",
-        "BG32_873",
-        "BG32_892",
-        "BG26_525",
-        "BG26_ICC_901",
-        "BG37_006"
-      ],
-      "author": "村雨",
-      "notes": "用散漫的睡魔补充酒馆法术，施放法术时由梦境审判官对己方英雄造成伤害，反复触发提克迪奥斯强化整队恶魔。"
-    },
-    {
-      "id": "034",
-      "name": "法强祝福流",
-      "tribeIds": [
-        "beast"
-      ],
-      "cardIds": [
-        "BGS_078",
-        "BG37_Giant_302",
-        "BG35_604",
-        "BG25_354",
-        "BG37_323",
-        "BG34_Giant_362"
-      ],
-      "author": "炉石传说—炉指导",
-      "notes": "用老鼠头目的召唤频率给蛙鸣魔法师叠法强。把时空扭曲巨狼幼崽摆在最左亡语位，用鹦鹉和瑞文戴尔多拿戈德林的祝福，再让时空扭曲戈德林重复施放祝福。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
-    },
-    {
-      "id": "035",
-      "name": "混编战团亡语流",
-      "tribeIds": [
-        "beast",
-        "pirate",
-        "elemental"
-      ],
-      "cardIds": [
-        "BGS_078",
-        "BG25_354",
+        "BG37_Giant_401",
         "BG26_817",
-        "BGS_126",
-        "BG37_Giant_894"
+        "BGS_126"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "使用无种族随从提高时空扭曲混编战团的亡语收益。把混编战团摆在最左亡语位，用鹦鹉和瑞文戴尔反复触发，给不同种族的随从永久加属性。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "给每种族留一个值得养的目标，乱放的茶具也能把过渡增益分给各族。后期让乐师把加成集中在劈砍、溢伤等随从上，反复触发回合结束效果。",
+      "author": "战棋小酒馆",
+      "sourceUrl": "https://niumadiruan.com/zh/comps",
+      "difficulty": 8,
+      "strength": 3.6,
+      "operationDifficulty": 2,
+      "scoreExplanation": "三回合平均身材增量 378，期末战斗价值 543，每回合约 1 次关键操作。主要计入每种族一个目标和回合结束反复触发。",
+      "transitionCardIds": [
+        "BG31_149"
+      ],
+      "spellIds": [
+        "BG28_888"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_205"
+      ]
     },
     {
-      "id": "036",
-      "name": "低费买牌流",
+      "id": "063",
+      "name": "海盗 · 低费买牌",
       "tribeIds": [
         "pirate"
       ],
@@ -757,16 +6617,163 @@
         "BG37_033",
         "BG37_231",
         "BG33_826",
-        "BG37_232",
-        "BG37_Giant_231"
+        "BG26_817"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "用银行职员和时空扭曲前台礼宾降低费用，买两费及以下的牌触发自由斗士。用追猎者补悬赏令，老迈的船长把施法次数转成海盗增益。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "银行职员给酒馆降价后，再买实际费用不超过两枚铸币的牌。一费慎重投资能同时触发自由斗士和老迈的船长，并为下回合买牌留钱。财富悬赏令则在本回合回收铸币。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
+      "difficulty": 7,
+      "strength": 3.5,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 408，期末战斗价值 505，每回合约 4 次关键操作。主要计入购买低费牌、回合铸币上限与法术额外触发。",
+      "transitionCardIds": [
+        "BG37_232"
+      ],
+      "spellIds": [
+        "BG28_800",
+        "BG33_815"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_231"
+      ]
     },
     {
-      "id": "037",
-      "name": "发现钩牙流",
+      "id": "064",
+      "name": "元素 · 额外关键词",
+      "tribeIds": [
+        "elemental"
+      ],
+      "cardIds": [
+        "BG37_883",
+        "BG37_888",
+        "BG37_312",
+        "BG37_015",
+        "BG26_ICC_901"
+      ],
+      "notes": "把神殿守卫的额外关键词给元素。用元素祈咒把不同关键词铺开，让观潮元素回合结束多次生效，同时触发沙漠决斗者。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
+      "difficulty": 8,
+      "strength": 8.2,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 1,260，期末战斗价值 1,304，每回合约 2 次关键操作。主要计入额外关键词、群体增益与元素回合结束效果。",
+      "transitionCardIds": [
+        "BGS_123"
+      ],
+      "spellIds": [
+        "BG37_894"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_830",
+        "BG37_Giant_889"
+      ]
+    },
+    {
+      "id": "065",
+      "name": "鱼人 · 低星倒转",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG33_893",
+        "BG37_022",
+        "BG26_354",
+        "BG31_149",
+        "BG36_704"
+      ],
+      "notes": "原始鱼人画家到位后留一个周转位，优先买卖低星随从。善用塔德出售补牌和主厨甄选找鱼人。每使用三张随从牌触发园丁，再用香蕉果盘等低费指向法术触发招潮者。",
+      "author": "战棋小酒馆",
+      "sourceUrl": "https://niumadiruan.com/zh/comps",
+      "difficulty": 9,
+      "strength": 7.9,
+      "operationDifficulty": 9,
+      "scoreExplanation": "三回合平均身材增量 1,144，期末战斗价值 1,232，每回合约 18 次关键操作。主要计入低星随从买卖、补牌、园丁产出与画家收益。",
+      "transitionCardIds": [
+        "BG22_202",
+        "BG29_300"
+      ],
+      "spellIds": [
+        "BG28_897",
+        "BG28_518"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_072",
+        "BG34_Giant_321",
+        "BG37_Giant_231"
+      ]
+    },
+    {
+      "id": "066",
+      "name": "亡灵 · 五星憎恶溢出",
+      "tribeIds": [
+        "undead",
+        "beast"
+      ],
+      "cardIds": [
+        "BG30_124",
+        "BG34_694",
+        "BG37_871",
+        "BGS_078",
+        "BG25_354",
+        "BG25_010"
+      ],
+      "notes": "五本拿雷鸣憎恶就可以启动。邪恶仪式叠给左侧的冬拥食尸鬼，鹦鹉和提图斯重复触发亡语。每个正常登场的亡灵给憎恶加 +2/+2，放不下的给它加 +6/+6。成型时尽量填满盘面。",
+      "author": "战棋小酒馆",
+      "sourceUrl": "https://niumadiruan.com/zh/comps/wang-ling-yi-chu",
+      "difficulty": 7,
+      "strength": 9.0,
+      "operationDifficulty": 5,
+      "scoreExplanation": "三回合平均身材增量 1,824，期末战斗价值 1,871，每回合约 2 次关键操作。主要计入憎恶的正常召唤和满场溢出分别结算。",
+      "transitionCardIds": [
+        "BG37_039",
+        "BG28_309"
+      ],
+      "spellIds": [
+        "BG37_900",
+        "BG28_882"
+      ],
+      "timewarpIds": [
+        "BG34_HeroPowerSpell_009",
+        "BG34_Giant_618"
+      ]
+    },
+    {
+      "id": "067",
+      "name": "亡灵 · 亡语频率叠攻",
+      "tribeIds": [
+        "undead"
+      ],
+      "cardIds": [
+        "BG37_876",
+        "BG34_690",
+        "BG25_010",
+        "BG28_309",
+        "BG25_354",
+        "BG37_042"
+      ],
+      "notes": "先用断手被遗忘者和复生制造死亡次数。被缚的影魔按友方亡语随从死亡次数永久加攻，疫病行尸的亡语再叠一层。地穴爬行者完成 18 个友方死亡后全体亡灵获得 10 攻。最后留频率随从继承已叠的攻击。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
+      "difficulty": 6,
+      "strength": 2.3,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 230，期末战斗价值 473，每回合约 0 次关键操作。主要计入真实死亡、亡语与使命分别贡献永久攻击。",
+      "transitionCardIds": [
+        "BG25_011"
+      ],
+      "spellIds": [
+        "BG28_882",
+        "BG34_888"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_081",
+        "BG34_Giant_618",
+        "BG34_HeroPowerSpell_010"
+      ]
+    },
+    {
+      "id": "068",
+      "name": "海盗 · 悬赏令倒转",
       "tribeIds": [
         "pirate"
       ],
@@ -774,239 +6781,325 @@
         "BG26_817",
         "BG33_823",
         "BG33_825",
-        "BG36_344",
-        "BG37_Giant_232"
+        "BG33_826",
+        "BG37_033"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "罗杰斯和私掠者供应悬赏令。时空扭曲投递员发现四级金色随从，触发钩牙强化海盗，继续使用金色随从可提高后续收益。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "让刀剑收藏家站最左吃谋私悬赏令，罗杰斯和私掠者继续补钱或补随从。无情的追猎者卖掉后能找一费悬赏令。打出并卖掉补来的随从，继续买牌和刷新。老迈的船长和自由斗士把循环转成场上收益。",
+      "author": "战棋小酒馆",
+      "sourceUrl": "https://niumadiruan.com/zh/comps",
+      "difficulty": 9,
+      "strength": 8.5,
+      "operationDifficulty": 9,
+      "scoreExplanation": "三回合平均身材增量 1,403，期末战斗价值 1,628，每回合约 18 次关键操作。主要计入买入悬赏令、回收铸币和回收随从后继续循环。",
+      "transitionCardIds": [
+        "BG37_232"
+      ],
+      "spellIds": [
+        "BG33_815",
+        "BG33_814",
+        "BG33_813"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_231"
+      ]
     },
     {
-      "id": "038",
-      "name": "频率养神明",
+      "id": "069",
+      "name": "龙 · 火铸双轴倒转",
       "tribeIds": [
-        "aberration"
+        "dragon",
+        "pirate"
       ],
       "cardIds": [
-        "BG36_116",
-        "BG37_051",
-        "BG37_512",
-        "BG37_054",
-        "BG37_049"
+        "BG32_822",
+        "BG29_813",
+        "BG32_822",
+        "BG33_823",
+        "BG33_825"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "用卵怪和感染者召唤触手，无面通灵师补复生，让布道者更频繁触发复仇强化神明。神明从最近死亡的畸变怪位置登场，注意预留站位。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "火铸唤魔师放在执念诗心龙两侧。每回合用罗杰斯和私掠者循环施放悬赏令，抬高火铸的战斗开场加成；诗心龙让相邻的龙把战斗身材带到下一回合。",
+      "author": "战棋小酒馆",
+      "sourceUrl": "https://niumadiruan.com/zh/comps/long-shou-su-huo-zhu-huan-mo-shi",
+      "difficulty": 9,
+      "strength": 7.1,
+      "operationDifficulty": 10,
+      "scoreExplanation": "三回合平均身材增量 998，期末战斗价值 1,076，每回合约 18 次关键操作。主要计入悬赏令倒转、火铸开场和诗心龙保留。",
+      "transitionCardIds": [
+        "BG37_232"
+      ],
+      "spellIds": [
+        "BG33_815",
+        "BG33_814",
+        "BG28_827"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_314",
+        "BG37_Giant_231"
+      ]
     },
     {
-      "id": "039",
-      "name": "鱼表疑之影",
+      "id": "070",
+      "name": "亡灵 · 施法倒转叠攻",
       "tribeIds": [
-        "aberration",
-        "murloc"
+        "undead",
+        "pirate"
       ],
       "cardIds": [
-        "BG36_109",
-        "BG37_051",
-        "BG37_022",
-        "BG37_022",
-        "BG37_510"
+        "BG34_692",
+        "BG33_823",
+        "BG33_825",
+        "BG25_010",
+        "BG25_010",
+        "BG28_309"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "反复使用随从，靠两张鳄鱼人园丁把酒馆法术置入手牌，触发疑之影强化神明。感染者补召唤频率，配合无情的看守输出。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "保留被遗忘者纺织工和悬赏令引擎，每施放一个酒馆法术就给所有亡灵永久加攻。预留一个随从周转位，把断手被遗忘者等频率牌留到战斗，让每个召唤体继承攻击加成。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 8,
+      "strength": 5.4,
+      "operationDifficulty": 9,
+      "scoreExplanation": "三回合平均身材增量 566，期末战斗价值 900，每回合约 18 次关键操作。主要计入悬赏令倒转、纺织工永久加攻和召唤继承。",
+      "transitionCardIds": [
+        "BG37_232",
+        "BG25_011"
+      ],
+      "spellIds": [
+        "BG33_815",
+        "BG33_814",
+        "BG37_900"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_618",
+        "BG37_Giant_822",
+        "BG34_PreMadeChamp_083"
+      ]
     },
     {
-      "id": "040",
-      "name": "进击生物流",
-      "tribeIds": [
-        "pirate",
-        "elemental"
-      ],
-      "cardIds": [
-        "BG34_320",
-        "BG26_817",
-        "BGS_126",
-        "BG37_Giant_901",
-        "BG22_402"
-      ],
-      "author": "炉石传说—炉指导",
-      "notes": "先取得七本随从最后的生物，再用它的进击强化每个种族各一名友方随从。给它风怒可多次进击，给圣盾可提高生存能力，再用时空扭曲随从滚球把属性分给其他随从。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
-    },
-    {
-      "id": "041",
-      "name": "观潮回合结束流",
-      "tribeIds": [
-        "elemental"
-      ],
-      "cardIds": [
-        "BG37_883",
-        "BG37_883",
-        "BG37_015",
-        "BG26_ICC_901",
-        "BG37_Giant_830"
-      ],
-      "author": "炉石传说—炉指导",
-      "notes": "凑出不同的额外关键词，用附魔师多触发两张观潮元素的回合结束效果。海啸冲浪者与时空扭曲雷霆骑士补充元素祈咒，这套可用于过渡。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
-    },
-    {
-      "id": "042",
-      "name": "关键词元素猪",
-      "tribeIds": [
-        "elemental",
-        "quilboar"
-      ],
-      "cardIds": [
-        "BG37_312",
-        "BG37_888",
-        "BG37_034",
-        "BG35_431",
-        "BG26_ICC_901"
-      ],
-      "author": "炉石传说—炉指导",
-      "notes": "用神殿守卫给元素增加额外关键词，同时触发沙漠决斗者加全队属性和虚触大地祭司贴鲜血宝石。回合结束时，附魔师让大地之歌萨满祭司额外贴宝石。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
-    },
-    {
-      "id": "043",
-      "name": "圣盾磁力流",
+      "id": "071",
+      "name": "机械 · 废铁磁力",
       "tribeIds": [
         "mechanical"
       ],
       "cardIds": [
+        "BG34_175",
+        "BG26_148",
+        "BG29_503",
         "BG37_019",
-        "BGS_071",
-        "BG37_Giant_533",
-        "BG37_181",
-        "BG37_182"
+        "BGS_071"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "持续磁力吸附提高硬锤英雄的增益，友方随从破盾时强化全队。防御机械体补盾，时空扭曲机鱼圣者在其他随从破盾时恢复自己的圣盾。用时空扭曲废铁残械补磁力牌。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "报废废铁回收机提供磁力来源，废铁残械战吼直接吸附。缺磁力牌时用快速浏览省刷新费用。靠废铁枪骑士把吸附转成全场身材，磁力也会提高硬锤英雄在友方失去圣盾时的战斗收益。",
+      "author": "酒馆连线",
+      "sourceUrl": "https://tavern-link.pages.dev/",
+      "difficulty": 6,
+      "strength": 4.1,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 392，期末战斗价值 708，每回合约 3 次关键操作。主要计入磁力获得、废铁枪骑士和失去圣盾的增益。",
+      "transitionCardIds": [
+        "BG31_177",
+        "BG_BOT_911"
+      ],
+      "spellIds": [
+        "BG28_827"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_533",
+        "BG37_Giant_532",
+        "BG37_Giant_172"
+      ]
     },
     {
-      "id": "044",
-      "name": "娜拉喝茶流",
+      "id": "072",
+      "name": "龙 · 虚空幼龙挂机",
       "tribeIds": [
-        "pirate",
+        "dragon"
+      ],
+      "cardIds": [
+        "BG24_003",
+        "BG24_003",
+        "BG26_ICC_901",
+        "BG37_Giant_401"
+      ],
+      "notes": "虚空幼龙在回合结束为所有龙加身材，并逐次提高效果。优先给虚空幼龙补高效机师的额外触发，达卡莱让自然回合结束翻倍。幼龙没到齐前可用暮光截击飞龙稳定供牌。",
+      "author": "战棋小酒馆",
+      "sourceUrl": "https://niumadiruan.com/zh/comps",
+      "difficulty": 9,
+      "strength": 5.2,
+      "operationDifficulty": 2,
+      "scoreExplanation": "三回合平均身材增量 648，期末战斗价值 704，每回合约 1 次关键操作。主要计入回合结束翻倍、额外发动和两只幼龙各自提升。",
+      "transitionCardIds": [
+        "BG37_012",
+        "BG31_300"
+      ],
+      "spellIds": [
+        "BG28_814"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_307"
+      ]
+    },
+    {
+      "id": "073",
+      "name": "元素 · 艾泽里特酒馆循环",
+      "tribeIds": [
         "elemental"
       ],
       "cardIds": [
-        "BG26_817",
-        "BGS_126",
-        "BG37_318",
-        "BG26_ICC_901",
-        "BG34_Giant_205"
+        "BG28_707",
+        "BG36_352",
+        "BG34_858",
+        "BG37_015",
+        "BG37_016"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "回合内多施放酒馆法术，让时空扭曲娜拉按施法次数强化不同种族的随从。回合结束时用达卡莱附魔师增加娜拉与多面乐师的触发次数。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "优先买意外之果等低费法术，把酒馆里的元素养大。用快速浏览找下一批元素，三张一次让无羁雷暴吸收酒馆中生命值最高的随从身材。空气亡魂和海啸冲浪者补充法术，场上留一个周转位。",
+      "author": "BattleBytes",
+      "sourceUrl": "https://www.battlebytes.net/comps/",
+      "difficulty": 8,
+      "strength": 1.3,
+      "operationDifficulty": 6,
+      "scoreExplanation": "三回合平均身材增量 120，期末战斗价值 168，每回合约 8 次关键操作。主要计入法术养酒馆、元素买卖与无羁雷暴吸收。",
+      "transitionCardIds": [
+        "BGS_123",
+        "BG37_013"
+      ],
+      "spellIds": [
+        "BG28_966",
+        "BG28_827",
+        "BG37_894"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_066",
+        "BG37_Giant_835"
+      ]
     },
     {
-      "id": "045",
-      "name": "进击血吻流",
+      "id": "074",
+      "name": "混合 · 血鳍滑滑复制法术",
       "tribeIds": [
-        "quilboar"
+        "murloc",
+        "dragon"
       ],
       "cardIds": [
-        "BG33_885",
-        "BG33_883",
-        "BG33_884",
-        "BG33_884",
-        "BG_BOT_911"
-      ],
-      "author": "炉石传说—炉指导",
-      "notes": "用鲜血精研者养宝石。友方进击随从攻击时，两张血吻督军给整队贴宝石。吵吵模组提供圣盾和嘲讽，保护主要输出和后排。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
-    },
-    {
-      "id": "046",
-      "name": "时空走私商流",
-      "tribeIds": [
-        "quilboar",
-        "murloc"
-      ],
-      "cardIds": [
-        "BG23_017",
-        "BG22_403",
-        "BG37_Giant_812",
+        "BG37_023",
+        "BG37_862",
+        "BG32_821",
         "BG26_ICC_901",
-        "BG_LOE_077"
+        "BG31_301"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "让小瞎眼站在鲜血勇士和时空扭曲宝石走私商之间。回合结束时由它反复触发两侧战吼，配合铜须与达卡莱附魔师提高宝石质量并给全队贴宝石。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "把艾泽里特强化留在手牌最左，每回合先用滑滑强化这张牌，再让血鳍智者复制。让达卡莱和高效机师追加回合结束次数，邪火咒龙继续积累增益型法术的身材加成。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/bloodfin-scholar",
+      "difficulty": 9,
+      "strength": 8.8,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 1,800，期末战斗价值 1,853，每回合约 2 次关键操作。主要计入滑滑逐次叠法术、血鳍智者重复复制。",
+      "transitionCardIds": [
+        "BG32_860"
+      ],
+      "spellIds": [
+        "BG28_169"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_066",
+        "BG37_Giant_401"
+      ]
     },
     {
-      "id": "047",
-      "name": "时空扭曲电表猪",
+      "id": "075",
+      "name": "野猪人 · 悬赏宝石倒转",
       "tribeIds": [
         "quilboar",
         "pirate"
       ],
       "cardIds": [
-        "BG33_885",
-        "BG37_Giant_810",
-        "BG37_038",
         "BG33_823",
-        "BG33_825"
+        "BG33_825",
+        "BG37_Giant_810",
+        "BG33_885",
+        "BG37_038"
       ],
-      "author": "炉石传说—炉指导",
-      "notes": "借罗杰斯和私掠者循环悬赏令维持续航。继续花金币触发时空扭曲獠牙队长，为野猪人贴宝石，同时由鲜血精研者提高宝石质量。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
+      "notes": "用罗杰斯和私掠者周转悬赏令。时空扭曲獠牙队长每花五枚铸币给所有野猪人用宝石。先用鲜血精研者把宝石养好，留一格打出和卖掉循环随从。",
+      "author": "幻林",
+      "sourceUrl": "https://www.bilibili.com/video/BV1pykazDEAp",
+      "difficulty": 10,
+      "strength": 3.1,
+      "operationDifficulty": 9,
+      "scoreExplanation": "三回合平均身材增量 401，期末战斗价值 465，每回合约 18 次关键操作。主要计入悬赏令补钱和每花五枚铸币结算一次宝石。",
+      "transitionCardIds": [
+        "BG26_160",
+        "BG37_232"
+      ],
+      "spellIds": [
+        "BG33_815",
+        "BG28_698"
+      ],
+      "timewarpIds": [
+        "BG37_HeroPowerSpell_001"
+      ]
     },
     {
-      "id": "048",
-      "name": "频率亡灵流",
+      "id": "076",
+      "name": "龙 · 铜须卡雷战吼",
       "tribeIds": [
-        "undead"
+        "dragon"
       ],
       "cardIds": [
-        "BG28_309",
-        "BG25_010",
-        "BG31_835",
-        "BG37_876",
-        "BG37_Giant_822"
-      ],
-      "author": "炉石传说—炉指导",
-      "notes": "用木乃伊工匠给亡灵补复生，断手和时空扭曲梦魇补召唤频率。利用反复死亡的亡灵触发被缚的影魔，累积本局亡灵攻击。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
-    },
-    {
-      "id": "049",
-      "name": "亡语吞噬流",
-      "tribeIds": [
-        "demon"
-      ],
-      "cardIds": [
-        "BG36_731",
-        "BG32_891",
-        "BG32_821",
-        "BG31_871",
-        "BG25_354"
-      ],
-      "author": "炉石传说—炉指导",
-      "notes": "用瑞文戴尔重复触发鬼影幻术师和影舞者的亡语来补酒馆法术。邪火咒龙增加法术给的属性，再让狂蝠恐惧卫士把酒馆随从的属性吞给恶魔。",
-      "sourceUrl": "https://www.xiaohongshu.com/explore/6b0be2880000000018038478"
-    },
-    {
-      "id": "050",
-      "name": "手搓挤爆流",
-      "tribeIds": [
-        "undead"
-      ],
-      "cardIds": [
-        "BGS_078",
-        "BG37_Giant_500",
-        "BG30_129",
-        "BG35_883",
         "BG_LOE_077",
-        "BG25_354"
+        "BGS_041",
+        "BG34_633",
+        "BG24_003"
       ],
-      "author": "炉石豆哥",
-      "notes": "在大型时空扭曲用 1 枚时光标记拿到时空扭曲哈霍兰，给它施放邪恶仪式，并让它成为最靠左的亡语随从。招募阶段反复打出能召唤随从的亡语或进击牌，由哈霍兰即时触发，满场时让古墓捣蛋鬼给全队永久成长。战斗中还可由鹦鹉和瑞文戴尔补触发。"
+      "notes": "拿到铜须和奥术守护者卡雷苟斯后，至少留一格买卖战吼牌。铜须使每个战吼触发两次，卡雷每次给场上的龙 +2/+2。龙族看护员的战吼提供多彩幼龙补后续战吼，虚空幼龙负责稳定成长。猎头招聘缺战吼牌时用，先凑双核心再继续升本。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
+      "difficulty": 8,
+      "strength": 1.9,
+      "operationDifficulty": 6,
+      "scoreExplanation": "三回合平均身材增量 270，期末战斗价值 319，每回合约 8 次关键操作。主要计入铜须使战吼触发两次，每次触发都使卡雷养龙。",
+      "transitionCardIds": [
+        "BG31_300",
+        "BG37_012"
+      ],
+      "spellIds": [
+        "BG28_GIL_836"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_307",
+        "BG34_HeroPowerSpell_008"
+      ]
+    },
+    {
+      "id": "077",
+      "name": "亡灵 · 铜须战吼溢出",
+      "tribeIds": [
+        "undead",
+        "murloc"
+      ],
+      "cardIds": [
+        "BG37_041",
+        "BG22_403",
+        "BG_LOE_077",
+        "BG30_129",
+        "BG25_354",
+        "BG35_883"
+      ],
+      "notes": "二本的巡逻石像鬼先给第一张邪恶仪式。六本找到小瞎眼后让它贴着石像鬼，每回合重放战吼。铜须把每次战吼产出的仪式翻倍，巴琳达让指向石像鬼的每张仪式再施放一次。将石像鬼放在最左亡语位并尽量填满场，提图斯重复亡语后由古墓捣蛋鬼结算溢出。缺巴琳达时可用达卡莱增加小瞎眼的回合结束次数。",
+      "author": "Battlegrounds Lab",
+      "sourceUrl": "https://bg-lab.jp/en/decks/catacomb-crasher-2",
+      "difficulty": 10,
+      "strength": 9.3,
+      "operationDifficulty": 5,
+      "scoreExplanation": "三回合平均身材增量 2,160，期末战斗价值 2,223，每回合约 2 次关键操作。主要计入铜须双战吼、小瞎眼补仪式、法术或回合结束翻倍及召唤溢出。",
+      "transitionCardIds": [
+        "BG37_039",
+        "BG37_871"
+      ],
+      "spellIds": [
+        "BG37_900"
+      ],
+      "timewarpIds": [
+        "BG34_HeroPowerSpell_009",
+        "BG34_Giant_318"
+      ]
     }
   ]
 }
