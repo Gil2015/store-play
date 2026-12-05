@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { LineupSubstitution } from './library'
 
 export const deckCardGroups = [
   { id: 'cardIds', label: '核心卡牌', title: '核心随从', category: 'core' },
@@ -20,6 +21,7 @@ export type DeckScore = typeof deckScoreFields[number]['id']
 
 export type DeckDraft = Record<Exclude<DeckCardGroup, 'cardIds'>, string[]> & Partial<Record<DeckScore, number>> & {
   cardIds: (string | null)[]
+  substitutions?: LineupSubstitution[]
   name: string
   notes: string
 }
@@ -34,7 +36,8 @@ export function emptyDeck(): DeckDraft {
 }
 
 export function deckCardCount(deck: DeckDraft): number {
-  return deckCardGroups.reduce((count, group) => count + deck[group.id].filter(id => id !== null).length, 0)
+  const alternatives = deck.substitutions?.reduce((count, entry) => count + entry.options.length, 0) ?? 0
+  return deckCardGroups.reduce((count, group) => count + deck[group.id].filter(id => id !== null).length, alternatives)
 }
 
 export function replaceDeckSlot(deck: DeckDraft, group: DeckCardGroup, index: number, cardId: string | null): DeckDraft {
@@ -42,7 +45,8 @@ export function replaceDeckSlot(deck: DeckDraft, group: DeckCardGroup, index: nu
     const cardIds = Array.from({ length: Math.max(deck.cardIds.length, index + 1) }, (_, slot) =>
       slot === index ? cardId : deck.cardIds[slot] ?? null)
     while (cardIds.at(-1) === null) cardIds.pop()
-    return { ...deck, cardIds }
+    const substitutions = deck.substitutions?.filter(entry => cardIds.includes(entry.cardId))
+    return { ...deck, cardIds, substitutions: substitutions?.length ? substitutions : undefined }
   }
   const ids = [...deck[group]]
   if (cardId === null) ids.splice(index, 1)
@@ -54,16 +58,74 @@ export function moveDeckSlot(deck: DeckDraft, group: DeckCardGroup, from: number
   const card = deck[group][from]
   if (!card || from === to) return deck
   const occupied = deck[group][to] ?? null
-  if (group === 'cardIds' || occupied !== null) {
+  if (group === 'cardIds') {
+    const cardIds = Array.from({ length: Math.max(deck.cardIds.length, to + 1) }, (_, slot) => deck.cardIds[slot] ?? null)
+    cardIds[to] = card
+    cardIds[from] = occupied
+    while (cardIds.at(-1) === null) cardIds.pop()
+    return { ...deck, cardIds }
+  }
+  if (occupied !== null) {
     return replaceDeckSlot(replaceDeckSlot(deck, group, to, card), group, from, occupied)
   }
   const withoutCard = replaceDeckSlot(deck, group, from, null)
   return replaceDeckSlot(withoutCard, group, withoutCard[group].length, card)
 }
 
+export function setDeckSubstitution(deck: DeckDraft, coreId: string, optionId: string, notes: string | null): DeckDraft {
+  if (coreId === optionId || !deck.cardIds.includes(coreId)) return deck
+
+  const substitutions = [...(deck.substitutions ?? [])]
+  const index = substitutions.findIndex(entry => entry.cardId === coreId)
+  const options = [...(substitutions[index]?.options ?? [])]
+  const optionIndex = options.findIndex(option => option.cardId === optionId)
+  if (notes === null) {
+    if (optionIndex === -1) return deck
+    options.splice(optionIndex, 1)
+  } else if (optionIndex === -1) {
+    options.push({ cardId: optionId, notes })
+  } else {
+    options[optionIndex] = { cardId: optionId, notes }
+  }
+
+  if (index === -1) substitutions.push({ cardId: coreId, options })
+  else if (options.length) substitutions[index] = { cardId: coreId, options }
+  else substitutions.splice(index, 1)
+  return { ...deck, substitutions: substitutions.length ? substitutions : undefined }
+}
+
 function asObject(value: unknown): Record<string, unknown> | undefined {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
   return value as Record<string, unknown>
+}
+
+function readSubstitutions(value: unknown, core: (string | null)[], label: string): LineupSubstitution[] | undefined {
+  if (value === undefined) return undefined
+  if (!Array.isArray(value)) throw new Error(`${label}的平替卡牌需要使用列表。`)
+
+  const sources = new Set<string>()
+  const substitutions = value.map(item => {
+    const entry = asObject(item)
+    if (!entry || typeof entry.cardId !== 'string' || !core.includes(entry.cardId) || sources.has(entry.cardId)) {
+      throw new Error(`${label}的平替需要关联不同的核心卡牌。`)
+    }
+    const cardId = entry.cardId
+    sources.add(cardId)
+    if (!Array.isArray(entry.options) || !entry.options.length) throw new Error(`${label}的核心牌平替需要至少一张卡牌。`)
+
+    const optionIds = new Set<string>()
+    const options = entry.options.map(item => {
+      const option = asObject(item)
+      if (!option || typeof option.cardId !== 'string' || !VALID_ID.test(option.cardId) || option.cardId === cardId ||
+        optionIds.has(option.cardId) || (option.notes !== undefined && typeof option.notes !== 'string')) {
+        throw new Error(`${label}的平替卡牌或备注格式不正确。`)
+      }
+      optionIds.add(option.cardId)
+      return { cardId: option.cardId, notes: option.notes?.trim() ?? '' }
+    })
+    return { cardId, options }
+  })
+  return substitutions.length ? substitutions : undefined
 }
 
 function readDeck(value: unknown, label: string): CustomDeck {
@@ -85,6 +147,8 @@ function readDeck(value: unknown, label: string): CustomDeck {
   if (fields.cardIds.length > MAX_CORE_CARDS) throw new Error(`${label}最多可使用 ${MAX_CORE_CARDS} 张核心卡牌。`)
   deck.cardIds = [...fields.cardIds]
   while (deck.cardIds.at(-1) === null) deck.cardIds.pop()
+  const substitutions = readSubstitutions(fields.substitutions, deck.cardIds, label)
+  if (substitutions) deck.substitutions = substitutions
 
   for (const { id, label: groupLabel } of deckCardGroups) {
     if (id === 'cardIds') continue

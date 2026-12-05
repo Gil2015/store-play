@@ -6250,6 +6250,26 @@
       "strength": 10.0,
       "operationDifficulty": 5,
       "scoreExplanation": "三回合平均身材增量 7,344，期末战斗价值 7,406，每回合约 2 次关键操作。主要计入邪恶仪式叠加、溢出召唤与永久全场增益。",
+      "substitutions": [
+        {
+          "cardId": "BG30_129",
+          "options": [
+            {
+              "cardId": "BG30_124",
+              "notes": "五本先用雷鸣憎恶接溢出。增益集中在憎恶，拿到古墓捣蛋鬼后才能养全场。"
+            }
+          ]
+        },
+        {
+          "cardId": "BG34_694",
+          "options": [
+            {
+              "cardId": "BG25_010",
+              "notes": "没找到冬拥食尸鬼时，可以把仪式先叠给断手被遗忘者。它自带召唤，但少了惊扰墓穴。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_039",
         "BG30_124"
@@ -6280,9 +6300,29 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/goldrinn-the-great-wolf-2",
       "difficulty": 8,
-      "strength": 7.1,
+      "strength": 7.6,
       "operationDifficulty": 3,
       "scoreExplanation": "三回合平均身材增量 720，期末战斗价值 2,423，每回合约 0 次关键操作。主要计入戈德林永久光环、召唤空位与香蕉猛猿。",
+      "substitutions": [
+        {
+          "cardId": "BGS_018",
+          "options": [
+            {
+              "cardId": "BG34_Giant_362",
+              "notes": "第九回合拿到时空扭曲戈德林，可先靠双份祝福叠永久身材。普通戈德林每次亡语给的身材更高。"
+            }
+          ]
+        },
+        {
+          "cardId": "BG35_604",
+          "options": [
+            {
+              "cardId": "BG37_330",
+              "notes": "本局已施放很多法术时，可换成强大的尤尔查获得一只大猿猴。会少掉老鼠头目的多波召唤。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_322",
         "BG36_204"
@@ -6314,9 +6354,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/deck-87",
       "difficulty": 10,
-      "strength": 9.7,
+      "strength": 9.8,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 2,772，期末战斗价值 2,878，每回合约 2 次关键操作。主要计入新关键词触发的宝石与回合结束重复。",
+      "substitutions": [
+        {
+          "cardId": "BG37_Giant_401",
+          "options": [
+            {
+              "cardId": "BG31_301",
+              "notes": "商店未给时空扭曲机师时，用常规机师花 1 铸币指定萨满。一次只触发一个目标。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG26_160",
         "BG37_038"
@@ -6347,9 +6398,29 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/deck-86",
       "difficulty": 10,
-      "strength": 6.4,
+      "strength": 6.9,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 912，期末战斗价值 971，每回合约 4 次关键操作。主要计入龙牌重置、巨龙风暴叠加和回合结束触发。",
+      "substitutions": [
+        {
+          "cardId": "BG37_012",
+          "options": [
+            {
+              "cardId": "BG37_Giant_307",
+              "notes": "六回合若拿到时空扭曲暮光截击飞龙，既补龙也直接触发战吼。未拿到时用普通版提供重置用牌。"
+            }
+          ]
+        },
+        {
+          "cardId": "BG37_Giant_401",
+          "options": [
+            {
+              "cardId": "BG31_301",
+              "notes": "铸币要优先用于鳞甲龙君时，用常规机师花一枚铸币补一次关键回合结束。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG31_300",
         "BG24_003"
@@ -6379,9 +6450,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/reverber-drake",
       "difficulty": 9,
-      "strength": 4.0,
+      "strength": 4.9,
       "operationDifficulty": 3,
       "scoreExplanation": "三回合平均身材增量 468，期末战斗价值 517，每回合约 1 次关键操作。主要计入战吼倍增、回响咆哮和虚空幼龙。",
+      "substitutions": [
+        {
+          "cardId": "BG34_Giant_318",
+          "options": [
+            {
+              "cardId": "BG22_403",
+              "notes": "没刷到大时空版本时，用六本小瞎眼，把混响幼龙摆在它相邻一格。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_012"
       ],
@@ -6409,9 +6491,29 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
       "difficulty": 9,
-      "strength": 1.8,
+      "strength": 2.8,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 210，期末战斗价值 353，每回合约 2 次关键操作。主要计入鱼人法术成长、合唱鱼人复制与手牌召唤。",
+      "substitutions": [
+        {
+          "cardId": "BGS_020",
+          "options": [
+            {
+              "cardId": "BG31_149",
+              "notes": "缺过渡站场时留一星气泡枪手，先靠低费指向法术滚身材，等有闲钱再找五本发现。"
+            }
+          ]
+        },
+        {
+          "cardId": "BG26_354",
+          "options": [
+            {
+              "cardId": "BG34_142",
+              "notes": "六本合唱鱼人还没到手时，狂热变装鱼人可先用手牌最高攻击值和圣盾作战。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG29_300"
       ],
@@ -6441,9 +6543,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/deck-75",
       "difficulty": 7,
-      "strength": 2.6,
+      "strength": 3.4,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 90，期末战斗价值 598，每回合约 4 次关键操作。主要计入磁力成长、圣洁庇护和有限次数的补盾。",
+      "substitutions": [
+        {
+          "cardId": "BG37_182",
+          "options": [
+            {
+              "cardId": "BG37_Giant_172",
+              "notes": "碰到大时空泡泡机器人时可开场给相邻随从补盾。持续补盾将依赖偏折和后续召唤。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG_BOT_911",
         "BG31_177"
@@ -6476,9 +6589,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/batty-terrorguard",
       "difficulty": 9,
-      "strength": 7.7,
+      "strength": 8.0,
       "operationDifficulty": 9,
       "scoreExplanation": "三回合平均身材增量 1,118，期末战斗价值 1,172，每回合约 18 次关键操作。主要计入自伤提高酒馆身材、施法触发吞食。",
+      "substitutions": [
+        {
+          "cardId": "BG33_825",
+          "options": [
+            {
+              "cardId": "BG26_523",
+              "notes": "自伤次数稳定、但悬赏令不足时，可转提克迪奥斯增长恶魔，失去悬赏令双结算后要关注经济。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG26_174"
       ],
@@ -6507,9 +6631,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/tichondrius",
       "difficulty": 7,
-      "strength": 4.3,
+      "strength": 5.1,
       "operationDifficulty": 3,
       "scoreExplanation": "三回合平均身材增量 483，期末战斗价值 518，每回合约 3 次关键操作。主要计入受伤次数、回溯和提克迪奥斯成长。",
+      "substitutions": [
+        {
+          "cardId": "BG26_174",
+          "options": [
+            {
+              "cardId": "BG32_873",
+              "notes": "找到灰烬腐蚀者后可保留回溯并改为抬高当回合酒馆身材。灵魂回溯者更早入手。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG32_873"
       ],
@@ -6538,9 +6673,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/deck-89",
       "difficulty": 7,
-      "strength": 2.5,
+      "strength": 3.5,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 325，期末战斗价值 450，每回合约 1 次关键操作。主要计入软泥来源、每回合弃牌上限和递增身材。",
+      "substitutions": [
+        {
+          "cardId": "BG37_512",
+          "options": [
+            {
+              "cardId": "BG37_Giant_529",
+              "notes": "手牌里已有稳定弃牌来源时可选大时空祭神师，复制弃掉的软泥。换下后少一次复生。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_521"
       ],
@@ -6565,7 +6711,7 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/clan-trainer",
       "difficulty": 6,
-      "strength": 5.8,
+      "strength": 6.3,
       "operationDifficulty": 2,
       "scoreExplanation": "三回合平均身材增量 784，期末战斗价值 800，每回合约 2 次关键操作。主要计入双普通训练官按每回合最多两次发动。单金路线另外估算，按牌面 8/8 起算，三回合合计身材 432。已经有两张再点金时，每回合付 4 铸币可让目标合计变为 6 倍。",
       "timewarpIds": [
@@ -6594,9 +6740,20 @@
       "author": "战棋小酒馆",
       "sourceUrl": "https://niumadiruan.com/zh/comps",
       "difficulty": 8,
-      "strength": 3.6,
+      "strength": 4.6,
       "operationDifficulty": 2,
       "scoreExplanation": "三回合平均身材增量 378，期末战斗价值 543，每回合约 1 次关键操作。主要计入每种族一个目标和回合结束反复触发。",
+      "substitutions": [
+        {
+          "cardId": "BG37_Giant_401",
+          "options": [
+            {
+              "cardId": "BG31_301",
+              "notes": "大时空没给机师时，用常规机师补多面乐师的触发，每回合只花一枚铸币。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG31_149"
       ],
@@ -6623,7 +6780,7 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
       "difficulty": 7,
-      "strength": 3.5,
+      "strength": 4.5,
       "operationDifficulty": 3,
       "scoreExplanation": "三回合平均身材增量 408，期末战斗价值 505，每回合约 4 次关键操作。主要计入购买低费牌、回合铸币上限与法术额外触发。",
       "transitionCardIds": [
@@ -6654,7 +6811,7 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
       "difficulty": 8,
-      "strength": 8.2,
+      "strength": 8.6,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 1,260，期末战斗价值 1,304，每回合约 2 次关键操作。主要计入额外关键词、群体增益与元素回合结束效果。",
       "transitionCardIds": [
@@ -6685,9 +6842,29 @@
       "author": "战棋小酒馆",
       "sourceUrl": "https://niumadiruan.com/zh/comps",
       "difficulty": 9,
-      "strength": 7.9,
+      "strength": 8.2,
       "operationDifficulty": 9,
       "scoreExplanation": "三回合平均身材增量 1,144，期末战斗价值 1,232，每回合约 18 次关键操作。主要计入低星随从买卖、补牌、园丁产出与画家收益。",
+      "substitutions": [
+        {
+          "cardId": "BG26_354",
+          "options": [
+            {
+              "cardId": "BG_LOE_077",
+              "notes": "店里常见战吼鱼人时可留铜须多拿战吼收益，合唱鱼人适合已有大手牌身材。"
+            }
+          ]
+        },
+        {
+          "cardId": "BG31_149",
+          "options": [
+            {
+              "cardId": "BG34_Giant_072",
+              "notes": "小型时空拿到弹跳鱼时，优先卖二星随从补一星周转牌。依赖商店持续来二星牌。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG22_202",
         "BG29_300"
@@ -6721,9 +6898,24 @@
       "author": "战棋小酒馆",
       "sourceUrl": "https://niumadiruan.com/zh/comps/wang-ling-yi-chu",
       "difficulty": 7,
-      "strength": 9.0,
+      "strength": 9.3,
       "operationDifficulty": 5,
       "scoreExplanation": "三回合平均身材增量 1,824，期末战斗价值 1,871，每回合约 2 次关键操作。主要计入憎恶的正常召唤和满场溢出分别结算。",
+      "substitutions": [
+        {
+          "cardId": "BG30_124",
+          "options": [
+            {
+              "cardId": "BG37_039",
+              "notes": "五本前可用萨隆邪铁巨怪吃溢出，先养当前生命值最高的随从。"
+            },
+            {
+              "cardId": "BG30_129",
+              "notes": "上六本后可换古墓捣蛋鬼，溢出后的收益分给全场。若憎恶已经很大，可先找空位同场过渡。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_039",
         "BG28_309"
@@ -6755,9 +6947,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
       "difficulty": 6,
-      "strength": 2.3,
+      "strength": 3.3,
       "operationDifficulty": 3,
       "scoreExplanation": "三回合平均身材增量 230，期末战斗价值 473，每回合约 0 次关键操作。主要计入真实死亡、亡语与使命分别贡献永久攻击。",
+      "substitutions": [
+        {
+          "cardId": "BG28_309",
+          "options": [
+            {
+              "cardId": "BG37_Giant_822",
+              "notes": "大时空拿到梦魇后，可改用它的亡语制造额外召唤体。要预留空位让梦魇实际登场。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG25_011"
       ],
@@ -6788,7 +6991,7 @@
       "author": "战棋小酒馆",
       "sourceUrl": "https://niumadiruan.com/zh/comps",
       "difficulty": 9,
-      "strength": 8.5,
+      "strength": 8.8,
       "operationDifficulty": 9,
       "scoreExplanation": "三回合平均身材增量 1,403，期末战斗价值 1,628，每回合约 18 次关键操作。主要计入买入悬赏令、回收铸币和回收随从后继续循环。",
       "transitionCardIds": [
@@ -6821,9 +7024,20 @@
       "author": "战棋小酒馆",
       "sourceUrl": "https://niumadiruan.com/zh/comps/long-shou-su-huo-zhu-huan-mo-shi",
       "difficulty": 9,
-      "strength": 7.1,
+      "strength": 7.5,
       "operationDifficulty": 10,
       "scoreExplanation": "三回合平均身材增量 998，期末战斗价值 1,076，每回合约 18 次关键操作。主要计入悬赏令倒转、火铸开场和诗心龙保留。",
+      "substitutions": [
+        {
+          "cardId": "BG29_813",
+          "options": [
+            {
+              "cardId": "BG34_Giant_314",
+              "notes": "大时空遇到诗心龙可省去相邻限制，让额外火铸和后排龙都保留战斗身材。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_232"
       ],
@@ -6856,7 +7070,7 @@
       "author": "酒馆战棋速查",
       "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
       "difficulty": 8,
-      "strength": 5.4,
+      "strength": 6.1,
       "operationDifficulty": 9,
       "scoreExplanation": "三回合平均身材增量 566，期末战斗价值 900，每回合约 18 次关键操作。主要计入悬赏令倒转、纺织工永久加攻和召唤继承。",
       "transitionCardIds": [
@@ -6891,9 +7105,20 @@
       "author": "酒馆连线",
       "sourceUrl": "https://tavern-link.pages.dev/",
       "difficulty": 6,
-      "strength": 4.1,
+      "strength": 5.0,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 392，期末战斗价值 708，每回合约 3 次关键操作。主要计入磁力获得、废铁枪骑士和失去圣盾的增益。",
+      "substitutions": [
+        {
+          "cardId": "BG29_503",
+          "options": [
+            {
+              "cardId": "BG37_Giant_533",
+              "notes": "大时空可用两铸币发动寻找三张磁力机，适合已有枪骑士、缺磁力供应时。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG31_177",
         "BG_BOT_911"
@@ -6923,9 +7148,20 @@
       "author": "战棋小酒馆",
       "sourceUrl": "https://niumadiruan.com/zh/comps",
       "difficulty": 9,
-      "strength": 5.2,
+      "strength": 5.9,
       "operationDifficulty": 2,
       "scoreExplanation": "三回合平均身材增量 648，期末战斗价值 704，每回合约 1 次关键操作。主要计入回合结束翻倍、额外发动和两只幼龙各自提升。",
+      "substitutions": [
+        {
+          "cardId": "BG37_Giant_401",
+          "options": [
+            {
+              "cardId": "BG31_301",
+              "notes": "未拿到大时空机师时，常规机师可单点成长更快的幼龙，发动只花一铸币。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_012",
         "BG31_300"
@@ -6954,9 +7190,20 @@
       "author": "BattleBytes",
       "sourceUrl": "https://www.battlebytes.net/comps/",
       "difficulty": 8,
-      "strength": 1.3,
+      "strength": 2.0,
       "operationDifficulty": 6,
       "scoreExplanation": "三回合平均身材增量 120，期末战斗价值 168，每回合约 8 次关键操作。主要计入法术养酒馆、元素买卖与无羁雷暴吸收。",
+      "substitutions": [
+        {
+          "cardId": "BG37_016",
+          "options": [
+            {
+              "cardId": "BG37_013",
+              "notes": "缺即时法术周转时，卖雷霆骑士可拿到四张元素祈咒。做完循环后再补稳定来源。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BGS_123",
         "BG37_013"
@@ -6989,9 +7236,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/bloodfin-scholar",
       "difficulty": 9,
-      "strength": 8.8,
+      "strength": 9.1,
       "operationDifficulty": 4,
       "scoreExplanation": "三回合平均身材增量 1,800，期末战斗价值 1,853，每回合约 2 次关键操作。主要计入滑滑逐次叠法术、血鳍智者重复复制。",
+      "substitutions": [
+        {
+          "cardId": "BG31_301",
+          "options": [
+            {
+              "cardId": "BG37_Giant_401",
+              "notes": "能提前留够三枚铸币时，大时空机师可一起触发邪火咒龙和血鳍智者。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG32_860"
       ],
@@ -7021,7 +7279,7 @@
       "author": "幻林",
       "sourceUrl": "https://www.bilibili.com/video/BV1pykazDEAp",
       "difficulty": 10,
-      "strength": 3.1,
+      "strength": 4.1,
       "operationDifficulty": 9,
       "scoreExplanation": "三回合平均身材增量 401，期末战斗价值 465，每回合约 18 次关键操作。主要计入悬赏令补钱和每花五枚铸币结算一次宝石。",
       "transitionCardIds": [
@@ -7052,9 +7310,20 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
       "difficulty": 8,
-      "strength": 1.9,
+      "strength": 2.8,
       "operationDifficulty": 6,
       "scoreExplanation": "三回合平均身材增量 270，期末战斗价值 319，每回合约 8 次关键操作。主要计入铜须使战吼触发两次，每次触发都使卡雷养龙。",
+      "substitutions": [
+        {
+          "cardId": "BG24_003",
+          "options": [
+            {
+              "cardId": "BG31_300",
+              "notes": "仅四本或战吼出牌率很高时，可先用混响幼龙当低费触发。虚空幼龙提供每回合稳定成长。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG31_300",
         "BG37_012"
@@ -7086,9 +7355,29 @@
       "author": "Battlegrounds Lab",
       "sourceUrl": "https://bg-lab.jp/en/decks/catacomb-crasher-2",
       "difficulty": 10,
-      "strength": 9.3,
+      "strength": 9.4,
       "operationDifficulty": 5,
       "scoreExplanation": "三回合平均身材增量 2,160，期末战斗价值 2,223，每回合约 2 次关键操作。主要计入铜须双战吼、小瞎眼补仪式、法术或回合结束翻倍及召唤溢出。",
+      "substitutions": [
+        {
+          "cardId": "BG35_883",
+          "options": [
+            {
+              "cardId": "BG26_ICC_901",
+              "notes": "巴琳达还没到手时，达卡莱可以用双回合结束补仪式。手里要留出格子。"
+            }
+          ]
+        },
+        {
+          "cardId": "BG22_403",
+          "options": [
+            {
+              "cardId": "BG34_Giant_318",
+              "notes": "大时空小瞎眼可以触发全场战吼，让巡逻石像鬼自由选择站位。"
+            }
+          ]
+        }
+      ],
       "transitionCardIds": [
         "BG37_039",
         "BG37_871"
@@ -7098,6 +7387,395 @@
       ],
       "timewarpIds": [
         "BG34_HeroPowerSpell_009",
+        "BG34_Giant_318"
+      ]
+    },
+    {
+      "id": "078",
+      "name": "机械 · 星元自动机复生",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "cardIds": [
+        "BG_TTN_401",
+        "BG_TTN_401",
+        "BG37_018",
+        "BG32_172",
+        "BG25_354"
+      ],
+      "notes": "早拿星元自动机就可以开始积累召唤次数。让自动装配机亡语和原型构筑机补新的自动机，提图斯重复装配机的亡语。保留可腾出空位的前排，后续用义肢假手给自动机加复生。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://www.battlebytes.net/comps/",
+      "difficulty": 5,
+      "strength": 2.0,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 90，期末战斗价值 256，每回合约 0 次关键操作。主要计入亡语补星元自动机、召唤空位和永久召唤次数。",
+      "transitionCardIds": [
+        "BG_DEEP_015",
+        "BG31_177"
+      ],
+      "spellIds": [
+        "BG28_518"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_302",
+        "BG37_Giant_533"
+      ]
+    },
+    {
+      "id": "079",
+      "name": "龙 · 泰蕾苟萨战斗法术",
+      "tribeIds": [
+        "dragon"
+      ],
+      "cardIds": [
+        "BG21_015",
+        "BG29_813",
+        "BG36_245",
+        "BG32_821"
+      ],
+      "notes": "四本拿到符文奥术师后，让执念诗心龙挨着要留下的龙。奥术师在开战时施放两次闪亮的戒指，泰蕾苟萨自己就能保留加成，其他龙需要诗心龙相邻。邪火咒龙到位后再提高法术成长。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://www.battlebytes.net/comps/",
+      "difficulty": 6,
+      "strength": 1.4,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 72，期末战斗价值 158，每回合约 0 次关键操作。主要计入奥术师开场法术、邪火法强和可保留属性的具体站位。",
+      "transitionCardIds": [
+        "BG31_300"
+      ],
+      "spellIds": [
+        "BG28_168"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_314",
+        "BG34_Giant_066"
+      ]
+    },
+    {
+      "id": "080",
+      "name": "野兽 · 枭兽法术养群",
+      "tribeIds": [
+        "beast"
+      ],
+      "cardIds": [
+        "BG37_328",
+        "BG37_330",
+        "BG37_326",
+        "BG26_802",
+        "BG35_883",
+        "BG25_354"
+      ],
+      "notes": "飞猴在战斗后补香蕉，前期用年轻的穆克拉补手牌。把指向法术给年迈的枭兽，巴琳达重复施放后全体野兽获得永久属性。强大的尤尔查会随本局施法数提高召唤身材，让香蕉猛猿放大猿猴的攻击。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 8,
+      "strength": 4.4,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 360，期末战斗价值 543，每回合约 3 次关键操作。主要计入飞猴的法术供应、双倍结算和野兽永久增益。",
+      "transitionCardIds": [
+        "BG37_325",
+        "BG37_322"
+      ],
+      "spellIds": [
+        "BG28_897",
+        "BG37_320"
+      ],
+      "timewarpIds": [
+        "BG34_PreMadeChamp_004",
+        "BG37_Giant_303"
+      ]
+    },
+    {
+      "id": "081",
+      "name": "野猪人 · 亡语宝石铺场",
+      "tribeIds": [
+        "quilboar",
+        "beast"
+      ],
+      "cardIds": [
+        "BG26_867",
+        "BGS_078",
+        "BG25_354",
+        "BG28_583",
+        "BG33_885"
+      ],
+      "notes": "让三只小野猪站在其他亡语随从左侧，给鹦鹉和提图斯反复触发。宝石打到地卜大师鲁古格时会再给另一张友方牌。前期先拿攻击或生命宝石增益，进击后补鲜血精研者。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 7,
+      "strength": 4.1,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 30，期末战斗价值 1,174，每回合约 1 次关键操作。主要计入战斗中可触发的亡语、宝石培养和鲁古格额外传递。",
+      "transitionCardIds": [
+        "BG26_160",
+        "BG26_159"
+      ],
+      "spellIds": [
+        "BG28_698"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_608",
+        "BG34_Giant_370"
+      ]
+    },
+    {
+      "id": "082",
+      "name": "元素 · 裂地亡语",
+      "tribeIds": [
+        "elemental",
+        "beast"
+      ],
+      "cardIds": [
+        "BG37_014",
+        "BGS_078",
+        "BG25_354",
+        "BGS_121",
+        "BG37_016"
+      ],
+      "notes": "打元素提高裂地元素的亡语身材。把裂地元素摆成最左的有效亡语，让鹦鹉在它还活着时触发，提图斯再加一次。温和的灯神和热火舞者分别供元素与祈咒，手动找得到补牌时留一格周转。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 8,
+      "strength": 2.0,
+      "operationDifficulty": 5,
+      "scoreExplanation": "三回合平均身材增量 24，期末战斗价值 375，每回合约 6 次关键操作。主要计入成功轮换的元素数量、裂地亡语和提图斯复制。",
+      "transitionCardIds": [
+        "BGS_123",
+        "BG37_015"
+      ],
+      "spellIds": [
+        "BG37_894",
+        "BG37_892"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_835",
+        "BG34_Giant_370"
+      ]
+    },
+    {
+      "id": "083",
+      "name": "鱼人 · 裁脍手牌循环",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG26_354",
+        "BG27_556",
+        "BG_LOE_077",
+        "BGS_020",
+        "BG37_864"
+      ],
+      "notes": "把裁脍鱼人留在手牌，用塔德和蛮鱼斥候维持鱼人出牌频率。铜须让蛮鱼斥候和豪壮的新兵战吼各执行两次。合唱鱼人进战斗复制手牌身材，凶饿的觅食者再等空位拉出最大的鱼人。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://bg-lab.jp/en/patches/37.2/decks",
+      "difficulty": 8,
+      "strength": 2.1,
+      "operationDifficulty": 7,
+      "scoreExplanation": "三回合平均身材增量 0，期末战斗价值 494，每回合约 11 次关键操作。主要计入鱼人周转、手牌永久养成及两种手牌兑现方式。",
+      "transitionCardIds": [
+        "BG22_202",
+        "BG26_137"
+      ],
+      "spellIds": [
+        "BG28_518",
+        "BG28_601"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_321",
+        "BG34_PreMadeChamp_049"
+      ]
+    },
+    {
+      "id": "084",
+      "name": "畸变怪 · 孢林养神明",
+      "tribeIds": [
+        "aberration"
+      ],
+      "cardIds": [
+        "BG37_050",
+        "BG37_051",
+        "BG37_054",
+        "BG25_354",
+        "BG36_113"
+      ],
+      "notes": "先用孢林卵怪和复生的飘荡祭品累计频率。孢林感染者和提图斯制造额外触手，让迸裂眼柄与复仇的布道者养神明。排位时让负责出触手的随从先倒，给召唤腾位置。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 5,
+      "strength": 1.2,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 0，期末战斗价值 178，每回合约 0 次关键操作。主要计入召唤空位、实际死亡和神明在代表性战斗的属性。",
+      "transitionCardIds": [
+        "BG36_116",
+        "BG37_512"
+      ],
+      "spellIds": [
+        "BG28_882"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_521",
+        "BG37_Giant_534"
+      ]
+    },
+    {
+      "id": "085",
+      "name": "机械 · 拳手磁力经济",
+      "tribeIds": [
+        "mechanical"
+      ],
+      "cardIds": [
+        "BG26_149",
+        "BG26_147",
+        "BG29_503",
+        "BG26_148",
+        "BG26_ICC_901"
+      ],
+      "notes": "把手风琴机器人等磁力牌吸到另一只机械上，极性 B-Box 拳手会获得同一张磁力。前期用废铁残械发现磁力，并靠报废废铁回收机续上资源。吸附催眠机器人后，达卡莱可重复结算其回合结束加血。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://www.battlebytes.net/comps/",
+      "difficulty": 9,
+      "strength": 2.0,
+      "operationDifficulty": 5,
+      "scoreExplanation": "三回合平均身材增量 120，期末战斗价值 195，每回合约 5 次关键操作。主要计入每回合可买磁力、拳手复制和重复的结束回合收益。",
+      "transitionCardIds": [
+        "BG26_146",
+        "BG31_177"
+      ],
+      "spellIds": [
+        "BG28_827"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_533",
+        "BG37_Giant_532"
+      ]
+    },
+    {
+      "id": "086",
+      "name": "恶魔 · 定向施法养酒馆",
+      "tribeIds": [
+        "demon"
+      ],
+      "cardIds": [
+        "BG36_762",
+        "BG31_871",
+        "BG35_883",
+        "BG32_891"
+      ],
+      "notes": "定向法术先给恶魔干扰者叠酒馆身材，巴琳达让一次施法执行两次。狂蝠随后让友方恶魔吞掉酒馆中的大随从。影舞者负责补富足之杖，理性癫狂可给优先培养的恶魔多吃两张并拿额外关键词。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 8,
+      "strength": 3.3,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 318，期末战斗价值 358，每回合约 2 次关键操作。主要计入每次定向施法的永久酒馆成长和狂蝠吞食。",
+      "transitionCardIds": [
+        "BG35_150",
+        "BG36_731"
+      ],
+      "spellIds": [
+        "BG36_880",
+        "BG28_886",
+        "BG28_897"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_231",
+        "BG37_Giant_503"
+      ]
+    },
+    {
+      "id": "087",
+      "name": "海盗 · 钩牙发现",
+      "tribeIds": [
+        "pirate"
+      ],
+      "cardIds": [
+        "BG36_344",
+        "BG37_Giant_232",
+        "BG26_817",
+        "BG37_231",
+        "BG26_810"
+      ],
+      "notes": "第九回合用时空扭曲投递员发现四本的金色牌，再打出它提高钩牙以后每次发现的群体增益。留周转位并用银行职员省下操作开支。刀剑收藏家负责把涨起来的攻势分到相邻目标。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://niumadiruan.com/zh/comps",
+      "difficulty": 8,
+      "strength": 2.3,
+      "operationDifficulty": 4,
+      "scoreExplanation": "三回合平均身材增量 168，期末战斗价值 244，每回合约 4 次关键操作。主要计入发现费用、金色随从出牌和钩牙增益。",
+      "transitionCardIds": [
+        "BG37_232",
+        "BG33_822"
+      ],
+      "spellIds": [
+        "BG34_330",
+        "BG28_830"
+      ],
+      "timewarpIds": [
+        "BG34_Treasure_955"
+      ]
+    },
+    {
+      "id": "088",
+      "name": "野猪人 · 走私商双结算",
+      "tribeIds": [
+        "quilboar",
+        "murloc"
+      ],
+      "cardIds": [
+        "BG37_Giant_812",
+        "BG22_403",
+        "BG_LOE_077",
+        "BG33_885",
+        "BG28_583"
+      ],
+      "notes": "大时空先抓宝石走私商，铜须倍增首次战吼和小瞎眼每回合重放的战吼。把走私商放在小瞎眼相邻位，完成战吼后还可零费发动。留鲜血精研者养宝石，用鲁古格再传一颗。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 10,
+      "strength": 6.8,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 900，期末战斗价值 974，每回合约 1 次关键操作。主要计入走私商零费发动与回合结束战吼及鲁古格结算。",
+      "transitionCardIds": [
+        "BG26_160",
+        "BG20_101"
+      ],
+      "spellIds": [
+        "BG28_698"
+      ],
+      "timewarpIds": [
+        "BG34_Giant_318",
+        "BG37_Giant_889"
+      ]
+    },
+    {
+      "id": "089",
+      "name": "鱼人 · 黑客关键词战吼",
+      "tribeIds": [
+        "murloc"
+      ],
+      "cardIds": [
+        "BG31_148",
+        "BG22_403",
+        "BG_LOE_077",
+        "BG26_ICC_901",
+        "BG37_312"
+      ],
+      "notes": "先让气泡枪手站场收集关键词，神殿守卫补暂时缺的关键词。小瞎眼相邻位放黑客鱼人，铜须和达卡莱分别加倍战吼与回合结束次数。保留不同关键词的随从，黑客每少一种就少一轮增益。",
+      "author": "酒馆战棋速查",
+      "sourceUrl": "https://hs.blizzard.cn/news/24316976/",
+      "difficulty": 9,
+      "strength": 8.4,
+      "operationDifficulty": 3,
+      "scoreExplanation": "三回合平均身材增量 1,200，期末战斗价值 1,241，每回合约 1 次关键操作。主要计入可见关键词、铜须与达卡莱触发和非黑客受益对象。",
+      "transitionCardIds": [
+        "BG31_149"
+      ],
+      "spellIds": [
+        "BG32_337"
+      ],
+      "timewarpIds": [
+        "BG37_Giant_889",
         "BG34_Giant_318"
       ]
     }

@@ -12,6 +12,7 @@
 }
 .deck-page-heading h2 { font-size: 21px; }
 .deck-page-heading h2 svg, .deck-panel-heading h3 svg { color: var(--accent); flex-shrink: 0; }
+.deck-heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .deck-panel-heading h3 { font-size: 15px; }
 .deck-panel-heading > span {
   flex: none;
@@ -28,6 +29,21 @@
 }
 .deck-muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
 .deck-storage-error { color: #f2aca4; font-size: 13px; }
+.deck-copy-dialog { width: min(100% - 24px, 420px); }
+.deck-copy-form { display: grid; gap: 12px; }
+.deck-copy-form .deck-actions { justify-content: flex-end; }
+.deck-editor-title { display: flex; min-width: 0; align-items: center; gap: 7px; }
+.deck-editor-title h3 { flex: none; }
+.deck-current-id {
+  display: flex; align-items: center; gap: 5px; min-width: 0;
+  color: var(--muted); font-size: 11px; white-space: nowrap;
+}
+.deck-current-id code { min-width: 0; overflow: hidden; text-overflow: ellipsis; user-select: all; }
+.deck-copy-id {
+  display: grid; flex: none; place-items: center; min-width: 24px; min-height: 24px; padding: 2px;
+  border: 1px solid var(--line-strong); border-radius: 5px; background: var(--raised); color: var(--accent);
+}
+.deck-copy-id:hover { border-color: var(--accent); }
 .saved-decks, .deck-settings { display: grid; gap: 12px; }
 .saved-deck-list, .deck-catalogue-list, .deck-selected-list { margin: 0; padding: 0; list-style: none; }
 .saved-deck-list {
@@ -93,7 +109,7 @@
 }
 .deck-scores legend { margin-bottom: 8px; padding: 0; font-size: 13px; }
 .deck-scores legend small { color: var(--muted); font-size: 12px; }
-.deck-field input, .deck-field textarea, .deck-search {
+.deck-field input, .deck-field select, .deck-field textarea, .deck-search {
   width: 100%;
   min-width: 0;
   min-height: 40px;
@@ -117,8 +133,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 5px;
 }
-.deck-filter { position: relative; min-width: 0; }
-.deck-filter-trigger, .deck-clear-filters {
+.multi-select { position: relative; min-width: 0; }
+.multi-select-trigger, .deck-clear-filters {
   display: flex;
   align-items: center;
   min-width: 0;
@@ -129,14 +145,14 @@
   color: var(--text);
   background: #29241d;
 }
-.deck-filter-trigger { width: 100%; gap: 4px; white-space: nowrap; font-size: 13px; }
-.deck-filter-trigger svg { flex: none; margin-inline-start: auto; color: var(--muted); }
-.deck-filter-trigger:hover, .deck-filter-trigger[aria-expanded='true'], .deck-filter-trigger[data-selected] {
+.multi-select-trigger { width: 100%; gap: 4px; white-space: nowrap; font-size: 13px; }
+.multi-select-trigger svg { flex: none; margin-inline-start: auto; color: var(--muted); }
+.multi-select-trigger:hover, .multi-select-trigger[aria-expanded='true'], .multi-select-trigger[data-selected] {
   border-color: #946f44;
   background: #3a2c1f;
 }
-.deck-filter-trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
-.deck-filter-count {
+.multi-select-trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
+.multi-select-count {
   padding: 0 3px;
   border-radius: 4px;
   color: var(--accent);
@@ -144,7 +160,7 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
-.deck-filter-description {
+.multi-select-description {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -155,7 +171,7 @@
 .deck-clear-filters[aria-disabled='false'] { color: var(--accent); }
 .deck-clear-filters[aria-disabled='false']:hover { border-color: #946f44; background: #3a2c1f; }
 .deck-clear-filters[aria-disabled='true'] { opacity: .48; cursor: default; }
-.deck-filter-options {
+.multi-select-options {
   position: absolute;
   z-index: 4;
   inset-block-start: calc(100% + 5px);
@@ -169,8 +185,8 @@
   background: #29241d;
   box-shadow: 0 8px 24px #15120ebf;
 }
-.deck-filter:nth-child(3) .deck-filter-options { inset-inline: auto 0; }
-.deck-filter-option {
+.multi-select:nth-child(3) .multi-select-options { inset-inline: auto 0; }
+.multi-select-option {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -182,8 +198,8 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.deck-filter-option:hover, .deck-filter-option:focus-within, .deck-filter-option:has(input:checked) { background: #3a2c1f; }
-.deck-filter-option input { flex: none; margin: 0; accent-color: var(--accent); }
+.multi-select-option:hover, .multi-select-option:focus-within, .multi-select-option:has(input:checked) { background: #3a2c1f; }
+.multi-select-option input { flex: none; margin: 0; accent-color: var(--accent); }
 .deck-catalogue-list {
   max-height: 380px;
   overflow-y: auto;
@@ -217,6 +233,15 @@
 .deck-sections { min-width: 0; }
 .deck-slot-group h4 { display: flex; gap: 6px; align-items: baseline; }
 .deck-slot-group h4 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.deck-substitutions { display: grid; gap: 8px; }
+.deck-substitutions h4 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--accent); }
+.deck-substitution-group { padding: 8px; border: 1px solid var(--line); border-radius: 7px; }
+.deck-substitution-group h5 { margin: 0 0 3px; font-size: 12px; color: var(--muted); }
+.deck-substitution-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px; padding-block: 4px; }
+.deck-substitution-card { font-size: 13px; }
+.deck-substitution-card .deck-card-art { width: 30px; height: 30px; }
+.deck-substitution-note { grid-column: 1 / -1; }
+.deck-substitution-note input { min-height: 32px; padding-block: 4px; }
 .deck-slot-group .deck-slots[data-core] {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: clamp(3px, .7vw, 7px);
@@ -290,9 +315,10 @@
   .deck-slot-control { inset-inline-end: 1px; }
 }
 @media (max-width: 400px) {
-  .deck-filter-trigger { gap: 2px; padding-inline: 4px; font-size: 12px; }
-  .deck-filter-trigger svg { width: 10px; }
-  .deck-filter-count { padding-inline: 2px; font-size: 10px; }
+  .deck-heading-actions .button { padding-inline: 7px; }
+  .multi-select-trigger { gap: 2px; padding-inline: 4px; font-size: 12px; }
+  .multi-select-trigger svg { width: 10px; }
+  .multi-select-count { padding-inline: 2px; font-size: 10px; }
   .deck-slots[data-core] .tile-caption { padding-inline: 2px; }
   .deck-slots[data-core] .tile-caption .card-name { font-size: 9px; }
   .deck-slots[data-core] .tier { gap: 1px; inset-inline-start: 1px; inset-block-start: 1px; padding-inline: 2px; }

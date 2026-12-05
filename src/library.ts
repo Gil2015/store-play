@@ -18,6 +18,11 @@ export interface Card {
   cost?: number;
 }
 
+export interface LineupSubstitution {
+  cardId: string;
+  options: { cardId: string; notes: string }[];
+}
+
 export interface Lineup {
   id: string;
   name: string;
@@ -27,6 +32,7 @@ export interface Lineup {
   spellIds?: string[];
   timewarpIds?: string[];
   requiredTimewarpIds?: string[];
+  substitutions?: LineupSubstitution[];
   strength?: number;
   difficulty?: number;
   operationDifficulty?: number;
@@ -212,6 +218,21 @@ export function parseDataset(json: string): Dataset {
     const optionalCards = (refs: unknown, label: string) => refs === undefined
       ? undefined
       : readReferences(refs, `「${name}」的${label}`, knownCards);
+    const substitutions = lineup.substitutions === undefined ? undefined : readList(lineup.substitutions, `「${name}」的平替`, (item) => {
+      const substitution = readObject(item, `「${name}」的平替`);
+      const cardId = readId(substitution.cardId, '平替对应的核心牌 ID');
+      if (!lineupCards.includes(cardId)) throw new Error(`「${name}」的平替引用了非核心牌「${cardId}」。`);
+      const options = readList(substitution.options, `「${cardId}」的平替选项`, (item) => {
+        const option = readObject(item, '平替选项');
+        const id = readId(option.cardId, '平替牌 ID');
+        if (!knownCards.has(id) || id === cardId) throw new Error(`「${cardId}」的平替牌「${id}」无效。`);
+        return { cardId: id, notes: readText(option.notes, '平替说明') };
+      });
+      if (!options.length) throw new Error(`「${cardId}」至少需要一个平替选项。`);
+      checkDistinct(options.map(option => option.cardId), `「${cardId}」的平替选项`);
+      return { cardId, options };
+    });
+    if (substitutions) checkDistinct(substitutions.map(({ cardId }) => cardId), `「${name}」的平替`);
     return {
       id,
       name,
@@ -221,6 +242,7 @@ export function parseDataset(json: string): Dataset {
       spellIds: optionalCards(lineup.spellIds, '酒馆法术'),
       timewarpIds: optionalCards(lineup.timewarpIds, '时空扭曲选项'),
       requiredTimewarpIds: optionalCards(lineup.requiredTimewarpIds, '必需时空扭曲选项'),
+      substitutions,
       strength: readOptionalScore(lineup.strength, `「${name}」的模型强度`),
       difficulty: readOptionalScore(lineup.difficulty, `「${name}」的成型难度`),
       operationDifficulty: readOptionalScore(lineup.operationDifficulty, `「${name}」的操作难度`),
@@ -248,6 +270,16 @@ export function isCardAvailable(card: Card, lobby: ReadonlySet<string>): boolean
 
 export function requiredCardIds(lineup: Lineup): readonly string[] {
   return lineup.requiredTimewarpIds?.length ? [...lineup.cardIds, ...lineup.requiredTimewarpIds] : lineup.cardIds;
+}
+
+export function substitutionCardIds(lineup: Lineup): string[] {
+  return [...new Set(lineup.substitutions?.flatMap(entry => entry.options.map(option => option.cardId)))];
+}
+
+export function frequencyCardIds(lineup: Lineup, includeSupportingCards: boolean): readonly string[] {
+  const required = requiredCardIds(lineup);
+  if (!includeSupportingCards) return required;
+  return [...required, ...(lineup.transitionCardIds ?? []), ...substitutionCardIds(lineup)];
 }
 
 export const NEUTRAL_FILTER = 'neutral';
@@ -285,7 +317,7 @@ export function findRelatedLineups(dataset: Dataset, lobby: ReadonlySet<string>)
     const required = requiredCardIds(lineup);
     const lineupCards = required.map((id) => cardsById.get(id)).filter((card) => card !== undefined);
     const missingCount = required.length - lineupCards.filter((card) => isCardAvailable(card, lobby)).length;
-    if (missingCount === 0 || missingCount > 3) continue;
+    if (missingCount === 0 || missingCount > 2) continue;
 
     const matchesPrintedTribe = lineupCards.some((card) => card.tribeIds !== 'all' && card.tribeIds.some(matchesTribe));
     if (!matchesPrintedTribe && lineupCards.some((card) => card.tribeIds === 'all')) continue;
@@ -308,17 +340,32 @@ export function compareLineups(left: Lineup, right: Lineup, sort: LineupSort): n
   return byId;
 }
 
-export function countCards(dataset: Dataset, lineups: readonly Lineup[], sort: CardSort = 'frequency'): { card: Card; count: number }[] {
-  const counts = new Map<string, number>();
-  for (const lineup of lineups) {
-    for (const cardId of new Set(requiredCardIds(lineup))) {
-      counts.set(cardId, (counts.get(cardId) ?? 0) + 1);
+export function countCards(
+  dataset: Dataset, lineups: readonly Lineup[], sort: CardSort = 'frequency',
+  includeSupportingCards = false, relatedLineups: readonly Lineup[] = [],
+): { card: Card; count: number; total: number }[] {
+  const frequencies = new Map<string, { count: number; total: number }>();
+  const countedLineups = new Set<string>();
+
+  function countLineups(entries: readonly Lineup[], recommended: boolean) {
+    for (const lineup of entries) {
+      if (countedLineups.has(lineup.id)) continue;
+      countedLineups.add(lineup.id);
+      for (const cardId of new Set(frequencyCardIds(lineup, includeSupportingCards))) {
+        const frequency = frequencies.get(cardId) ?? { count: 0, total: 0 };
+        if (recommended) frequency.count++;
+        frequency.total++;
+        frequencies.set(cardId, frequency);
+      }
     }
   }
 
+  countLineups(lineups, true);
+  countLineups(relatedLineups, false);
+
   const entries = dataset.cards.flatMap((card) => {
-    const count = counts.get(card.id);
-    return count === undefined ? [] : [{ card, count }];
+    const frequency = frequencies.get(card.id);
+    return frequency ? [{ card, ...frequency }] : [];
   });
 
   const byFrequency = (left: (typeof entries)[number], right: (typeof entries)[number]) => right.count - left.count;

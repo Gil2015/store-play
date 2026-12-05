@@ -1,8 +1,9 @@
-import { ChevronDown, Download, GripVertical, Layers3, LibraryBig, Plus, RotateCcw, Search, Trash2, Upload, X } from 'lucide-react'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { ArrowLeftRight, Copy, Download, GripVertical, Layers3, LibraryBig, Plus, RotateCcw, Search, Trash2, Upload, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent, PointerEvent, ReactNode } from 'react'
 import { CardTile } from './CardTile'
-import { deckCardCount, deckCardGroups, deckScoreFields, emptyDeck, MAX_CORE_CARDS, moveDeckSlot, replaceDeckSlot } from './customDecks'
+import { MultiSelect } from './MultiSelect'
+import { deckCardCount, deckCardGroups, deckScoreFields, emptyDeck, MAX_CORE_CARDS, moveDeckSlot, replaceDeckSlot, setDeckSubstitution } from './customDecks'
 import type { CustomDeck, CustomDeckStore, DeckCardGroup, DeckDraft, DeckScore } from './customDecks'
 import { timewarpRound } from './library'
 import type { Card, Tribe } from './library'
@@ -11,9 +12,9 @@ import './decks.css'
 type Status = { text: string; error?: boolean }
 type ScoreInputs = Partial<Record<DeckScore, string>>
 type DeckGroup = typeof deckCardGroups[number]
+type CatalogueGroup = DeckCardGroup | 'substitutions'
 type FilterKey = 'tier' | 'kind' | 'tribe'
 type CatalogueFilters = Record<FilterKey, string[]>
-type FilterOption = { id: string; label: string }
 
 const PAGE_SIZE = 24
 const TIER_OPTIONS = [
@@ -26,10 +27,10 @@ const CARD_KINDS = [
 ] as const
 const EMPTY_FILTERS: CatalogueFilters = { tier: [], kind: [], tribe: [] }
 
-function scoreInputsFor(deck: CustomDeck | null): ScoreInputs {
+function scoreInputsFor(deck: DeckDraft): ScoreInputs {
   const inputs: ScoreInputs = {}
   for (const { id } of deckScoreFields) {
-    const score = deck?.[id]
+    const score = deck[id]
     if (score !== undefined) inputs[id] = String(score)
   }
   return inputs
@@ -39,7 +40,7 @@ function statusMessage(error: unknown): Status {
   return { text: error instanceof Error ? error.message : '操作未完成，请重试。', error: true }
 }
 
-function matchesGroup(card: Card, group: DeckCardGroup): boolean {
+function matchesGroup(card: Card, group: CatalogueGroup): boolean {
   if (group === 'spellCardIds') return card.kind === 'spell' && !timewarpRound(card) && card.pool !== 'special'
   if (group === 'timewarpCardIds') return timewarpRound(card) !== undefined
   return card.kind === 'minion'
@@ -71,51 +72,6 @@ function cardMeta(card: Card): string {
 
 function DeckStatus({ status }: { status: Status | null }) {
   return <p className="deck-status" data-error={status?.error || undefined} role={status?.error ? 'alert' : 'status'}>{status?.text}</p>
-}
-
-type DeckFilterProps = {
-  label: string
-  options: readonly FilterOption[]
-  selected: readonly string[]
-  expanded: boolean
-  onExpandedChange: (expanded: boolean) => void
-  onToggle: (id: string) => void
-}
-
-function DeckFilter({ label, options, selected, expanded, onExpandedChange, onToggle }: DeckFilterProps) {
-  const optionsId = useId()
-  const trigger = useRef<HTMLButtonElement>(null)
-
-  return (
-    <div className="deck-filter" onBlur={event => {
-      if (expanded && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) onExpandedChange(false)
-    }} onKeyDown={event => {
-      if (expanded && event.key === 'Escape') {
-        event.preventDefault()
-        event.stopPropagation()
-        onExpandedChange(false)
-        trigger.current?.focus()
-      }
-    }}>
-      <button type="button" className="deck-filter-trigger" ref={trigger}
-        aria-label={label} aria-describedby={selected.length ? `${optionsId}-count` : undefined}
-        aria-expanded={expanded} aria-controls={optionsId} data-selected={selected.length > 0 || undefined}
-        onClick={() => onExpandedChange(!expanded)}>
-        <span>{label}</span>
-        {selected.length > 0 && <span className="deck-filter-count" aria-hidden="true">{selected.length}</span>}
-        <ChevronDown size={13} aria-hidden="true" />
-      </button>
-      {selected.length > 0 && <span className="deck-filter-description" id={`${optionsId}-count`}>已选 {selected.length} 项</span>}
-      <div className="deck-filter-options" id={optionsId} role="group" aria-label={`${label}选项`} hidden={!expanded}>
-        {options.map(({ id, label: option }) => (
-          <label className="deck-filter-option" key={id}>
-            <input type="checkbox" checked={selected.includes(id)} onChange={() => onToggle(id)} />
-            <span>{option}</span>
-          </label>
-        ))}
-      </div>
-    </div>
-  )
 }
 
 type DeckCardSlotsProps = {
@@ -228,29 +184,41 @@ type CustomDeckPageProps = {
   tribes: readonly Tribe[]
   renderCard: (card: Card) => ReactNode
   openCard: (card: Card) => void
+  copyLineup?: (id: string) => DeckDraft | undefined
 }
 
-export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: CustomDeckPageProps) {
+export function CustomDeckPage({ store, cards, tribes, renderCard, openCard, copyLineup }: CustomDeckPageProps) {
   const [editing, setEditing] = useState<CustomDeck | null>(null)
   const [draft, setDraft] = useState(emptyDeck)
   const [scoreInputs, setScoreInputs] = useState<ScoreInputs>({})
-  const [group, setGroup] = useState<DeckCardGroup>('cardIds')
+  const [group, setGroup] = useState<CatalogueGroup>('cardIds')
   const [targetIndex, setTargetIndex] = useState<number | null>(null)
+  const [substitutionTarget, setSubstitutionTarget] = useState('')
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [status, setStatus] = useState<Status | null>(null)
+  const [copyId, setCopyId] = useState('')
+  const [copyError, setCopyError] = useState('')
+  const [copyStatus, setCopyStatus] = useState('')
   const titleInput = useRef<HTMLInputElement>(null)
+  const copyDialog = useRef<HTMLDialogElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const catalogueList = useRef<HTMLUListElement>(null)
   const filterRow = useRef<HTMLDivElement>(null)
   const openCoreIndex = draft.cardIds.indexOf(null)
-  const nextSlot = targetIndex ?? (group === 'cardIds' && openCoreIndex !== -1 ? openCoreIndex : draft[group].length)
+  const nextSlot = group === 'substitutions' ? 0
+    : targetIndex ?? (group === 'cardIds' && openCoreIndex !== -1 ? openCoreIndex : draft[group].length)
   const coreFull = group === 'cardIds' && nextSlot >= MAX_CORE_CARDS
+  const substitutionTargets = [...new Set(draft.cardIds.filter(id => id !== null))]
+  const activeSubstitutionTarget = substitutionTargets.includes(substitutionTarget) ? substitutionTarget : substitutionTargets[0]
+  const activeSubstitutions = draft.substitutions?.find(entry => entry.cardId === activeSubstitutionTarget)?.options
 
   const cardsById = useMemo(() => new Map(cards.map(card => [card.id, card])), [cards])
-  const groupCards = useMemo(() => cards.filter(card => matchesGroup(card, group)), [cards, group])
+  const groupCards = useMemo(() => cards.filter(card => matchesGroup(card, group) &&
+    (group !== 'substitutions' || (activeSubstitutionTarget && card.id !== activeSubstitutionTarget))),
+  [cards, group, activeSubstitutionTarget])
   const filterOptions = useMemo(() => {
     const availableTiers = new Set(groupCards.map(tierFilterId))
     const availableKinds = new Set(groupCards.map(card => card.kind))
@@ -300,26 +268,80 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
     resetCatalogue()
   }
 
-  function chooseGroup(nextGroup: DeckCardGroup, index: number | null = null) {
+  function chooseGroup(nextGroup: CatalogueGroup, index: number | null = null) {
     if (nextGroup !== group) resetFilters()
     setGroup(nextGroup)
     setTargetIndex(index)
     if (index !== null) searchInput.current?.focus()
   }
 
-  function editDeck(deck: CustomDeck | null) {
+  function canChangeDeck() {
     const ratingsChanged = deckScoreFields.some(({ id }) => (scoreInputs[id] ?? '') !== String(editing?.[id] ?? ''))
     const hasChanges = ratingsChanged || JSON.stringify(draft) !== JSON.stringify(editing ?? emptyDeck())
-    if (hasChanges && !window.confirm('放弃当前卡组的未保存修改？')) return
-    setEditing(deck)
-    setDraft(deck ?? emptyDeck())
-    setScoreInputs(scoreInputsFor(deck))
+    return !hasChanges || window.confirm('放弃当前卡组的未保存修改？')
+  }
+
+  function loadDeck(nextDraft: DeckDraft, savedDeck: CustomDeck | null) {
+    setEditing(savedDeck)
+    setDraft(nextDraft)
+    setScoreInputs(scoreInputsFor(nextDraft))
     setGroup('cardIds')
     setTargetIndex(null)
+    setSubstitutionTarget('')
     setQuery('')
     resetFilters()
     setStatus(null)
+    setCopyStatus('')
     titleInput.current?.focus()
+  }
+
+  function editDeck(deck: CustomDeck | null) {
+    if (canChangeDeck()) loadDeck(deck ?? emptyDeck(), deck)
+  }
+
+  function showCopyDialog() {
+    setCopyId('')
+    setCopyError('')
+    copyDialog.current?.showModal()
+  }
+
+  function copyDeck(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const id = copyId.trim().replace(/^#\s*/, '')
+    if (!id) {
+      setCopyError('请输入要复制的卡组 ID。')
+      return
+    }
+
+    let template = store.decks.find(deck => deck.id === id) ?? copyLineup?.(id)
+    if (!template && id.length >= 8) {
+      const matches = store.decks.filter(deck => deck.id.startsWith(id))
+      if (matches.length > 1) {
+        setCopyError('此 ID 对应多个卡组，请输入完整 ID。')
+        return
+      }
+      template = matches[0]
+    }
+    if (!template) {
+      setCopyError('找不到该 ID 对应的卡组。')
+      return
+    }
+    if (!canChangeDeck()) return
+
+    const { id: _sourceId, ...fields } = template as DeckDraft & { id?: string }
+    const copy = structuredClone(fields)
+    copy.name = `${copy.name}（副本）`
+    copyDialog.current?.close()
+    loadDeck(copy, null)
+  }
+
+  async function copySavedId(id: string) {
+    try {
+      await navigator.clipboard.writeText(id)
+      setCopyStatus('已复制卡组 ID。')
+    } catch {
+      setCopyStatus('剪贴板不可用，可长按或选中 ID 手动复制。')
+    }
   }
 
   function saveDeck(event: FormEvent<HTMLFormElement>) {
@@ -339,6 +361,7 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
       setEditing(saved)
       setDraft(saved)
       setScoreInputs(scoreInputsFor(saved))
+      setCopyStatus('')
       setStatus({ text: '卡组已保存到当前浏览器。' })
     } catch (error) {
       setStatus(statusMessage(error))
@@ -354,6 +377,8 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
         setDraft(emptyDeck())
         setScoreInputs({})
         setTargetIndex(null)
+        setSubstitutionTarget('')
+        setCopyStatus('')
       }
       setStatus({ text: `已删除「${deck.name}」。` })
     } catch (error) {
@@ -381,10 +406,38 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
     <section className="workspace deck-page" aria-labelledby="custom-decks-heading">
       <div className="deck-page-heading">
         <h2 id="custom-decks-heading"><Layers3 size={22} aria-hidden="true" /> 自定义卡组</h2>
-        <button className="button button-secondary" type="button" onClick={() => editDeck(null)}>
-          <Plus size={16} aria-hidden="true" /> 新建卡组
-        </button>
+        <div className="deck-heading-actions">
+          <button className="button button-secondary" type="button" onClick={showCopyDialog}>
+            <Copy size={15} aria-hidden="true" /> 复制卡组
+          </button>
+          <button className="button button-secondary" type="button" onClick={() => editDeck(null)}>
+            <Plus size={16} aria-hidden="true" /> 新建卡组
+          </button>
+        </div>
       </div>
+
+      <dialog ref={copyDialog} className="card-dialog deck-copy-dialog" aria-labelledby="deck-copy-heading"
+        onClick={event => { if (event.target === event.currentTarget) copyDialog.current?.close() }}>
+        <div className="card-dialog-header">
+          <h2 id="deck-copy-heading">复制卡组</h2>
+          <button className="dialog-close" type="button" aria-label="关闭复制卡组" onClick={() => copyDialog.current?.close()}>
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+        <form className="deck-copy-form" onSubmit={copyDeck}>
+          <label className="deck-field">
+            <span>卡组 ID</span>
+            <input type="text" autoFocus value={copyId} autoComplete="off" autoCapitalize="off" spellCheck={false}
+              aria-invalid={Boolean(copyError)} aria-describedby={copyError ? 'deck-copy-error' : undefined}
+              onChange={event => { setCopyId(event.target.value); setCopyError('') }} />
+          </label>
+          {copyError && <p className="deck-storage-error" id="deck-copy-error" role="alert">{copyError}</p>}
+          <div className="deck-actions">
+            <button className="button button-secondary" type="button" onClick={() => copyDialog.current?.close()}>取消</button>
+            <button className="button deck-button-primary" type="submit">确认复制</button>
+          </div>
+        </form>
+      </dialog>
 
       {store.loadError && <p className="deck-storage-error" role="alert">{store.loadError}</p>}
 
@@ -415,9 +468,18 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
       <form className="deck-builder" onSubmit={saveDeck} aria-label="卡组编辑器">
         <section className="deck-panel deck-fields" aria-labelledby="deck-editor-heading">
           <div className="deck-panel-heading">
-            <h3 id="deck-editor-heading">{editing ? '编辑卡组' : '新卡组'}</h3>
+            <div className="deck-editor-title">
+              <h3 id="deck-editor-heading">{editing ? '编辑卡组' : '新卡组'}</h3>
+              {editing ? <div className="deck-current-id">
+                <code title={`卡组 ID ${editing.id}`}>{editing.id}</code>
+                <button type="button" aria-label="复制卡组 ID" className="deck-copy-id" onClick={() => void copySavedId(editing.id)}>
+                  <Copy size={12} aria-hidden="true" />
+                </button>
+              </div> : <span className="deck-current-id" title="首次保存后生成 ID">ID 无效</span>}
+            </div>
             <span aria-live="polite">{deckCardCount(draft)} 张</span>
           </div>
+          {copyStatus && <p className="deck-muted" role="status">{copyStatus}</p>}
           <label className="deck-field">
             <span>卡组名称</span>
             <input type="text" ref={titleInput} value={draft.name}
@@ -445,8 +507,21 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
               <button key={id} type="button" className="button button-secondary deck-group-pick" aria-pressed={group === id}
                 onClick={() => chooseGroup(id)}>{label}</button>
             ))}
+            <button type="button" className="button button-secondary deck-group-pick" aria-pressed={group === 'substitutions'}
+              onClick={() => chooseGroup('substitutions')}><ArrowLeftRight size={14} aria-hidden="true" /> 平替卡牌</button>
           </div>
           {targetIndex !== null && <p className="deck-muted">添加到第 {targetIndex + 1} 位</p>}
+          {group === 'substitutions' && (activeSubstitutionTarget ? (
+            <label className="deck-field">
+              <span>要替换的核心卡</span>
+              <select value={activeSubstitutionTarget} onChange={event => {
+                setSubstitutionTarget(event.target.value)
+                resetCatalogue()
+              }}>
+                {substitutionTargets.map(id => <option key={id} value={id}>{cardsById.get(id)?.name ?? id}</option>)}
+              </select>
+            </label>
+          ) : <p className="deck-muted">先添加一张核心卡牌，再为它选平替。</p>)}
           <label className="deck-search">
             <Search size={17} aria-hidden="true" />
             <input type="search" ref={searchInput} aria-label="按名称或 ID 搜索卡牌" placeholder="搜索卡牌名称或 ID" value={query}
@@ -460,7 +535,7 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
           </label>
           <div className="deck-card-filters" role="group" aria-label="卡牌筛选" ref={filterRow}>
             {filterOptions.map(({ id, label, options }) => (
-              <DeckFilter key={id} label={label} options={options} selected={filters[id]} expanded={openFilter === id}
+              <MultiSelect key={id} label={label} options={options} selected={filters[id]} expanded={openFilter === id}
                 onExpandedChange={expanded => setOpenFilter(current => expanded ? id : current === id ? null : current)}
                 onToggle={value => toggleFilter(id, value)} />
             ))}
@@ -479,7 +554,12 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
                     <span className="deck-card-info"><strong>{card.name}</strong><span>{cardMeta(card)}</span></span>
                   </button>
                   <button type="button" className="button button-secondary deck-icon-button" aria-label={`添加${card.name}`}
-                    disabled={coreFull} onClick={() => {
+                    disabled={coreFull || (group === 'substitutions' && activeSubstitutions?.some(option => option.cardId === card.id))}
+                    onClick={() => {
+                      if (group === 'substitutions') {
+                        if (activeSubstitutionTarget) setDraft(current => setDeckSubstitution(current, activeSubstitutionTarget, card.id, ''))
+                        return
+                      }
                       setDraft(current => replaceDeckSlot(current, group, nextSlot, card.id))
                       setTargetIndex(null)
                     }}>
@@ -502,6 +582,38 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard }: C
             {renderGroup(deckCardGroups[0])}
             <div className="lineup-card-extras">{deckCardGroups.slice(1).map(renderGroup)}</div>
           </div>
+          {draft.substitutions?.length ? (
+            <div className="deck-substitutions" role="group" aria-label="已添加的平替卡牌">
+              <h4><ArrowLeftRight size={15} aria-hidden="true" /> 平替卡牌</h4>
+              {draft.substitutions.map(entry => {
+                const coreName = cardsById.get(entry.cardId)?.name ?? entry.cardId
+                return <div className="deck-substitution-group" key={entry.cardId}>
+                  <h5>{coreName}</h5>
+                  {entry.options.map(option => {
+                    const card = cardsById.get(option.cardId)
+                    const name = card?.name ?? option.cardId
+                    const description = `${name}替换${coreName}`
+                    return <div className="deck-substitution-row" key={option.cardId}>
+                      {card ? (
+                        <button type="button" className="deck-catalogue-card deck-substitution-card" onClick={() => openCard(card)}
+                          aria-label={`查看${name}详情`}>
+                          <span className="deck-card-art">{renderCard(card)}</span><span>{name}</span>
+                        </button>
+                      ) : <span className="deck-muted">{name} · 当前补丁无此卡</span>}
+                      <button type="button" className="button button-quiet deck-icon-button" aria-label={`移除${description}`}
+                        onClick={() => setDraft(current => setDeckSubstitution(current, entry.cardId, option.cardId, null))}>
+                        <Trash2 size={15} aria-hidden="true" />
+                      </button>
+                      <label className="deck-field deck-substitution-note">
+                        <input value={option.notes} placeholder="适用条件或取舍（选填）" aria-label={`${description}的备注`}
+                          onChange={event => setDraft(current => setDeckSubstitution(current, entry.cardId, option.cardId, event.target.value))} />
+                      </label>
+                    </div>
+                  })}
+                </div>
+              })}
+            </div>
+          ) : null}
           <label className="deck-field">
             <span>打法备注 <small>（选填）</small></span>
             <textarea rows={3} value={draft.notes}

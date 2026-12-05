@@ -1,13 +1,14 @@
-import { Anchor, Bird, ChartNoAxesColumnIncreasing, Check, ChevronDown, CircleDot, CircleHelp, Clock3, Cog, Fish, Flame, Ghost, Layers3, PawPrint, RotateCcw, Skull, Sparkles, Swords, X, Zap } from 'lucide-react'
+import { Anchor, ArrowLeftRight, Bird, ChartNoAxesColumnIncreasing, Check, ChevronDown, CircleDot, CircleHelp, Clock3, Cog, Fish, Flame, Ghost, Layers3, PawPrint, RotateCcw, Skull, Sparkles, Swords, X, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { CustomDeckPage, SettingsPage } from './DeckPages'
 import { CardTile } from './CardTile'
 import type { CardTileCategory } from './CardTile'
+import { MultiSelect, Select } from './MultiSelect'
 import { useCustomDecks } from './customDecks'
-import type { CustomDeck } from './customDecks'
-import { compareLineups, countCards, filterLineups, findRelatedLineups, isCardAvailable, isNeutralLineup, NEUTRAL_FILTER, parseDataset, requiredCardIds, timewarpRound } from './library'
-import type { Card, CardSort, Lineup, LineupSort } from './library'
+import type { CustomDeck, DeckDraft } from './customDecks'
+import { compareLineups, countCards, filterLineups, findRelatedLineups, frequencyCardIds, isCardAvailable, isNeutralLineup, NEUTRAL_FILTER, parseDataset, requiredCardIds, substitutionCardIds, timewarpRound } from './library'
+import type { Card, CardSort, Lineup, LineupSort, LineupSubstitution } from './library'
 import seedData from './data/37.2.json'
 
 const dataset = parseDataset(JSON.stringify(seedData))
@@ -100,7 +101,7 @@ function CardDialog({ card, onClose }: { card: Card; onClose: () => void }) {
   )
 }
 
-function LineupCards({ label, ids, category, openCard, lobby, compact, required }: {
+function LineupCards({ label, ids, category, openCard, lobby, compact, required, substitutions }: {
   label: string
   ids: readonly (string | null)[]
   category: CardTileCategory
@@ -108,7 +109,13 @@ function LineupCards({ label, ids, category, openCard, lobby, compact, required 
   lobby: ReadonlySet<string>
   compact?: boolean
   required?: ReadonlySet<string>
+  substitutions?: readonly LineupSubstitution[]
 }) {
+  const [activeSlot, setActiveSlot] = useState<number | null>(null)
+  const optionsId = useId()
+  const activeCardId = activeSlot === null ? undefined : ids[activeSlot]
+  const active = substitutions?.find(entry => entry.cardId === activeCardId)
+
   if (ids.length === 0) return null
   return (
     <div className="lineup-card-group" data-compact={compact || undefined} data-category={category}>
@@ -117,6 +124,7 @@ function LineupCards({ label, ids, category, openCard, lobby, compact, required 
         {ids.map((id, index) => {
           if (id === null) return <li key={index} className="card-tile" aria-hidden="true" />
           const card = cards.get(id)
+          const hasSubstitution = card && substitutions?.some(entry => entry.cardId === id)
           return (
             <li key={`${id}-${index}`} className="card-tile">
               {card ? <CardTile card={card} category={category} onOpen={() => openCard(card)}
@@ -130,12 +138,50 @@ function LineupCards({ label, ids, category, openCard, lobby, compact, required 
                   </span>
                 </div>
               )}
+              {hasSubstitution && <button type="button" className="lineup-swap-trigger"
+                title={`${card.name}的平替`} aria-label={`查看${card.name}的平替`}
+                aria-expanded={activeSlot === index} aria-controls={activeSlot === index ? optionsId : undefined}
+                onClick={() => setActiveSlot(activeSlot === index ? null : index)}>
+                <ArrowLeftRight size={12} aria-hidden="true" />
+              </button>}
             </li>
           )
         })}
       </ul>
+      {active && <div id={optionsId} className="lineup-swap-options" aria-label={`${cards.get(active.cardId)?.name}的平替`}>
+        <h5>{cards.get(active.cardId)?.name}的平替</h5>
+        <ul>{active.options.map(option => {
+          const card = cards.get(option.cardId)
+          const unavailable = card && !isCardAvailable(card, lobby)
+          return <li key={option.cardId}>
+            {card ? <button type="button" className="lineup-swap-card" onClick={() => openCard(card)} data-unavailable={unavailable || undefined}>
+              <CardPortrait card={card} />
+              <span>{card.name}{unavailable && <small>本局不可用</small>}</span>
+            </button> : <span className="lineup-swap-card">{option.cardId}<small>当前补丁无此卡</small></span>}
+            {option.notes && <p>{option.notes}</p>}
+          </li>
+        })}</ul>
+      </div>}
     </div>
   )
+}
+
+function orderedCoreIds(lineup: Lineup) {
+  return lineup.cardIds.filter(id => cards.get(id)?.kind === 'minion').sort((left, right) =>
+    (cards.get(right)?.tier ?? 0) - (cards.get(left)?.tier ?? 0))
+}
+
+function copyLineup(id: string): DeckDraft | undefined {
+  const lineup = dataset.lineups.find(entry => entry.id === id)
+  if (!lineup) return undefined
+  return {
+    name: lineup.name, notes: lineup.notes ?? '', cardIds: orderedCoreIds(lineup),
+    transitionCardIds: [...(lineup.transitionCardIds ?? [])],
+    spellCardIds: [...lineup.cardIds.filter(id => cards.get(id)?.kind === 'spell'), ...(lineup.spellIds ?? [])],
+    timewarpCardIds: [...new Set([...(lineup.requiredTimewarpIds ?? []), ...(lineup.timewarpIds ?? [])])],
+    substitutions: lineup.substitutions,
+    difficulty: lineup.difficulty, operationDifficulty: lineup.operationDifficulty, strength: lineup.strength,
+  }
 }
 
 function LineupPanel({ lineup, customDeck, openCard, lobby }: {
@@ -144,8 +190,7 @@ function LineupPanel({ lineup, customDeck, openCard, lobby }: {
   openCard: (card: Card) => void
   lobby: ReadonlySet<string>
 }) {
-  const core = customDeck?.cardIds ?? lineup.cardIds.filter(id => cards.get(id)?.kind === 'minion').sort((left, right) =>
-    (cards.get(right)?.tier ?? 0) - (cards.get(left)?.tier ?? 0))
+  const core = customDeck?.cardIds ?? orderedCoreIds(lineup)
   const legacySpells = customDeck ? [] : lineup.cardIds.filter(id => cards.get(id)?.kind === 'spell')
   const requiredTimewarps = lineup.requiredTimewarpIds ?? []
   const timewarps = customDeck?.timewarpCardIds ?? [...new Set([...requiredTimewarps, ...(lineup.timewarpIds ?? [])])]
@@ -172,9 +217,10 @@ function LineupPanel({ lineup, customDeck, openCard, lobby }: {
       {scores.length > 0 && <div className="lineup-scores">
         {scores.map(({ label, value, title }) => <span key={label} title={customDeck ? '自定义评分' : title}>{label} <strong>{value}</strong><small>/10</small></span>)}
       </div>}
-      <LineupCards label="核心随从" category="core" ids={core} lobby={lobby} openCard={openCard} />
+      <LineupCards label="核心随从" category="core" ids={core} lobby={lobby} openCard={openCard} substitutions={lineup.substitutions} />
       <div className="lineup-card-extras">
         <LineupCards label="过渡牌" category="core" ids={lineup.transitionCardIds ?? []} lobby={lobby} openCard={openCard} compact />
+        <LineupCards label="平替牌" category="core" ids={substitutionCardIds(lineup)} lobby={lobby} openCard={openCard} compact />
         <LineupCards label="时光" category="timewarp" ids={timewarps} lobby={lobby} openCard={openCard} compact required={new Set(requiredTimewarps)} />
         <LineupCards label="酒馆法术" category="spell" ids={[...legacySpells, ...(lineup.spellIds ?? [])]} lobby={lobby} openCard={openCard} compact />
       </div>
@@ -201,43 +247,81 @@ function homeLineup(id: string, deck: CustomDeck): Lineup {
     id, name: deck.name, cardIds, tribeIds: [...tribeIds], notes: deck.notes,
     difficulty: deck.difficulty, operationDifficulty: deck.operationDifficulty, strength: deck.strength,
     transitionCardIds: deck.transitionCardIds, spellIds: deck.spellCardIds, timewarpIds: deck.timewarpCardIds,
+    substitutions: deck.substitutions,
   }
 }
 
 function RecommendationPage({ openCard, customDecks }: { openCard: (card: Card) => void; customDecks: readonly CustomDeck[] }) {
   const [lobby, setLobby] = useState<string[]>([])
+  const [focusTribes, setFocusTribes] = useState<string[]>([])
+  const [focusOpen, setFocusOpen] = useState(false)
   const [cardSelections, setSelectedCardIds] = useState<string[]>([])
   const [pane, setPane] = useState<'lineups' | 'cards'>('lineups')
   const [cardSort, setCardSort] = useState<CardSort>('frequency')
+  const [includeSupportingCards, setIncludeSupportingCards] = useState(false)
   const [lineupSort, setLineupSort] = useState<LineupSort>('id')
   const lobbyFilters = useRef<HTMLElement>(null)
+  const focusPicker = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!focusOpen) return
+    const closeOutside = (event: PointerEvent) => {
+      if (!focusPicker.current?.contains(event.target as Node)) setFocusOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    return () => document.removeEventListener('pointerdown', closeOutside)
+  }, [focusOpen])
 
   const customDecksById = new Map(customDecks.map(deck => [`custom:${deck.id}`, deck]))
   const homeDataset = { ...dataset, lineups: [...dataset.lineups, ...Array.from(customDecksById, ([id, deck]) => homeLineup(id, deck))] }
-  const selectedCardIds = cardSelections.filter(id => homeDataset.lineups.some(lineup => requiredCardIds(lineup).includes(id)))
+  const selectedCardIds = cardSelections.filter(id => homeDataset.lineups.some(lineup => frequencyCardIds(lineup, includeSupportingCards).includes(id)))
   const lobbyTribes = new Set(lobby.filter(id => id !== NEUTRAL_FILTER))
+  const focusOptions = activeTribes.filter(tribe => lobbyTribes.has(tribe.id)).map(({ id, name }) => ({ id, label: name }))
   const lobbyLineups = filterLineups(homeDataset, lobby)
   const hasSelection = selectedCardIds.length > 0
   const matchesSelectedCards = (lineup: Lineup) => {
-    const required = requiredCardIds(lineup)
-    return selectedCardIds.every(id => required.includes(id))
+    const listedCards = frequencyCardIds(lineup, includeSupportingCards)
+    return selectedCardIds.every(id => listedCards.includes(id))
   }
-  const lineups = lobbyLineups.filter(matchesSelectedCards).sort((left, right) => compareLineups(left, right, lineupSort))
-  const relatedLineups = findRelatedLineups(homeDataset, lobbyTribes).filter(matchesSelectedCards)
-  const frequencies = countCards(homeDataset, lobbyLineups, cardSort)
+  const matchesFocus = (lineup: Lineup) => focusTribes.length === 0 || focusTribes.some(tribe =>
+    lineup.tribeIds.includes(tribe) || requiredCardIds(lineup).some(id => {
+      const card = cards.get(id)
+      return card && ((card.tribeIds !== 'all' && card.tribeIds.includes(tribe)) || card.poolTribeIds?.includes(tribe))
+    }))
+  const recommendations = lobbyLineups.filter(matchesFocus)
+  const related = findRelatedLineups(homeDataset, lobbyTribes)
+  const lineups = recommendations.filter(matchesSelectedCards)
+    .sort((left, right) => compareLineups(left, right, lineupSort))
+  const relatedLineups = related.filter(matchesSelectedCards)
+  const frequencies = countCards(homeDataset, recommendations, cardSort, includeSupportingCards, related)
+
+  function selectAllTribes() {
+    setLobby([])
+    setFocusTribes([])
+    setFocusOpen(false)
+  }
 
   function resetMatch() {
-    setLobby([])
+    selectAllTribes()
     setSelectedCardIds([])
     setPane('lineups')
   }
 
   function toggleTribe(id: string) {
+    if (lobbyTribes.has(id)) setFocusTribes(current => current.filter(tribe => tribe !== id))
     setLobby(current => current.includes(id) ? current.filter(tribe => tribe !== id) : [...current, id])
   }
 
   function toggleCard(id: string) {
     setSelectedCardIds(selectedCardIds.includes(id) ? selectedCardIds.filter(selected => selected !== id) : [...selectedCardIds, id])
+  }
+
+  function toggleSupportingCards() {
+    if (includeSupportingCards) {
+      const required = new Set(homeDataset.lineups.flatMap(lineup => [...requiredCardIds(lineup)]))
+      setSelectedCardIds(current => current.filter(id => required.has(id)))
+    }
+    setIncludeSupportingCards(current => !current)
   }
 
   function showPane(nextPane: typeof pane) {
@@ -257,7 +341,7 @@ function RecommendationPage({ openCard, customDecks }: { openCard: (card: Card) 
             </button>
           </div>
           <div className="lobby-picks" role="group" aria-label="本局种族筛选">
-            <button type="button" className="tribe-chip" aria-pressed={lobby.length === 0} onClick={() => setLobby([])}>全部</button>
+            <button type="button" className="tribe-chip" aria-pressed={lobby.length === 0} onClick={selectAllTribes}>全部</button>
             <button type="button" className="tribe-chip" data-tribe={NEUTRAL_FILTER}
               aria-pressed={lobby.includes(NEUTRAL_FILTER)} onClick={() => toggleTribe(NEUTRAL_FILTER)}>
               <CircleDot size={16} aria-hidden="true" /> 中立
@@ -271,6 +355,11 @@ function RecommendationPage({ openCard, customDecks }: { openCard: (card: Card) 
                 </button>
               )
             })}
+            <div className="lobby-focus" ref={focusPicker} title={focusOptions.length ? undefined : '先选择本局种族'}>
+              <MultiSelect label="重点关注" options={focusOptions} selected={focusTribes} expanded={focusOpen && focusOptions.length > 0}
+                onExpandedChange={setFocusOpen} onToggle={id => setFocusTribes(current => current.includes(id)
+                  ? current.filter(tribe => tribe !== id) : [...current, id])} />
+            </div>
           </div>
         </section>
 
@@ -310,13 +399,13 @@ function RecommendationPage({ openCard, customDecks }: { openCard: (card: Card) 
               <h2 id="lineup-heading"><Layers3 size={20} aria-hidden="true" /> 推荐阵容</h2>
               <div className="lineup-sort-controls">
                 <span aria-live="polite">{lineups.length} 套</span>
-                <select className="card-sort" aria-label="阵容排序" value={lineupSort}
+                <Select className="card-sort" aria-label="阵容排序" value={lineupSort}
                   onChange={event => setLineupSort(event.target.value as LineupSort)}>
                   <option value="id">按 ID</option>
                   <option value="difficulty">按成型难度</option>
                   <option value="operationDifficulty">按操作难度</option>
                   <option value="strength">按强度</option>
-                </select>
+                </Select>
               </div>
             </div>
             {lineups.length > 0 ? (
@@ -325,7 +414,7 @@ function RecommendationPage({ openCard, customDecks }: { openCard: (card: Card) 
                   lobby={lobbyTribes} openCard={openCard} />)}
               </div>
             ) : (
-              <div className="empty-state"><Layers3 size={24} aria-hidden="true" /><p>{hasSelection ? '当前没有包含所选卡牌的可成型阵容' : '当前没有可成型的阵容'}</p></div>
+              <div className="empty-state"><Layers3 size={24} aria-hidden="true" /><p>{focusTribes.length || hasSelection ? '当前没有符合筛选的可成型阵容' : '当前没有可成型的阵容'}</p></div>
             )}
             {relatedLineups.length > 0 && (
               <details className="related-lineups">
@@ -345,21 +434,27 @@ function RecommendationPage({ openCard, customDecks }: { openCard: (card: Card) 
           <section className="results-pane frequency-pane" data-active={pane === 'cards'} aria-labelledby="frequency-heading">
             <div className="section-heading result-heading frequency-heading">
               <h2 id="frequency-heading"><ChartNoAxesColumnIncreasing size={20} aria-hidden="true" /> 单卡</h2>
-              <select className="card-sort" aria-label="单卡排序" value={cardSort}
-                onChange={event => setCardSort(event.target.value as CardSort)}>
-                <option value="frequency">按频次</option>
-                <option value="tier">按星级</option>
-                <option value="tribe">按种族</option>
-              </select>
+              <div className="frequency-controls">
+                <button className="frequency-switch" type="button" role="switch" aria-checked={includeSupportingCards}
+                  onClick={toggleSupportingCards}>
+                  <span className="frequency-switch-track" aria-hidden="true" />过渡与平替
+                </button>
+                <Select className="card-sort" aria-label="单卡排序" value={cardSort}
+                  onChange={event => setCardSort(event.target.value as CardSort)}>
+                  <option value="frequency">按频次</option>
+                  <option value="tier">按星级</option>
+                  <option value="tribe">按种族</option>
+                </Select>
+              </div>
             </div>
             <div className="frequency-table">
               <div className="frequency-table-heading">
-                <span>卡牌</span>
-                <span aria-live="polite">{frequencies.length} 张</span>
+                <span>卡牌 <span aria-live="polite">{frequencies.length} 张</span></span>
+                <span>推荐 / 总计</span>
               </div>
               {frequencies.length > 0 ? (
                 <ol className="frequency-list">
-                  {frequencies.map(({ card, count }) => (
+                  {frequencies.map(({ card, count, total }) => (
                     <li key={card.id}>
                       <button className="frequency-row" type="button" aria-pressed={selectedCardIds.includes(card.id)}
                         onClick={() => toggleCard(card.id)}>
@@ -370,8 +465,10 @@ function RecommendationPage({ openCard, customDecks }: { openCard: (card: Card) 
                           <span className="card-tribe">{[cardAvailabilityLabel(card), cardLabel(card)].filter(Boolean).join(' · ')}</span>
                         </span>
                         <span className="frequency-value">
-                          <span aria-label={`出现于 ${count} / ${lobbyLineups.length} 套`}><strong>{count}</strong> / {lobbyLineups.length} 套</span>
-                          <span className="frequency-track" aria-hidden="true"><span style={{ width: `${count / lobbyLineups.length * 100}%` }} /></span>
+                          <span aria-label={`推荐阵容 ${count} 套，含相关阵容共 ${total} 套`} title="推荐阵容 / 含相关阵容的总计">
+                            <strong>{count}</strong> / {total} 套
+                          </span>
+                          <span className="frequency-track" aria-hidden="true"><span style={{ width: `${count / total * 100}%` }} /></span>
                         </span>
                       </button>
                     </li>
@@ -428,7 +525,7 @@ export function App() {
       </header>
       <main>
         <div hidden={page !== '#recommendations'}><RecommendationPage openCard={setOpenCard} customDecks={deckStore.decks} /></div>
-        <div hidden={page !== '#custom-decks'}><CustomDeckPage store={deckStore} cards={dataset.cards} tribes={dataset.tribes}
+        <div hidden={page !== '#custom-decks'}><CustomDeckPage store={deckStore} cards={dataset.cards} tribes={dataset.tribes} copyLineup={copyLineup}
           renderCard={card => <CardPortrait card={card} />} openCard={setOpenCard} /></div>
         <div hidden={page !== '#settings'}><SettingsPage store={deckStore} /></div>
       </main>

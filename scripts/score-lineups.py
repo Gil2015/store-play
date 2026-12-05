@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from lineup_candidates import CANDIDATES
+from lineup_candidates import CANDIDATES, SUBSTITUTION_NOTES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -568,6 +568,160 @@ def battlecry_overflow_undead(board, attempts):
     board.combat_bonus += 2 * landed
 
 
+def automaton_mechs(board, attempts):
+    # One Prototype summon and repeated Accord-o-Scrap Deathrattles, limited
+    # by the spaces released during combat.
+    deathrattles = 1 + board.copies('BG25_354')
+    summons = min(board.slots() + attempts, 1 + deathrattles)
+    board.grow(3 * summons, 2 * summons, [
+        unit for unit in board.minions if unit.card['id'] == 'BG_TTN_401'
+    ])
+    store_total = board.change('automatons', summons)
+    board.combat_bonus += summons * (6 + 5 * max(0, store_total - 1))
+
+
+def tarecgosa_dragons(board, attempts):
+    # Runic Arcanist casts the Ring twice at start of combat.
+    spell_bonus = board.change('ring_spell_bonus')
+    combat_gain = 2 * (1 + spell_bonus)
+    poet_slot = next(
+        index for index, unit in enumerate(board.minions) if unit.card['id'] == 'BG29_813'
+    )
+    for index, unit in enumerate(board.minions):
+        if unit.card['id'] == 'BG21_015' or (unit.has_tribe('dragon') and abs(index - poet_slot) == 1):
+            unit.buff(combat_gain, combat_gain)
+        else:
+            board.combat_bonus += 2 * combat_gain
+
+
+def owlbeast_spells(board, attempts):
+    # Deathrattles supply two Bananas each, and one Gold caps spell spend.
+    bananas = 2 * (1 + board.copies('BG25_354'))
+    spells = board.spend(min(bananas, attempts + 1), 1)
+    copies = 1 + board.copies('BG35_883')
+    casts = spells * copies
+    board.grow(2 * casts, 2 * casts, board.tribe('beast'))
+    board.pick('BG37_328').buff(2 * casts, 2 * casts)
+    ape_stats = 2 + board.change('owlbeast_spells', casts)
+    monkeys = min(board.slots() + 1, 1 + board.copies('BG25_354'))
+    board.combat_bonus += monkeys * ape_stats * 3
+
+
+def deathrattle_gems(board, attempts):
+    gem_value = 1 + board.change('piper_gems', attempts)
+    # The core gem placements happen in combat and are temporary.
+    casts = 1 + attempts
+    copies = 1 + board.copies('BG25_354')
+    warband = board.tribe('quilboar')
+    three_pigs_gems = 3 * casts * copies
+    board.combat_bonus += 2 * gem_value * three_pigs_gems * (len(warband) + 1)
+    if board.spend(1, 1):
+        board.pick('BG28_583').buff(gem_value, gem_value)
+
+
+def fissuring_elementals(board, attempts):
+    elemental_plays = min(attempts, 2 + board.spend(1, 3)) if board.slots() else 0
+    board.act(2 * elemental_plays)
+    turn_total = board.change('elementals_played', elemental_plays)
+    casts = (1 + attempts) * (1 + board.copies('BG25_354'))
+    # Temporary combat gains from Fissuring Elemental and one shop-phase Invocation.
+    board.combat_bonus += 2 * casts * (2 + turn_total) * len(board.tribe('elemental'))
+    if board.spend(1, 1):
+        board.pick('BG37_014').buff(4, 4)
+
+
+def sash_murlocs(board, attempts):
+    battlecry_multiplier = 1 + board.copies('BG_LOE_077')
+    finds = battlecry_multiplier
+    buys = board.spend(attempts, 3) if board.slots() else 0
+    used = finds + buys
+    board.act(2 * used)
+    hand_attack = board.change('sash_attack', 6 * used)
+    hand_health = board.change('sash_health', 6 * used)
+    spells = board.spend(1, 2)
+    recruit_gain = (6 + spells) * battlecry_multiplier
+    hand_attack = board.change('sash_attack', recruit_gain)
+    hand_health = board.change('sash_health', recruit_gain)
+    board.combat_bonus += (hand_attack + hand_health) * (1 + int(board.slots() > 0))
+
+
+def spore_deities(board, attempts):
+    deaths = 3 + attempts
+    spores = min(board.slots() + deaths, 2 * (1 + board.copies('BG25_354')))
+    sermons = deaths // 3
+    # C'Thun or another awakened Deity turns persistent Deity development into
+    # combat value. Its body is counted only after the four-death scenario.
+    attack = board.change('deity_attack', 2 * spores + 7 * sermons + 4)
+    health = board.change('deity_health', spores + 7 * sermons + 2)
+    board.combat_bonus += spores * (1 + board.pick('BG37_051').attack + 1)
+    if deaths >= 4:
+        board.combat_bonus += attack + health
+
+
+def beatboxer_magnetics(board, attempts):
+    ongoing_income = board.modifiers.get('accordion_income', 0)
+    board.gold += 1 + ongoing_income
+    bought = board.spend(attempts, 3)
+    pieces = 1 + bought  # Scrap Scraper's Deathrattle supplies one piece.
+    board.act(pieces)
+    beatboxer = board.pick('BG26_149')
+    duplicate_target = board.pick('BG29_503')
+    # One Annoy-o-Module provides 2/4; other representative pieces are a
+    # Humming Bot and Accordion Robot, whose income/health effects persist.
+    health_stacks = board.change('humming_attachments', pieces // 2)
+    if pieces >= 2:
+        board.change('accordion_income')
+    end_copies = 1 + board.copies('BG26_ICC_901')
+    for unit in (beatboxer, duplicate_target):
+        unit.buff(2 * pieces, 3 * pieces + health_stacks * end_copies)
+        unit.shield = unit.shield or pieces >= 3
+
+
+def devils_distraction(board, attempts):
+    # Stat spells cast onto Distractor grow the Tavern before the Batty
+    # Terrrorguard feeds a different Demon.
+    copies = 1 + board.copies('BG35_883')
+    spells = board.spend(attempts, 1) * copies
+    distr = board.pick('BG36_762')
+    for _ in range(spells):
+        tavern_bonus = board.change('distractor_tavern')
+        distr.buff(2, 2)
+        distr.buff(4 + tavern_bonus, 4 + tavern_bonus)
+
+
+def hooktusk_discoveries(board, attempts):
+    delivery = board.spend(1, 2)
+    extra = board.spend(attempts - 1, 2)
+    goldens = board.modifiers.get('hooktusk_goldens', 0)
+    current_buff = 2 + goldens
+    board.act(delivery * 2)  # Resolve Discover and cycle the offered golden.
+    board.change('hooktusk_goldens', delivery)
+    pirates = [unit for unit in board.tribe('pirate') if unit.card['id'] != 'BG36_344']
+    buff = delivery * current_buff + extra * (current_buff + delivery)
+    board.grow(buff, buff, pirates)
+
+
+def gem_smuggler(board, attempts):
+    gem_value = 1 + board.change('smuggler_power', attempts)
+    battlecry_copies = 1 + board.copies('BG_LOE_077')
+    activations = board.spend(1, 0)   # Activate may be used once.
+    casts = battlecry_copies + activations
+    receivers = [unit for unit in board.minions if unit.card['id'] != 'BG37_Giant_812']
+    board.grow(2 * casts * gem_value, 2 * casts * gem_value, receivers)
+    # Roogug passes the received Gems to one other friend apiece.
+    board.pick('BG22_403').buff(2 * casts * gem_value, 2 * casts * gem_value)
+
+
+def hacker_keywords(board, attempts):
+    keywords = min(5, 2 + attempts)
+    board.spend(1, 0)  # Temple Keeper supplies two temporary keywords.
+    repeats = 1 + keywords
+    copies = (1 + board.copies('BG_LOE_077')) * (1 + board.copies('BG26_ICC_901'))
+    board.grow(3 * repeats * copies, 2 * repeats * copies, [
+        unit for unit in board.minions if unit.card['id'] != 'BG31_148'
+    ])
+
+
 MODELS = {
     '051': (overflow_undead, '邪恶仪式叠加、溢出召唤与永久全场增益'),
     '052': (goldrinn_beasts, '戈德林永久光环、召唤空位与香蕉猛猿'),
@@ -596,6 +750,18 @@ MODELS = {
     '075': (bounty_gems, '悬赏令补钱和每花五枚铸币结算一次宝石'),
     '076': (kalecgos_dragons, '铜须使战吼触发两次，每次触发都使卡雷养龙'),
     '077': (battlecry_overflow_undead, '铜须双战吼、小瞎眼补仪式、法术或回合结束翻倍及召唤溢出'),
+    '078': (automaton_mechs, '亡语补星元自动机、召唤空位和永久召唤次数'),
+    '079': (tarecgosa_dragons, '奥术师开场法术、邪火法强和可保留属性的具体站位'),
+    '080': (owlbeast_spells, '飞猴的法术供应、双倍结算和野兽永久增益'),
+    '081': (deathrattle_gems, '战斗中可触发的亡语、宝石培养和鲁古格额外传递'),
+    '082': (fissuring_elementals, '成功轮换的元素数量、裂地亡语和提图斯复制'),
+    '083': (sash_murlocs, '鱼人周转、手牌永久养成及两种手牌兑现方式'),
+    '084': (spore_deities, '召唤空位、实际死亡和神明在代表性战斗的属性'),
+    '085': (beatboxer_magnetics, '每回合可买磁力、拳手复制和重复的结束回合收益'),
+    '086': (devils_distraction, '每次定向施法的永久酒馆成长和狂蝠吞食'),
+    '087': (hooktusk_discoveries, '发现费用、金色随从出牌和钩牙增益'),
+    '088': (gem_smuggler, '走私商零费发动与回合结束战吼及鲁古格结算'),
+    '089': (hacker_keywords, '可见关键词、铜须与达卡莱触发和非黑客受益对象'),
 }
 
 POSITIONING_LOAD = {
@@ -604,7 +770,9 @@ POSITIONING_LOAD = {
     '062': 1, '063': 1, '064': 2, '065': 2, '066': 3,
     '067': 2, '068': 2, '069': 3, '070': 2, '071': 2,
     '072': 1, '073': 2, '074': 2, '075': 2,
-    '076': 2, '077': 3,
+    '076': 2, '077': 3, '078': 2, '079': 3, '080': 2, '081': 2,
+    '082': 2, '083': 2, '084': 2, '085': 2, '086': 2, '087': 2,
+    '088': 2, '089': 2,
 }
 
 
@@ -645,10 +813,9 @@ def variants(candidate, card_catalog):
     yield candidate.cards
     for previous, compatible in candidate.substitutions.items():
         index = candidate.cards.index(previous)
-        for card in card_catalog.values():
+        for card in validated_cards(candidate, card_catalog, compatible, kind='minion'):
             card_id = card['id']
-            if (card_id in compatible and card_id != previous and card['kind'] == 'minion'
-                    and card.get('pool', 'tavern') != 'special'):
+            if card['id'] != previous and card.get('pool', 'tavern') != 'special':
                 yield (*candidate.cards[:index], card_id, *candidate.cards[index + 1:])
 
 
@@ -672,6 +839,17 @@ def validated_cards(candidate, catalogue, ids, *, kind=None, timewarp=False):
             raise ValueError(f'#{candidate.id} 的 {card_id} 不属于时空扭曲酒馆')
         result.append(card)
     return result
+
+
+def published_substitutions(candidate, catalogue, core_ids):
+    groups = {}
+    for (card_id, option_id), notes in SUBSTITUTION_NOTES.get(candidate.id, {}).items():
+        cards = validated_cards(candidate, catalogue, (card_id, option_id), kind='minion')
+        if card_id == option_id or any(card.get('pool') == 'special' for card in cards) or not notes.strip():
+            raise ValueError(f'#{candidate.id} 的 {card_id} → {option_id} 不是有效替换建议')
+        if card_id in core_ids and option_id not in core_ids:
+            groups.setdefault(card_id, []).append({'cardId': option_id, 'notes': notes})
+    return [{'cardId': card_id, 'options': options} for card_id, options in groups.items()]
 
 
 def calculate(dataset):
@@ -716,6 +894,9 @@ def calculate(dataset):
                 f'单金路线另外估算，按牌面 8/8 起算，三回合合计身材 {golden_combat:,.0f}。'
                 '已经有两张再点金时，每回合付 4 铸币可让目标合计变为 6 倍。'
             )
+        substitutions = published_substitutions(candidate, catalogue, ids)
+        if substitutions:
+            lineup['substitutions'] = substitutions
         for key, values in (
             ('transitionCardIds', candidate.transition), ('spellIds', candidate.spells),
             ('timewarpIds', candidate.timewarps), ('requiredTimewarpIds', candidate.required_timewarps),
