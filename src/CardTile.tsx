@@ -21,7 +21,7 @@ export function CardTile({ card, category, onOpen, renderPortrait, caption, unav
 
   return (
     <button type="button" className="card-tile-button" data-category={category}
-      data-unavailable={unavailable || undefined} title={`${card.name}${availability}`}
+      data-unavailable={unavailable || undefined} data-required={required || undefined} title={`${card.name}${availability}`}
       aria-label={`查看${card.name}详情${availability}`} onClick={onOpen}>
       <span className="tile-art">
         {renderPortrait(card)}

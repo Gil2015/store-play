@@ -405,7 +405,10 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard, cop
   return (
     <section className="workspace deck-page" aria-labelledby="custom-decks-heading">
       <div className="deck-page-heading">
-        <h2 id="custom-decks-heading"><Layers3 size={22} aria-hidden="true" /> 自定义卡组</h2>
+        <div className="deck-heading-title">
+          <h2 id="custom-decks-heading"><Layers3 size={22} aria-hidden="true" /> 自定义卡组</h2>
+          <p className="deck-muted">数据只保存在本地缓存中,可到设置页导出.</p>
+        </div>
         <div className="deck-heading-actions">
           <button className="button button-secondary" type="button" onClick={showCopyDialog}>
             <Copy size={15} aria-hidden="true" /> 复制卡组
@@ -631,10 +634,13 @@ export function CustomDeckPage({ store, cards, tribes, renderCard, openCard, cop
 
 export function SettingsPage({ store }: { store: CustomDeckStore }) {
   const fileInput = useRef<HTMLInputElement>(null)
+  const textInput = useRef<HTMLTextAreaElement>(null)
   const [status, setStatus] = useState<Status | null>(null)
   const [importing, setImporting] = useState(false)
+  const [backupText, setBackupText] = useState('')
+  const hasBackupText = Boolean(backupText.trim())
 
-  function exportBackup() {
+  function exportFile() {
     try {
       const backup = new Blob([store.exportBackup()], { type: 'application/json' })
       const url = URL.createObjectURL(backup)
@@ -654,19 +660,53 @@ export function SettingsPage({ store }: { store: CustomDeckStore }) {
     }
   }
 
-  async function importBackup(event: ChangeEvent<HTMLInputElement>) {
+  function importBackup(json: string) {
+    const { added, duplicates, conflicts } = store.importBackup(json)
+    setStatus({ text: `已导入 ${added} 套，已有相同卡组 ${duplicates} 套，保留本地冲突卡组 ${conflicts} 套。` })
+  }
+
+  async function importFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
     setImporting(true)
     setStatus(null)
     try {
-      const { added, duplicates, conflicts } = store.importBackup(await file.text())
-      setStatus({ text: `已导入 ${added} 套，已有相同卡组 ${duplicates} 套，保留本地冲突卡组 ${conflicts} 套。` })
+      importBackup(await file.text())
     } catch (error) {
       setStatus(statusMessage(error))
     } finally {
       setImporting(false)
+    }
+  }
+
+  function exportText() {
+    try {
+      setBackupText(store.exportBackup())
+      setStatus({ text: 'JSON 文本已生成。' })
+    } catch (error) {
+      setStatus(statusMessage(error))
+    }
+  }
+
+  async function copyText() {
+    try {
+      await navigator.clipboard.writeText(backupText)
+      setStatus({ text: '已复制 JSON 文本。' })
+    } catch {
+      textInput.current?.focus()
+      textInput.current?.select()
+      setStatus({ text: '已选中 JSON 文本，请手动复制。' })
+    }
+  }
+
+  function importText(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!hasBackupText || importing) return
+    try {
+      importBackup(backupText.trim())
+    } catch (error) {
+      setStatus(statusMessage(error))
     }
   }
 
@@ -681,14 +721,31 @@ export function SettingsPage({ store }: { store: CustomDeckStore }) {
         </div>
         <p className="deck-muted">卡组保存在当前浏览器。导入会合并卡组，遇到冲突时保留本地版本。</p>
         <div className="deck-actions">
-          <button type="button" className="button button-secondary" onClick={exportBackup}>
-            <Download size={17} aria-hidden="true" /> 导出 JSON
+          <button type="button" className="button button-secondary" onClick={exportFile}>
+            <Download size={17} aria-hidden="true" /> 导出 JSON 文件
           </button>
           <button type="button" className="button button-secondary" onClick={() => fileInput.current?.click()} disabled={importing}>
-            <Upload size={17} aria-hidden="true" /> {importing ? '正在导入…' : '导入 JSON'}
+            <Upload size={17} aria-hidden="true" /> {importing ? '正在导入…' : '导入 JSON 文件'}
           </button>
-          <input type="file" accept=".json,application/json" hidden ref={fileInput} onChange={importBackup} />
+          <input type="file" accept=".json,application/json" hidden ref={fileInput} onChange={importFile} />
         </div>
+        <form className="deck-backup-text" onSubmit={importText}>
+          <label className="deck-field">
+            <span>JSON 文本</span>
+            <textarea ref={textInput} rows={5} value={backupText} placeholder="粘贴备份 JSON，或点击下方按钮导出。"
+              spellCheck={false} autoCapitalize="off" autoComplete="off" onChange={event => {
+                setBackupText(event.target.value)
+                setStatus(null)
+              }} />
+          </label>
+          <div className="deck-actions">
+            <button type="button" className="button button-secondary" onClick={exportText}>导出文本</button>
+            <button type="button" className="button button-secondary" onClick={copyText} disabled={!hasBackupText}>
+              <Copy size={15} aria-hidden="true" /> 复制文本
+            </button>
+            <button type="submit" className="button button-secondary" disabled={importing || !hasBackupText}>导入文本</button>
+          </div>
+        </form>
         <DeckStatus status={status} />
       </section>
     </section>

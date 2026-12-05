@@ -68,6 +68,7 @@ class Board:
     modifiers: dict = field(default_factory=dict)
     combat_bonus: int = 0
     actions: int = 0
+    permanent_deity_stats: int = 0
 
     def slots(self):
         return BOARD_LIMIT - len(self.minions)
@@ -99,7 +100,7 @@ class Board:
         return self.modifiers[key]
 
     def stat_sum(self):
-        return sum(minion.attack + minion.health for minion in self.minions)
+        return sum(minion.attack + minion.health for minion in self.minions) + self.permanent_deity_stats
 
     def combat_value(self):
         value = sum(minion.value() for minion in self.minions) + self.combat_bonus
@@ -244,7 +245,7 @@ def shields_mechs(board, attempts):
 BOUNTY_EFFECTS = ('gold', 'health', 'minion', 'attack', 'leftmost')
 
 
-def cycle_bounties(board, intensity, on_cast, *, on_purchase=lambda _: None):
+def cycle_bounties(board, intensity, on_cast, *, on_purchase=lambda _: None, on_gain=lambda: None):
     """Spend and recover Gold while resolving current-patch Pirate Prizes."""
     limit = 8 + 6 * intensity
     copies = 1 + board.copies('BG33_825')
@@ -265,10 +266,12 @@ def cycle_bounties(board, intensity, on_cast, *, on_purchase=lambda _: None):
             progress -= 9
             pending.append(BOUNTY_EFFECTS[reward_index % len(BOUNTY_EFFECTS)])
             reward_index += 1
+            on_gain()
         return True
 
     # A purchased and sold Tracker seeds two prizes at one Gold each.
     if board.slots() and pay(3):
+        on_gain()
         board.act(2)
         board.gold += 1
         cheap_remaining = 2
@@ -286,6 +289,7 @@ def cycle_bounties(board, intensity, on_cast, *, on_purchase=lambda _: None):
             if board.actions > limit - 2 or not pay(cost):
                 break
             on_purchase(cost)
+            on_gain()
             pending.appendleft(BOUNTY_EFFECTS[shop_index % len(BOUNTY_EFFECTS)])
             shop_index += 1
             cheap_remaining = max(0, cheap_remaining - 1)
@@ -296,9 +300,11 @@ def cycle_bounties(board, intensity, on_cast, *, on_purchase=lambda _: None):
             on_cast(effect)
             if effect == 'gold':
                 board.gold += 2
-            elif effect == 'minion' and board.slots() and board.actions <= limit - 2:
-                board.act(2)
-                board.gold += 1
+            elif effect == 'minion':
+                on_gain()
+                if board.slots() and board.actions <= limit - 2:
+                    board.act(2)
+                    board.gold += 1
             elif effect == 'leftmost':
                 board.minions[0].buff(6, 6)
             elif effect in ('health', 'attack'):
@@ -378,20 +384,71 @@ def tichondrius_demons(board, attempts):
         board.pick('BG26_174').buff(0, 2 * damage_events)
 
 
+def discard_oozes(board, discarded):
+    for _ in range(discarded):
+        previous = board.modifiers.get('discarded', 0)
+        board.grow(2 + previous, 1 + previous)
+        board.change('discarded')
+
+
 def ooze_aberrations(board, attempts):
     discard_capacity = 3 + board.copies('BG37_512')
     copies = 1 + board.copies('BG25_354')
     hand = min(HAND_LIMIT, board.modifiers.get('oozes', 1))
     discarded = min(hand, discard_capacity, 1 + attempts)
     board.act(int(discarded > 0) + int(discarded > 3))
-    for _ in range(discarded):
-        previous = board.modifiers.get('discarded', 0)
-        board.grow(2 + previous, 1 + previous)
-        board.change('discarded')
+    discard_oozes(board, discarded)
     extra = min(3, discarded) * board.copies('BG37_Giant_529')
     deaths = 1 + int(board.copies('BG37_512') > 0)
     board.modifiers['oozes'] = hand - discarded + extra + (attempts + deaths) * copies
     board.combat_bonus += int(deaths > 1) * (board.pick('BG37_514').attack + 1)
+
+
+def ooze_warden_aberrations(board, attempts):
+    # Only the high-supply scenario finds and cycles a spare Ominous Ooze.
+    cycle = board.spend(int(attempts == 3), 3) if board.slots() else 0
+    board.act(2 * cycle)  # Play and sell the spare after the Battlecry.
+    hand = min(HAND_LIMIT, board.modifiers.get('oozes', 1) + cycle)
+    reborn = int(hand > 0)
+    discarded = min(hand, reborn + 3, 1 + attempts)
+    board.act(reborn + int(discarded > reborn))
+    discard_oozes(board, discarded)
+
+    deathrattles = 1 + board.copies('BG25_354')
+    ooze_deaths = 1 + reborn
+    board.modifiers['oozes'] = hand - discarded + ooze_deaths * deathrattles
+    board.combat_bonus += reborn * (board.pick('BG37_514').attack + 1)
+
+    # Model the reborn Ooze dying again, then the spender/Infestor frontline
+    # falling before Warden. Limit the Infestor's wave to the freed spaces.
+    frontline_deaths = ooze_deaths + attempts
+    spores = min(board.slots() + frontline_deaths - reborn, 2 * deathrattles)
+    board.combat_bonus += spores * (2 + board.pick('BG37_051').attack)
+    deaths = frontline_deaths + min(spores, attempts)
+    board.combat_bonus += (deaths // 4) * board.pick('BG37_510').attack
+
+
+def timewarped_kthir_aberrations(board, attempts):
+    # Representative non-Ooze cards cost two gold. On the seven-slot
+    # recorded board, the optional Willbreaker can add another source.
+    oozes = min(HAND_LIMIT, board.modifiers.get('oozes', 1))
+    fodder = board.spend(min(attempts, HAND_LIMIT - oozes), 2)
+    reborn = int(oozes + fodder > 0)
+    kthir_discards = oozes + fodder - reborn
+    board.act(reborn + int(kthir_discards > 0))
+
+    board.grow(5 * kthir_discards, 5 * kthir_discards)
+    ghursha = board.pick('BG36_097')
+    discarded = reborn + kthir_discards
+    board.grow(4 * discarded, 4 * discarded, [unit for unit in board.minions if unit is not ghursha])
+    discard_oozes(board, oozes)
+
+    ooze_deaths = 1 + reborn
+    board.modifiers['oozes'] = ooze_deaths * (1 + board.copies('BG25_354'))
+    board.combat_bonus += reborn * (board.pick('BG37_514').attack + 1)
+    # Necromancer's printed Reborn is already part of its normal combat value.
+    deaths = ooze_deaths + attempts
+    board.combat_bonus += (deaths // 4) * board.pick('BG37_510').attack
 
 
 def clan_trainer(board, attempts, *, golden=False):
@@ -658,6 +715,36 @@ def spore_deities(board, attempts):
         board.combat_bonus += attack + health
 
 
+def nzoth_warden_aberrations(board, attempts):
+    # Seed a few Shadowfiend discards from the transition. The retained
+    # Necromancer supplies one discard per modeled recruit phase.
+    if board.turn == 1:
+        board.change('aberration_discards', 2 * attempts)
+    new_discards = board.spend(1, 1)
+    board.act(new_discards)
+    discards = board.change('aberration_discards', new_discards)
+    summoned_attack = 3 + discards
+
+    deathrattles = 1 + board.copies('BG25_354')
+    # Sacrifice dies twice. In longer combat, Necromancer can also die before
+    # Infestor. Reserve the first Deity slot and resolve Infestor's Deathrattle
+    # before its temporary Reborn, which can be crowded out.
+    openings = board.slots() + 2 + int(attempts == 3)
+    spores = min(openings - 1, 2 * deathrattles)
+    frontline_deaths = 3 + (attempts - 1)
+    non_deity_deaths = frontline_deaths + min(spores, attempts)
+    awakenings = min(2, non_deity_deaths // 3)
+    sacrificial_rattles = 2 * deathrattles
+    deity_attack = 1 + board.change('nzoth_attack', 2 * sacrificial_rattles)
+    deity_health = 1 + board.change('nzoth_health', sacrificial_rattles)
+
+    board.combat_bonus += spores * (2 + board.pick('BG37_051').attack + summoned_attack)
+    board.combat_bonus += awakenings * (deity_attack + deity_health + summoned_attack)
+    board.combat_bonus += summoned_attack * (1 + int(attempts > 1))  # Printed Reborn summons.
+    deaths = non_deity_deaths + int(awakenings > 1)
+    board.combat_bonus += (deaths // 4) * board.pick('BG37_510').attack
+
+
 def beatboxer_magnetics(board, attempts):
     ongoing_income = board.modifiers.get('accordion_income', 0)
     board.gold += 1 + ongoing_income
@@ -722,6 +809,46 @@ def hacker_keywords(board, attempts):
     ])
 
 
+def shadow_deity_combat(board, attempts):
+    # The Sacrifice dies twice and the Infestor can spawn two Tentacles.
+    # Low-frequency combat only has three deaths before the backline falls.
+    deaths = 2 + attempts
+    tentacles = min(2, board.slots() + 1)
+    board.combat_bonus += tentacles * (2 + board.pick('BG37_051').attack)
+    if deaths >= 4:
+        board.combat_bonus += board.permanent_deity_stats + board.pick('BG37_510').attack
+
+
+def pirate_shadow_deity(board, attempts):
+    def card_entered_hand():
+        board.permanent_deity_stats += 9
+
+    # Casting the same Bounty twice does not itself put two cards into hand.
+    # A Friendly Bounty, however, gets a new minion on each resolution.
+    cycle_bounties(board, attempts, lambda _: None, on_gain=card_entered_hand)
+    shadow_deity_combat(board, attempts)
+
+
+def murloc_shadow_deity(board, attempts):
+    played = 0
+    for purchase in range(1 + attempts):
+        if not board.slots() or not board.spend(1, 3):
+            break
+        # One Tad cycle is available per sample turn. The high-supply
+        # scenario also finds a Scout after the first two purchases.
+        gained = 2 if purchase == 0 or (attempts == 3 and purchase == 2) else 1
+        played += gained
+        board.act(2 * gained)
+        board.gold += gained
+
+    harvests, remainder = divmod(board.modifiers.get('gardener_plays', 0) + played, 3)
+    board.modifiers['gardener_plays'] = remainder
+    spells = harvests * board.copies('BG37_022')
+    board.act(spells)  # Clear the spells while cycling through the hand.
+    board.permanent_deity_stats += 9 * (played + spells)
+    shadow_deity_combat(board, attempts)
+
+
 MODELS = {
     '051': (overflow_undead, '邪恶仪式叠加、溢出召唤与永久全场增益'),
     '052': (goldrinn_beasts, '戈德林永久光环、召唤空位与香蕉猛猿'),
@@ -762,6 +889,11 @@ MODELS = {
     '087': (hooktusk_discoveries, '发现费用、金色随从出牌和钩牙增益'),
     '088': (gem_smuggler, '走私商零费发动与回合结束战吼及鲁古格结算'),
     '089': (hacker_keywords, '可见关键词、铜须与达卡莱触发和非黑客受益对象'),
+    '090': (ooze_warden_aberrations, '噩兆与复生补软泥、暗影魔弃牌、感染者召唤空位及看守复仇'),
+    '091': (nzoth_warden_aberrations, '已有少量弃牌时的召唤攻击、恩佐斯反复唤醒与看守复仇'),
+    '092': (pirate_shadow_deity, '悬赏令入手和获取随从提供的神明永久身材、代表性唤醒次数'),
+    '093': (murloc_shadow_deity, '鱼人买卖、双园丁产出的神明永久身材、代表性唤醒次数'),
+    '094': (timewarped_kthir_aberrations, '克熙尔弃置整手、古厄夏额外增益、软泥成长与看守复仇'),
 }
 
 POSITIONING_LOAD = {
@@ -772,7 +904,7 @@ POSITIONING_LOAD = {
     '072': 1, '073': 2, '074': 2, '075': 2,
     '076': 2, '077': 3, '078': 2, '079': 3, '080': 2, '081': 2,
     '082': 2, '083': 2, '084': 2, '085': 2, '086': 2, '087': 2,
-    '088': 2, '089': 2,
+    '088': 2, '089': 2, '090': 3, '091': 3, '092': 2, '093': 2, '094': 3,
 }
 
 
@@ -864,9 +996,11 @@ def calculate(dataset):
         modeled = validated_cards(candidate, catalogue, candidate.modeled_timewarps, timewarp=True)
         for ids in variants(candidate, catalogue):
             core = validated_cards(candidate, catalogue, ids, kind='minion')
-            if not 1 <= len(core) <= BOARD_LIMIT:
+            required_minions = [card for card in required if card['kind'] == 'minion' and card['id'] not in ids]
+            board = core + required_minions
+            if not 1 <= len(board) <= BOARD_LIMIT:
                 raise ValueError(f'#{candidate.id} 核心随从数量超出游戏限制')
-            growth, combat, actions = measure(model, core)
+            growth, combat, actions = measure(model, board)
             evaluations.append((candidate, ids, difficulty(core, required + modeled), growth, combat, actions))
 
     growths = [entry[3] for entry in evaluations]

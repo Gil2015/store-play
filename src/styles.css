@@ -200,6 +200,7 @@ h1 { font-size: 20px; font-weight: 720; letter-spacing: .035em; }
 .lineup-card-group[data-compact] .tile-caption { padding: 3px 3px 4px; gap: 1px; }
 .lineup-card-group[data-compact] .tile-caption .card-name { font-size: 10px; }
 .lineup-card-group[data-compact] .tile-caption .card-tribe { display: none; }
+.lineup-card-group[data-compact] [data-required] .card-tribe { display: block; font-size: 9px; }
 .card-tile {
   --card-art-ratio: 1.38; --card-caption-and-border: 49.95px;
   --card-height: calc(((100cqi - 2px) / var(--card-art-ratio) + var(--card-caption-and-border)) * 4 / 3);

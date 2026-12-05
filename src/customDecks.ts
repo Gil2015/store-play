@@ -176,17 +176,17 @@ function parseBackup(json: string): CustomDeck[] {
   try {
     value = JSON.parse(json.replace(/^\uFEFF/, ''))
   } catch {
-    throw new Error('文件内容不是有效的 JSON。')
+    throw new Error('备份内容不是有效的 JSON。')
   }
   const fields = asObject(value)
   if (!fields || fields.schemaVersion !== 1 || !Array.isArray(fields.decks)) {
-    throw new Error('请选择由酒馆战棋速查导出的卡组备份（版本 1）。')
+    throw new Error('请使用由酒馆战棋速查导出的卡组备份（版本 1）。')
   }
 
   const seen = new Set<string>()
   return fields.decks.map((item, index) => {
     const deck = readDeck(item, `第 ${index + 1} 套卡组`)
-    if (seen.has(deck.id)) throw new Error(`文件中有重复的卡组 ID「${deck.id}」。`)
+    if (seen.has(deck.id)) throw new Error(`备份中有重复的卡组 ID「${deck.id}」。`)
     seen.add(deck.id)
     return deck
   })

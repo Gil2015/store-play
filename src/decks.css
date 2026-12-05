@@ -12,7 +12,10 @@
 }
 .deck-page-heading h2 { font-size: 21px; }
 .deck-page-heading h2 svg, .deck-panel-heading h3 svg { color: var(--accent); flex-shrink: 0; }
-.deck-heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.deck-page-heading { flex-wrap: wrap; }
+.deck-heading-title { display: flex; flex: 1 1 290px; align-items: center; gap: 12px; min-width: 0; }
+.deck-heading-title h2 { flex: none; }
+.deck-heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-inline-start: auto; }
 .deck-panel-heading h3 { font-size: 15px; }
 .deck-panel-heading > span {
   flex: none;
@@ -45,6 +48,8 @@
 }
 .deck-copy-id:hover { border-color: var(--accent); }
 .saved-decks, .deck-settings { display: grid; gap: 12px; }
+.deck-backup-text { display: grid; gap: 10px; padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.deck-backup-text textarea { min-width: 0; font-family: ui-monospace, monospace; }
 .saved-deck-list, .deck-catalogue-list, .deck-selected-list { margin: 0; padding: 0; list-style: none; }
 .saved-deck-list {
   display: grid;
